@@ -1,5 +1,5 @@
 PAGE = "story/episode-02.html"
-SIG = "aa545f4db84e"
+SIG = "3d1a5241e64e"
 T = [
     # 0-4 head
     "Liquid Alibis — The Cart Chronicles, épisode 02 | Supermarket Decoder",
@@ -301,7 +301,7 @@ T = [
     "Supermarket Decoder est un ebook de 53 pages (PDF, en anglais) qui transforme tout ce que montre cette BD en réflexe de 30 secondes : allégations, listes d’ingrédients, colonnes par portion, sucres, additifs et étiquettes du monde entier.",
     "Offre de lancement : entrez",
     "LAUNCH40",
-    "au paiement pour 40 % de réduction, jusqu’au 3 décembre.",
+    "au paiement pour 40 % de réduction, jusqu’au 29 décembre.",
     "Obtenir le guide ↗",
     # 289-308 sources + footer
     "Sources et limites :",

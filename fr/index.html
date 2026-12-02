@@ -572,7 +572,7 @@
       <p>Apprenez à lire le dos en 30 secondes, et rendez chaque passage au supermarché un peu plus malin.</p>
       <a class="btn" href="https://zakarfr.gumroad.com/l/supermarket-decoder?utm_source=github_pages&utm_medium=website&utm_campaign=supermarket_decoder&utm_content=final_cta-fr" target="_blank" rel="noopener" data-gumroad-action="buy">Obtenir le guide <span class="p" data-gumroad-product="supermarket-decoder" data-gumroad-field="price">$9</span></a>
       <a class="btn ghost" href="https://zakarfr.gumroad.com/l/complete-kit?utm_source=github_pages&utm_medium=website&utm_campaign=complete_kit&utm_content=final_kit-fr" target="_blank" rel="noopener" style="margin-inline-start:8px">Complete Kit · $13</a>
-      <div class="small"><span class="launch" id="launchFinal">Offre de lancement : entrez <span class="code">LAUNCH40</span> au paiement pour 40 % de réduction, jusqu’au 3 décembre. · </span>Ebook téléchargeable immédiatement (PDF, en anglais) · Paiement sécurisé par Gumroad</div>
+      <div class="small"><span class="launch" id="launchFinal">Offre de lancement : entrez <span class="code">LAUNCH40</span> au paiement pour 40 % de réduction, jusqu’au 29 décembre. · </span>Ebook téléchargeable immédiatement (PDF, en anglais) · Paiement sécurisé par Gumroad</div>
       <div class="small">Vous avez acheté le guide ? <a href="https://zakarfr.gumroad.com/l/supermarket-decoder" target="_blank" rel="noopener">Laissez un avis honnête sur votre page de téléchargement Gumroad</a>.</div>
     </div>
   </section>
@@ -595,8 +595,8 @@
 (function () {
   document.body.classList.remove("no-js");
 
-  // Launch-offer messages, shown only until the code expires (3 Dec 2026, 23:59 Paris)
-  var end = Date.UTC(2026, 11, 3, 22, 59, 0);
+  // Launch-offer messages, shown only until the code expires (29 Dec 2026, 23:59 Paris)
+  var end = Date.UTC(2026, 11, 29, 22, 59, 0);
   if (Date.now() < end) {
     ["launchBar", "launchFinal"].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add("on"); });
     var d = document.getElementById("defaultBar"); if (d) d.style.display = "none";

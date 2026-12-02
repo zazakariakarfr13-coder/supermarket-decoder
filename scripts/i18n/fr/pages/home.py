@@ -1,5 +1,5 @@
 PAGE = "index.html"
-SIG = "bd5f22fdb117"
+SIG = "82ab2386f773"
 T = [
     # 0-5 head
     "Supermarket Decoder — Lire n’importe quelle étiquette en 30 secondes",
@@ -231,7 +231,7 @@ T = [
     "Complete Kit · $13",
     "Offre de lancement : entrez",
     "LAUNCH40",
-    "au paiement pour 40 % de réduction, jusqu’au 3 décembre. ·",
+    "au paiement pour 40 % de réduction, jusqu’au 29 décembre. ·",
     "Ebook téléchargeable immédiatement (PDF, en anglais) · Paiement sécurisé par Gumroad",
     # 216-235 footer
     "Vous avez acheté le guide ?",
