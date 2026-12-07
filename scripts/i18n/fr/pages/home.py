@@ -1,5 +1,5 @@
 PAGE = "index.html"
-SIG = "82ab2386f773"
+SIG = "d9a4ce7dac51"
 T = [
     # 0-5 head
     "Supermarket Decoder — Lire n’importe quelle étiquette en 30 secondes",
@@ -69,7 +69,7 @@ T = [
     "🧊",
     "Nouveau site partenaire · Keep or Toss",
     "Votre aliment est-il encore bon ?",
-    "Combien de temps 438 aliments se conservent au réfrigérateur, au congélateur et au placard. Des réponses claires, à garder ou à jeter, d’après les données de l’USDA.",
+    "Combien de temps 588 aliments se conservent au réfrigérateur, au congélateur et au placard. Des réponses claires, à garder ou à jeter, d’après les données de l’USDA.",
     "Vérifier un aliment ↗",
     # 65-79 comic
     "Apprendre en riant",
