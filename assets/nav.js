@@ -192,7 +192,8 @@
       '<button type="button" class="sd-q-btn" aria-expanded="false" aria-controls="sd-q" aria-label="' + esc(T.searchBtn) + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>' +
       '<div class="sd-menu-slot"></div></div>';
-    var sw = document.querySelector("body > .lang-switch");
+    // after the skip link (so it stays the first thing keyboard users reach), else after the language switcher
+    var sw = document.querySelector("body > .skip") || document.querySelector("body > .lang-switch");
     if (sw) sw.insertAdjacentElement("afterend", top); else document.body.insertBefore(top, document.body.firstChild);
     document.body.classList.add("has-sd-top");
     var btn = top.querySelector(".sd-q-btn"), input = top.querySelector("#sd-q");
@@ -204,7 +205,15 @@
       if (open) input.focus();
     });
     var cur = top.querySelector('.sd-links a[aria-current="page"]');
-    if (cur && cur.scrollIntoView) { var ul = cur.closest("ul"); ul.scrollLeft = cur.offsetLeft - 16 * (lang === "ar" ? -1 : 1); }
+    function showCurrent() { // bring the current section into view on phones; rect maths works the same in LTR and RTL
+      if (!cur) return;
+      var ul = cur.closest("ul"), cr = cur.getBoundingClientRect(), ur = ul.getBoundingClientRect();
+      if (cr.left < ur.left) ul.scrollLeft += cr.left - ur.left - 16;
+      else if (cr.right > ur.right) ul.scrollLeft += cr.right - ur.right + 16;
+    }
+    // measure only once nav.css has loaded (it is added by this script, so it may still be loading)
+    if (css.sheet) showCurrent(); else css.addEventListener("load", showCurrent);
+    window.addEventListener("load", showCurrent);
     function shade() { top.classList.toggle("scrolled", window.scrollY > 4); }
     window.addEventListener("scroll", shade, { passive: true });
     shade();

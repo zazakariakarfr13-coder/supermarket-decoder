@@ -112,6 +112,9 @@ class DictionaryPageTests(unittest.TestCase):
         self.assertIn('id="dt-tools" hidden', page)
         self.assertNotIn('class="dt sd-reveal" hidden', page)
         self.assertEqual(page.count('class="dt sd-reveal"'), len(TERMS))
+        # page CSS sets display:flex on these, which beats the hidden attribute unless a [hidden] rule exists
+        for sel in (".tod[hidden]", ".dt-tools[hidden]"):
+            self.assertRegex(md.STYLE, re.escape(sel) + r"[^{]*\{display:none\}")
 
     def test_french_paths_and_lang(self):
         items = md.localized("fr", mirror())

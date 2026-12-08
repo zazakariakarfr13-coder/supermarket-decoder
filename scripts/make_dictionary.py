@@ -40,7 +40,7 @@ STYLE = """
 .dt .f{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#D9481C)}
 .dt b{font-size:18px;line-height:1.25}
 .dt .d{font-size:14.5px;line-height:1.45;color:var(--muted,#5A7363)}
-.dt[hidden]{display:none}
+.dt[hidden],.tod[hidden],.dt-tools[hidden]{display:none}
 .dt-none{color:var(--muted,#5A7363)}
 .tod{display:flex;gap:16px;align-items:flex-start;background:var(--ink,#13321F);color:#F4EFE4;border-radius:16px;padding:18px 20px;margin:22px 0}
 .tod .k{font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--gold,#F2B51C)}
@@ -69,6 +69,7 @@ STYLE = """
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
 .seen{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:14px;padding:14px 16px;margin:12px 0 22px}
 .seen p{margin:0;flex:1 1 220px}
+@media (prefers-reduced-motion:reduce){.dt{transition:none}.dt:hover,.dt:focus-visible{transform:none}}
 """
 
 UI = {
