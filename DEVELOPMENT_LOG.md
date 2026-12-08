@@ -357,3 +357,10 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - Rule 4 fix: the Brix "1 g per 100 g" definition and retort "above 100 °C" were not backed by a verified source (still under "To verify"; eCFR and FAO unreachable from this session). Rewritten without figures in EN, FR and AR; 6 pages regenerated.
 - Checks: `check_site.py` passes, 51 Python + 7 JS tests; Brix and Retort pages viewed in EN and AR at 390/1366 px, no console errors.
 - Follow-up (same day, after the owner opened eCFR and FAO to the session): both figures verified and restored in EN, FR and AR. Brix: "1 gram per 100 grams" from 7 CFR 93.2 (percent by weight of soluble solids; refractometer), added as a source on the page. Retort: "for low-acid foods often between 116 and 121 °C" from FAO Bulletin 119, ch. 5, added as a source. `verified-sources.md` updated; both removed from "To verify"; university/extension sources kept as backups.
+
+### 2026-12-08 — Explore and return, Task 3: Dictionary generator and pages (review-and-fix)
+
+- Reviewed `scripts/make_dictionary.py` and the 63 pages against spec Section 2: index (term of the day and filters hidden without JS, grouped cards with `sd-reveal`, heat chart, links, note, `DefinedTermSet`) and term pages (sections, heat chart on heat terms only, numbered sources in a new tab, one guide link, `DefinedTerm`) match. All 21 English URLs are in `sitemap.xml`; meta descriptions are 110–165 characters in all three languages.
+- Added **"Seen in the factory"** (FR "Vu à l’usine", AR «من داخل المصنع»): shown only when a term's `episode` is set, as a plain link to the reel in a new tab (no embed script). New `check_term()` rejects a non-https episode.
+- New tests (55 Python total): block present only with an episode (EN, AR), episode must be https, meta description length for every generated page in every language, JS-only blocks hidden in the HTML.
+- Browser check: index EN/AR with JS and EN without JS (all 20 cards readable), a temporary term page with an episode in EN/AR at 390/1366 px (removed afterwards). No console errors except the Gumroad cover image, which the sandbox blocks.

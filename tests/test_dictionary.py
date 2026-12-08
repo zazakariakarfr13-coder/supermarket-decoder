@@ -1,4 +1,5 @@
 import copy
+import html
 import re
 import sys
 import unittest
@@ -78,6 +79,39 @@ class DictionaryPageTests(unittest.TestCase):
     def test_heat_chart_only_on_heat_terms(self):
         self.assertIn('class="heat"', md.term_page(BY_SLUG["uht"], "en"))
         self.assertNotIn('class="heat"', md.term_page(BY_SLUG["fermentation"], "en"))
+
+    def test_seen_in_factory_only_with_episode(self):
+        t = dict(BY_SLUG["uht"])
+        self.assertNotIn('class="seen"', md.term_page(t, "en"))
+        t["episode"] = "https://www.instagram.com/reel/example/"
+        html = md.term_page(t, "en")
+        self.assertIn('class="seen"', html)
+        self.assertIn(md.UI["en"]["seen_h"], html)
+        self.assertIn('href="https://www.instagram.com/reel/example/" target="_blank" rel="noopener"', html)
+        items = md.localized("ar", mirror())
+        ar = dict(items[0], episode="https://www.instagram.com/reel/example/")
+        self.assertIn(md.UI["ar"]["seen_h"], md.term_page(ar, "ar", {i["slug"]: i for i in items}))
+
+    def test_episode_must_be_https(self):
+        bad = dict(BY_SLUG["uht"], episode="http://example.com/x")
+        with self.assertRaisesRegex(ValueError, "uht.episode"):
+            md.check_term(bad)
+
+    def test_meta_descriptions_fit(self):
+        for lang in ("en", "fr", "ar"):
+            items = md.localized(lang)
+            by = {t["slug"]: t for t in items}
+            pages = [md.term_page(t, lang, by) for t in items] + [md.index_page(lang, items)]
+            for page in pages:
+                desc = html.unescape(re.search(r'name="description" content="([^"]*)"', page).group(1))
+                self.assertTrue(110 <= len(desc) <= 165, f"{lang}: {len(desc)} {desc}")
+
+    def test_js_only_blocks_hidden_without_js(self):
+        page = md.index_page("en")
+        self.assertIn('id="tod" hidden', page)
+        self.assertIn('id="dt-tools" hidden', page)
+        self.assertNotIn('class="dt sd-reveal" hidden', page)
+        self.assertEqual(page.count('class="dt sd-reveal"'), len(TERMS))
 
     def test_french_paths_and_lang(self):
         items = md.localized("fr", mirror())

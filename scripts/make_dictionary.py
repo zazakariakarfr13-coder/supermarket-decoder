@@ -67,6 +67,8 @@ STYLE = """
 .pill{display:inline-block;background:var(--accent,#D9481C);color:#fff !important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
 .pill.ghost{background:transparent;color:var(--ink,#13321F) !important;border:2px solid var(--line,#E2DCCF)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.seen{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:14px;padding:14px 16px;margin:12px 0 22px}
+.seen p{margin:0;flex:1 1 220px}
 """
 
 UI = {
@@ -81,6 +83,8 @@ UI = {
         "kicker": "Factory Dictionary · {fam}",
         "what_h": "How it works", "why_h": "Why factories do it", "changes_h": "What it changes in the food",
         "where_h": "Where you meet it", "label_h": "Words you may see on the pack",
+        "seen_h": "Seen in the factory", "seen_text": "A short video shows this process step by step.",
+        "seen_link": "Watch the video", "new_tab": "(opens in a new tab)",
         "related_h": "Related terms", "sources_h": "Sources",
         "sources_note": "Definitions and numbers on this page come from these sources. Rules differ between countries; check your local food authority.",
         "back": "← All factory terms", "decoder": "Ingredient Decoder",
@@ -112,6 +116,8 @@ UI = {
         "kicker": "Dictionnaire de l’usine · {fam}",
         "what_h": "Comment ça marche", "why_h": "Pourquoi les usines le font", "changes_h": "Ce que ça change dans l’aliment",
         "where_h": "Où on le rencontre", "label_h": "Mots que vous pouvez voir sur l’emballage",
+        "seen_h": "Vu à l’usine", "seen_text": "Une courte vidéo montre ce procédé étape par étape.",
+        "seen_link": "Voir la vidéo", "new_tab": "(s’ouvre dans un nouvel onglet)",
         "related_h": "Termes proches", "sources_h": "Sources",
         "sources_note": "Les définitions et les chiffres de cette page viennent de ces sources (en anglais). Les règles varient selon les pays : vérifiez auprès de votre autorité alimentaire.",
         "back": "← Tous les termes de l’usine", "decoder": "Décodeur d’ingrédients",
@@ -143,6 +149,8 @@ UI = {
         "kicker": "قاموس المصنع · {fam}",
         "what_h": "كيف تعمل", "why_h": "لماذا تقوم بها المصانع", "changes_h": "ماذا تغيّر في الطعام",
         "where_h": "أين تصادفها", "label_h": "كلمات قد تراها على العبوة",
+        "seen_h": "من داخل المصنع", "seen_text": "فيديو قصير يعرض هذه العملية خطوة بخطوة.",
+        "seen_link": "شاهد الفيديو", "new_tab": "(يُفتح في نافذة جديدة)",
         "related_h": "مصطلحات ذات صلة", "sources_h": "المصادر",
         "sources_note": "التعاريف والأرقام في هذه الصفحة مأخوذة من هذه المصادر (بالإنجليزية). تختلف القواعد من بلد إلى آخر، فراجع هيئة سلامة الغذاء المحلية.",
         "back": "→ كل مصطلحات المصنع", "decoder": "مفكّك المكوّنات",
@@ -279,6 +287,11 @@ def term_page(t: dict, lang: str = "en", items: dict | None = None) -> str:
     related = "".join(card(items[r], lang, f"{r}.html", reveal=False) for r in t["related"])
     sources = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, u in t["sources"])
     chart = heat_chart(lang) if t["family"] == "heat" else ""
+    seen = ""
+    if t.get("episode"):  # a plain link to the reel: no third-party embed script
+        seen = (f'<h2>{T["seen_h"]}</h2>\n<div class="seen"><p>{T["seen_text"]}</p>'
+                f'<a class="pill" href="{E(t["episode"])}" target="_blank" rel="noopener">{T["seen_link"]}'
+                f' <span class="sd-sr-only">{T["new_tab"]}</span></a></div>\n')
     return head(title, _desc(t["short"] + " " + t["why"]), f"dictionary/{slug}.html", lang, extra=extra) + f"""
 <div class="kicker">{E(T['kicker'].format(fam=T['fam1'][t['family']]))}</div>
 <h1>{E(t['term'])}</h1>
@@ -294,7 +307,7 @@ def term_page(t: dict, lang: str = "en", items: dict | None = None) -> str:
 <ul>{where}</ul>
 <h2>{T['label_h']}</h2>
 <ul class="names">{label}</ul>
-<h2>{T['related_h']}</h2>
+{seen}<h2>{T['related_h']}</h2>
 <div class="dt-grid">{related}</div>
 <h2>{T['sources_h']}</h2>
 <p class="note">{T['sources_note']}</p>
@@ -365,13 +378,21 @@ def index_page(lang: str = "en", items: list | None = None) -> str:
 """ + foot(lang, INDEX_JS)
 
 
+def check_term(t: dict) -> None:
+    slug = t["slug"]
+    if t["family"] not in FAMILIES:
+        raise ValueError(f"{slug}.family: unknown {t['family']!r}")
+    if not set(t["related"]) <= set(BY_SLUG) or slug in t["related"]:
+        raise ValueError(f"{slug}.related: bad slugs {t['related']}")
+    if not t["sources"] or not all(u.startswith("https://") for _, u in t["sources"]):
+        raise ValueError(f"{slug}.sources: need at least one https source")
+    if t.get("episode", "") and not t["episode"].startswith("https://"):
+        raise ValueError(f"{slug}.episode: must be empty or an https link")
+
+
 def check() -> None:
-    slugs = set(BY_SLUG)
     for t in TERMS:
-        assert t["family"] in FAMILIES, t["slug"]
-        assert set(t["related"]) <= slugs, (t["slug"], set(t["related"]) - slugs)
-        assert t["slug"] not in t["related"], t["slug"]
-        assert t["sources"] and all(u.startswith("https://") for _, u in t["sources"]), t["slug"]
+        check_term(t)
     for lang in ("en", "fr", "ar"):
         assert set(UI[lang]) == set(UI["en"]), lang
         assert set(UI[lang]["fam"]) == set(FAMILIES) == set(UI[lang]["fam1"]), lang

@@ -60,11 +60,11 @@
 
 ### Task 3: Dictionary generator and pages
 **Files:** `scripts/make_dictionary.py`, `dictionary/*.html`, `sitemap.xml`, `tests/test_dictionary.py`.
-- [ ] Tests first: English output equals committed files after `i18n_pages.Site().apply`; heat chart only on heat terms; "Seen in the factory" only when `episode` is set; FR page has `lang="fr"`, `../../assets/site.css`, `utm_content=<slug>-fr`; AR page has `dir="rtl"`; UI tables complete in 3 languages; number change in an overlay raises `numbers differ`; missing field raises `<slug>.<field>`.
-- [ ] Generator modelled on `make_additives.py`: `localized()`, `head()`, `foot()`, `term_page()`, `index_page()`, `heat_chart()` (HTML/CSS bars), `check()`, CLI `pages|check`.
-- [ ] Index: term of the day (date-based, hidden without JS), filter box + chips (hidden without JS), grouped cards with `sd-reveal`, heat chart, links, note, `DefinedTermSet` JSON-LD. Meta descriptions 110–165 chars in every language.
-- [ ] Add English URLs (`dictionary/`, each term) to `sitemap.xml`, run the generator (it runs `i18n_pages`).
-- [ ] Commit "Add Factory Dictionary pages".
+- [x] Tests first: English output equals committed files after `i18n_pages.Site().apply`; heat chart only on heat terms; "Seen in the factory" only when `episode` is set; FR page has `lang="fr"`, `../../assets/site.css`, `utm_content=<slug>-fr`; AR page has `dir="rtl"`; UI tables complete in 3 languages; number change in an overlay raises `numbers differ`; missing field raises `<slug>.<field>`.
+- [x] Generator modelled on `make_additives.py`: `localized()`, `head()`, `foot()`, `term_page()`, `index_page()`, `heat_chart()` (HTML/CSS bars), `check()`, CLI `pages|check`.
+- [x] Index: term of the day (date-based, hidden without JS), filter box + chips (hidden without JS), grouped cards with `sd-reveal`, heat chart, links, note, `DefinedTermSet` JSON-LD. Meta descriptions 110–165 chars in every language.
+- [x] Add English URLs (`dictionary/`, each term) to `sitemap.xml`, run the generator (it runs `i18n_pages`).
+- [x] Commit "Add Factory Dictionary pages".
 
 ### Task 4: French and Arabic Dictionary
 **Files:** `scripts/i18n/fr/dictionary.py`, `scripts/i18n/ar/dictionary.py`.
