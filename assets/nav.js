@@ -68,7 +68,7 @@
           buy: "Le prendre · 9 $", guideLang: "En anglais.", tools: "Outils gratuits", more: "Plus dans : ", side: "Plus sur ce site",
           decoder: ["Décodeur d’ingrédients", "collez ou scannez une étiquette"], additives: ["Fiches additifs (E)", "à quoi sert chaque code"],
           fvk: ["Usine ou cuisine", "peut-on le faire maison ?"], kot: ["Keep or Toss", "combien de temps se garde un aliment"],
-          dict: ["Dictionnaire de l’usine", "ce qui se passe dans les usines"],
+          dict: ["Dictionnaire de l’usine", "ce qui se passe dans les usines alimentaires"],
           home: "Accueil Supermarket Decoder", nav: "Rubriques principales", sec: { "decoder": "Décodeur", "dictionary": "Dictionnaire", "additives": "Additifs (E)", "factory-vs-kitchen": "Usine ou cuisine", "free-resources": "Guides gratuits" },
           search: "Rechercher sur le site", searchPh: "Rechercher : sucre, E471, UHT…", searchBtn: "Rechercher", close: "Fermer la recherche",
           noMatch: "Aucun résultat. Essayez un mot plus simple, comme « sucre » ou « E471 ».", showing1: "1 page trouvée.",
@@ -80,7 +80,7 @@
           fvk: ["المصنع أم المطبخ", "هل يمكن صنعه في البيت؟"], kot: ["Keep or Toss", "كم يدوم الطعام"],
           dict: ["قاموس المصنع", "ما يحدث داخل مصانع الغذاء"],
           home: "الصفحة الرئيسية لـ Supermarket Decoder", nav: "الأقسام الرئيسية", sec: { "decoder": "المفكّك", "dictionary": "القاموس", "additives": "الإضافات (E)", "factory-vs-kitchen": "المصنع أم المطبخ", "free-resources": "أدلة مجانية" },
-          search: "ابحث في الموقع", searchPh: "ابحث: سكر، E471، UHT…", searchBtn: "بحث", close: "إغلاق البحث",
+          search: "ابحث في الموقع", searchPh: "ابحث: سكر أو E471 أو UHT…", searchBtn: "بحث", close: "إغلاق البحث",
           noMatch: "لا نتيجة. جرّب كلمة أبسط، مثل «سكر» أو «E471».", showing1: "صفحة واحدة مطابقة.",
           showingN: "عدد الصفحات المطابقة: {n}.", none: "لا توجد صفحات مطابقة.", cover: "غلاف كتاب Supermarket Decoder الإلكتروني" }
   }[lang];

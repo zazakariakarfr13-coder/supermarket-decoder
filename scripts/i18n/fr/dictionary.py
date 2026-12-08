@@ -51,7 +51,7 @@ TR = {
     "homogenisation": dict(
         term="Homogénéisation",
         short="Faire passer le lait sous haute pression dans un passage minuscule pour que la matière grasse ne remonte plus à la surface.",
-        what="Le lait est pompé à haute pression à travers une valve très étroite. Ses globules de matière grasse passent ainsi de jusqu’à 18 micromètres à moins de 2 micromètres, et se répartissent uniformément dans le lait.",
+        what="Le lait est pompé à haute pression à travers une valve très étroite. Ses globules de matière grasse, qui mesurent jusqu’à 18 micromètres, sont réduits à moins de 2 micromètres et se répartissent uniformément dans le lait.",
         why="Dans un lait non traité, la matière grasse remonte et forme une couche de crème. Des globules plus petits restent mélangés, donc chaque verre a le même goût.",
         changes="Le lait homogénéisé paraît plus blanc et plus crémeux en bouche, sans couche de crème sur le dessus. C’est une étape mécanique : rien n’est ajouté.",
         where=["La plupart des laits de supermarché", "Crème et yaourt", "Préparation pour crème glacée", "Boissons végétales"],
@@ -72,7 +72,7 @@ TR = {
         what="La farine et l’eau entrent dans un fourreau où une vis qui tourne les mélange, les comprime et les chauffe. La pâte cuite est forcée à travers une ouverture façonnée appelée filière. Dans beaucoup de produits, la chute brutale de pression transforme instantanément l’eau en vapeur et la pâte gonfle.",
         why="Une seule machine continue peut mélanger, cuire et façonner l’aliment en une seule étape, dans presque n’importe quelle forme.",
         changes="Elle donne la texture légère, croustillante et soufflée de nombreuses céréales et biscuits apéritifs. L’extrusion est un procédé à haute température et temps court, ce qui limite les pertes de certains nutriments.",
-        where=["Céréales du petit-déjeuner en forme et soufflées", "Biscuits apéritifs soufflés au maïs", "Pâtes sèches", "Protéines végétales texturées pour les alternatives à la viande"],
+        where=["Céréales du petit-déjeuner façonnées et soufflées", "Biscuits apéritifs soufflés au maïs", "Pâtes sèches", "Protéines végétales texturées pour les alternatives à la viande"],
         label=["soufflé", "extrudé", "protéines végétales texturées"],
     ),
     "hydrogenation": dict(
@@ -183,7 +183,7 @@ TR = {
         short="Combien de temps un aliment reste sûr et à son meilleur, indiqué sur l’emballage par une date.",
         what="Les fabricants testent combien de temps un produit se conserve dans les conditions de stockage indiquées sur l’étiquette. Ils impriment ensuite l’une de deux dates. La date limite de consommation (DLC, « à consommer jusqu’au ») concerne la sécurité. La date de durabilité minimale (DDM, « à consommer de préférence avant ») concerne la qualité.",
         why="Elle indique aux magasins et aux clients quand vendre, consommer ou jeter l’aliment, et elle fixe les règles de stockage, comme le garder au réfrigérateur.",
-        changes="Après une DLC, ne mangez pas l’aliment même s’il a l’air et l’odeur normaux. Après une DDM, il est généralement encore sûr, mais son goût et sa texture peuvent ne plus être optimaux. Chaque date n’est valable que si les conditions de conservation sont respectées.",
+        changes="Après une DLC, ne mangez pas l’aliment même s’il semble normal à l’œil et à l’odeur. Après une DDM, il est généralement encore sûr, mais son goût et sa texture peuvent ne plus être optimaux. Chaque date n’est valable que si les conditions de conservation sont respectées.",
         where=["DLC : viande et poisson frais, lait et plats préparés", "DDM : conserves, produits secs, surgelés et snacks"],
         label=["à consommer jusqu’au", "à consommer de préférence avant", "à consommer de préférence avant fin"],
     ),

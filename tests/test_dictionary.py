@@ -147,6 +147,13 @@ class DictionaryPageTests(unittest.TestCase):
         for v in md.UI["ar"].values():
             self.assertIsNone(re.search(r"[\u0660-\u0669\u06f0-\u06f9]", str(v)))
 
+    def test_arabic_degree_sign_has_direction_mark(self):
+        # A bare "°" at the start of a run flips to the wrong side in RTL ("(Bx°)"); a left-to-right mark fixes it.
+        from i18n.ar.dictionary import TR
+        for slug, fields in TR.items():
+            for v in (fields["term"], *fields["label"]):
+                self.assertFalse(v.startswith("°") or "(°" in v, f"{slug}: {v}")
+
     def test_number_change_fails(self):
         tr = mirror()
         tr["htst"]["what"] = tr["htst"]["what"].replace("72 °C", "75 °C")
