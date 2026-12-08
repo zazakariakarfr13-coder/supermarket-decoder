@@ -104,7 +104,7 @@ UI = {
         "idx_back": "← All free resources",
         "chart_title": "Heat treatments compared (temperature)",
         "chart_cap": "Minimum temperature and holding time. In general, the hotter the treatment, the shorter the hold. Pasteurisation figures come from US rules, UHT from UK rules.",
-        "chart_src": "Chart sources",
+        "chart_src": "Chart sources", "deg": "°C",
         "vat": "Batch pasteurisation", "htst": "HTST pasteurisation", "up": "Ultra-pasteurised (US)", "uht": "UHT",
         "t_vat": "30 min", "t_htst": "15 s", "t_up": "2 s", "t_uht": "1 s",
         "ld_set": "Supermarket Decoder Factory Dictionary",
@@ -138,7 +138,7 @@ UI = {
         "idx_back": "← Toutes les ressources gratuites",
         "chart_title": "Les traitements thermiques comparés (température)",
         "chart_cap": "Température minimale et temps de maintien. En général, plus le traitement est chaud, plus le maintien est court. Pasteurisation selon les règles américaines ; UHT selon les règles britanniques.",
-        "chart_src": "Sources du graphique",
+        "chart_src": "Sources du graphique (en anglais)", "deg": "°C",
         "vat": "Pasteurisation en cuve", "htst": "Pasteurisation HTST", "up": "Ultra-pasteurisé (États-Unis)", "uht": "UHT",
         "t_vat": "30 min", "t_htst": "15 s", "t_up": "2 s", "t_uht": "1 s",
         "ld_set": "Dictionnaire de l’usine Supermarket Decoder",
@@ -172,7 +172,7 @@ UI = {
         "idx_back": "→ كل الموارد المجانية",
         "chart_title": "مقارنة المعالجات الحرارية (درجة الحرارة)",
         "chart_cap": "أدنى درجة حرارة ومدة الإبقاء. وبوجه عام، كلما ارتفعت الحرارة قصرت مدة الإبقاء. أرقام البسترة من القواعد الأمريكية، وأرقام UHT من القواعد البريطانية.",
-        "chart_src": "مصادر الرسم البياني",
+        "chart_src": "مصادر الرسم البياني (بالإنجليزية)", "deg": "°م",
         "vat": "بسترة في حوض", "htst": "بسترة HTST", "up": "فائق البسترة (الولايات المتحدة)", "uht": "UHT",
         "t_vat": "30 دقيقة", "t_htst": "15 ثانية", "t_up": "2 ثانية", "t_uht": "1 ثانية",
         "ld_set": "قاموس المصنع من Supermarket Decoder",
@@ -267,7 +267,7 @@ def heat_chart(lang: str) -> str:
         hot = " hot" if temp >= 100 else ""
         rows.append(f'<div class="hc-row"><span class="hc-l">{E(T[key])}</span><span class="hc-track">'
                     f'<span class="hc-bar{hot}" style="width:{temp / 150 * 100:.1f}%"></span></span>'
-                    f'<span class="hc-v" dir="ltr">{temp} °C · <bdi>{E(T[tkey])}</bdi></span></div>')
+                    f'<span class="hc-v" dir="ltr">{temp} {T["deg"]} · <bdi>{E(T[tkey])}</bdi></span></div>')
     return (f'<figure class="heat" role="group" aria-label="{E(T["chart_title"])}"><div class="hc">' + "".join(rows)
             + f'</div><figcaption>{E(T["chart_cap"])}<span class="hc-src-h">{E(T["chart_src"])}</span><ol class="src hc-src">'
             + "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, u in CHART_SOURCES)

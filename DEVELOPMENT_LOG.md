@@ -374,3 +374,16 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
   - FR: "Ferments lactiques (cultures starter)" ("starter" is an anglicism; "levains lactiques" is an option); "Séchage par atomisation"; "Stérilisation en autoclave (appertisation)"; "Conditionnement sous atmosphère modifiée (MAP)" with label "conditionné sous atmosphère protectrice".
   - AR: «السلق (التبييض)» for blanching; «المعالجة في المعقّم (التعليب)» for retort; «البادئات اللبنية (المزارع اللبنية)» for lactic cultures; «النشاط المائي» for water activity; «دهن مقسّى» on the hydrogenation label list; «الرفراكتومتر (مقياس الانكسار)» for refractometer.
 - Owner wording decisions applied (same day): FR lactic cultures = "Ferments lactiques"; AR blanching = «السلق السريع (التبييض)», retort = «التعقيم في الأوتوكلاف (التعليب)», hydrogenation labels «زيوت نباتية مهدرجة» and «دهون مهدرجة» (instead of «دهن مقسّى»), refractometer = «مقياس الانكسار (الرفراكتومتر)». Kept: atomisation, appertisation, MAP, «البادئات اللبنية», «النشاط المائي». Pages and search index regenerated.
+
+### 2026-12-08 — Review team audit of Tasks 0–4 (`/review-all`)
+
+- Merged `origin/main` (PR #3, review team) into the branch first. The four reviewers ran in parallel (as general agents following `.claude/agents/*.md`, since this session predates them); the re-review used `work-reviewer` directly: **PASS**.
+- **Found and fixed:**
+  - Rule 4: the heat chart's figures had no source on the index, blanching and sterilisation pages, and its caption contradicted the bars. The chart now carries its own source list (21 CFR 1240.61, 21 CFR 131.3, UK SI 1995/1086) and a test checks it.
+  - Dead FAO dairy-glossary link and the FAO table-of-contents link were replaced by the Codex milk code, the Codex juice standard PDF, FAO chapter pages and 21 CFR 113.3 (all checked today; rows added to `verified-sources.md`). The water-activity line was rewritten to match 21 CFR 113.3.
+  - Without JS the term-of-the-day box and filters showed (page CSS beat `hidden`). Fixed, with a test.
+  - Top bar: visible focus ring; current section scrolled into view on phones (it ran before `nav.css` loaded and was wrong in RTL); bar after the skip link; phone scroll-padding; reduced-motion hover.
+  - Arabic: hold time used the storage word; the Brix degree sign flipped in RTL (left-to-right mark plus a test); chart unit «°م». About ten smaller FR/AR wording fixes.
+- **Open (minor):** claims whose only sources are on hosts this sandbox can't reach (legislation.gov.uk: UHT 135 °C · 1 s; eur-lex: apple Brix 11.2, while Codex gives 11.5; britannica/uoguelph: 18 µm / 2 µm; fda.gov; food.gov.uk; efsa; pubmed; wsu; springer; gov.mb.ca; idfa) are not re-verified. 21 CFR 1240.61 shows twice on heat pages (chart + page sources). The 1240.61 temperatures are 3 °C higher for cream and sweetened products.
+- **Words for the owner:** AR «البروتين النباتي المحبَّب», «خمائر» on yogurt labels, «الجعة», the long shelf-life heading; FR "pickles".
+- Checks: `check_site.py` passes (206 pages, 0 warnings), 58 Python and 7 JS tests, twins and i18n checks clean.
