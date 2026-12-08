@@ -75,9 +75,9 @@
 
 ### Task 5: Search, menu, docs, PR
 **Files:** `scripts/make_search_index.py`, `assets/search-index*.json`, `README.md`, `DEVELOPMENT_LOG.md`.
-- [ ] Add group "Factory Dictionary" (FR "Dictionnaire de l’usine", AR "قاموس المصنع") after "E-numbers"; fixed label for the index; term labels = title before ":".
-- [ ] Add the Dictionary to the side-column "Free tools" list in `nav.js`.
-- [ ] Run search index, `check_site.py`, all tests; browser check; README + log entry.
+- [x] Add group "Factory Dictionary" (FR "Dictionnaire de l’usine", AR "قاموس المصنع") after "E-numbers"; fixed label for the index; term labels = title before ":".
+- [x] Add the Dictionary to the side-column "Free tools" list in `nav.js`.
+- [x] Run search index, `check_site.py`, all tests; browser check; README + log entry.
 - [ ] Open PR "Phase 1: top bar + Factory Dictionary"; ask the owner to approve the merge.
 
 ## Phase 2 — See the process

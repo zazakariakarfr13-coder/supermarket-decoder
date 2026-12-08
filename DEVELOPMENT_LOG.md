@@ -387,3 +387,10 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - **Open (minor):** claims whose only sources are on hosts this sandbox can't reach (legislation.gov.uk: UHT 135 °C · 1 s; eur-lex: apple Brix 11.2, while Codex gives 11.5; britannica/uoguelph: 18 µm / 2 µm; fda.gov; food.gov.uk; efsa; pubmed; wsu; springer; gov.mb.ca; idfa) are not re-verified. 21 CFR 1240.61 shows twice on heat pages (chart + page sources). The 1240.61 temperatures are 3 °C higher for cream and sweetened products.
 - **Words for the owner:** AR «البروتين النباتي المحبَّب», «خمائر» on yogurt labels, «الجعة», the long shelf-life heading; FR "pickles".
 - Checks: `check_site.py` passes (206 pages, 0 warnings), 58 Python and 7 JS tests, twins and i18n checks clean.
+
+### 2026-12-08 — Explore and return, Task 5: search, menu, docs
+
+- Search/menu group "Factory Dictionary" (FR « Dictionnaire de l’usine », AR «قاموس المصنع») sits right after E-numbers, with a fixed index label and term labels cut at ":"; the Dictionary is in the side-column "Free tools" list. Both came with PR #1 and were verified; a new test locks the group order, labels and entry count in all three languages (59 Python tests).
+- README: Dictionary (generator, check mode, `episode` reel block, source rules, `/add-dictionary-term`), the top bar in `nav.js`/`nav.css`, and the current design and plan in `docs/superpowers/`.
+- Checks: `check_site.py` passes (206 pages, 0 warnings), 59 Python + 7 JS tests, twins and i18n checks clean, search indexes unchanged after regeneration. Browser (Playwright): E471 page in EN and AR at 390 and 1366 px — ☰ menu shows the Dictionary group (21 links) after E-numbers, side column links to the Dictionary, no console errors. `work-reviewer`: its two paperwork findings (this entry, the plan ticks) and three minors fixed.
+- Next: open the Phase 1 PR (replaces PR #1) and wait for the owner's merge approval.

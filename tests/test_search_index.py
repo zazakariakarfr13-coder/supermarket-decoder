@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import make_search_index as msi  # noqa: E402
+from dictionary_data import TERMS  # noqa: E402
 
 PAGE = '<html><head><title>{t} | Supermarket Decoder</title><meta name="description" content="d"></head><body><h1>{t}</h1></body></html>'
 
@@ -13,6 +14,21 @@ PAGE = '<html><head><title>{t} | Supermarket Decoder</title><meta name="descript
 class SearchIndexTests(unittest.TestCase):
     def test_english_file_is_current_and_unchanged_format(self):
         self.assertEqual((ROOT / "assets/search-index.json").read_text(encoding="utf-8"), msi.render("en"))
+
+    def test_factory_dictionary_group(self):
+        import json
+        names = {"en": ("E-numbers", "Factory Dictionary", "All factory terms"),
+                 "fr": ("Additifs (E)", "Dictionnaire de l’usine", "Tous les termes de l’usine"),
+                 "ar": ("الإضافات (E)", "قاموس المصنع", "كل مصطلحات المصنع")}
+        for lang, (before, group, index_label) in names.items():
+            data = json.loads(msi.render(lang))
+            g = data["groups"]
+            self.assertEqual(g.index(group), g.index(before) + 1, lang)  # right after E-numbers
+            pages = [p for p in data["pages"] if p["g"] == group]
+            self.assertEqual(len(pages), len(TERMS) + 1, lang)  # index + every term
+            self.assertEqual(pages[0]["t"], index_label, lang)
+            for p in pages:
+                self.assertNotIn(":", p["t"], lang)  # term label = title before ":"
 
     def test_languages_are_kept_apart(self):
         with tempfile.TemporaryDirectory() as d:
