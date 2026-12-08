@@ -41,6 +41,10 @@ S_FDA_PHO = ("US FDA: Final determination regarding partially hydrogenated oils 
              "https://www.fda.gov/food/food-additives-petitions/final-determination-regarding-partially-hydrogenated-oils-removing-trans-fat")
 S_SPRINGER_DRY = ("Springer: Extraction, concentration and drying, using instant coffee as an example (food engineering chapter)",
                   "https://rd.springer.com/chapter/10.1007/978-981-10-0442-1_4")
+S_ECFR_BRIX = ("US Code of Federal Regulations, 7 CFR 93.2: definitions, Brix (percent by weight of soluble solids)",
+               "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-I/subchapter-E/part-93/subpart-A/section-93.2")
+S_FAO_STER = ("FAO: Fruit and vegetable processing, chapter 5: general procedures for preservation (sterilisation and canning)",
+              "https://www.fao.org/4/V5030E/V5030E0e.htm")
 S_EU_JUICE = ("EU Directive 2009/106/EC on fruit juices: juice from concentrate and minimum Brix values",
               "https://eur-lex.europa.eu/eli/dir/2009/106/oj")
 S_CODEX_JUICE = ("Codex Alimentarius: Task Force on Fruit and Vegetable Juices (General Standard CXS 247-2005)",
@@ -268,26 +272,26 @@ TERMS = [
     dict(
         slug="retort", term="Retort processing (canning)", family="packaging",
         short="Heating food after it is sealed in its can, jar or pouch, inside a giant pressure cooker.",
-        what="The food is filled into cans, jars or pouches and sealed. The closed packs then go into a retort, a large pressure vessel where steam or hot water heats them well above the temperature of boiling water for a calculated time.",
+        what="The food is filled into cans, jars or pouches and sealed. The closed packs then go into a retort, a large pressure vessel where steam or hot water under pressure heats them for a calculated time. For low-acid foods like vegetables, the heat is often between 116 and 121 °C.",
         why="It makes low-acid foods like vegetables, beans, fish and meat commercially sterile, so the sealed pack keeps for years.",
         changes="The long heating softens texture and gives canned food its typical cooked taste. Because the pack is sealed first, nothing can get back in until it is opened.",
         where=["Canned beans, vegetables and soups", "Canned tuna and sardines", "Ready meals in pouches", "Pet food cans"],
         label=["canned", "sterilised"],
         related=["sterilisation", "aseptic-filling", "blanching"],
-        sources=[S_ECFR_113],
+        sources=[S_ECFR_113, S_FAO_STER],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Measures ----------------
     dict(
         slug="brix", term="Brix (°Bx)", family="measures",
         short="A measure of how much dissolved sugar and other solids are in a liquid.",
-        what="The more dissolved solids, mostly sugars, a liquid holds, the higher its Brix. It is measured with a refractometer, which reads how much the liquid bends light.",
+        what="One degree Brix means about 1 gram of dissolved solids, mostly sugars, in 100 grams of liquid. It is measured with a refractometer, which reads how much the liquid bends light.",
         why="Factories use it to check ripeness, sweetness and the strength of juices, jams and syrups. For juice made from concentrate, EU rules set a minimum Brix: for apple juice it is 11.2.",
         changes="It's a quality check, not a processing step. It helps make sure water added back to concentrate brings the juice back to normal strength, not weaker.",
         where=["Fruit juices and nectars", "Jams and fruit spreads", "Soft drinks and syrups", "Tomato products"],
         label=["°Brix", "from concentrate"],
         related=["concentration"],
-        sources=[S_EU_JUICE, S_CODEX_JUICE],
+        sources=[S_ECFR_BRIX, S_EU_JUICE, S_CODEX_JUICE],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(

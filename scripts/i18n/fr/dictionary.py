@@ -162,7 +162,7 @@ TR = {
     "retort": dict(
         term="Stérilisation en autoclave (appertisation)",
         short="Chauffer l’aliment après l’avoir scellé dans sa boîte, son bocal ou son sachet, dans un énorme autocuiseur.",
-        what="L’aliment est mis en boîtes, bocaux ou sachets, puis fermé. Les emballages fermés passent ensuite dans un autoclave, une grande cuve sous pression où la vapeur ou l’eau chaude les chauffe bien au-delà de la température de l’eau bouillante pendant un temps calculé.",
+        what="L’aliment est mis en boîtes, bocaux ou sachets, puis fermé. Les emballages fermés passent ensuite dans un autoclave, une grande cuve sous pression où la vapeur ou l’eau chaude sous pression les chauffe pendant un temps calculé. Pour les aliments peu acides comme les légumes, la chaleur atteint souvent entre 116 et 121 °C.",
         why="Elle rend commercialement stériles les aliments peu acides comme les légumes, les légumineuses, le poisson et la viande, si bien que l’emballage fermé se garde des années.",
         changes="Le long chauffage ramollit la texture et donne aux conserves leur goût de cuit typique. Comme l’emballage est fermé avant, rien ne peut y entrer jusqu’à son ouverture.",
         where=["Haricots, légumes et soupes en conserve", "Thon et sardines en conserve", "Plats préparés en sachet", "Boîtes d’aliments pour animaux"],
@@ -172,7 +172,7 @@ TR = {
     "brix": dict(
         term="Degré Brix (°Bx)",
         short="Une mesure de la quantité de sucre et d’autres matières dissoutes dans un liquide.",
-        what="Plus un liquide contient de matières dissoutes, surtout des sucres, plus son Brix est élevé. On le mesure avec un réfractomètre, qui lit à quel point le liquide dévie la lumière.",
+        what="Un degré Brix correspond à environ 1 gramme de matières dissoutes, surtout des sucres, dans 100 grammes de liquide. On le mesure avec un réfractomètre, qui lit à quel point le liquide dévie la lumière.",
         why="Les usines l’utilisent pour contrôler la maturité, le goût sucré et la concentration des jus, confitures et sirops. Pour les jus à base de concentré, les règles de l’UE fixent un Brix minimum : pour le jus de pomme, il est de 11.2.",
         changes="C’est un contrôle de qualité, pas une étape de transformation. Il permet de vérifier que l’eau rajoutée au concentré ramène le jus à sa concentration normale, pas en dessous.",
         where=["Jus de fruits et nectars", "Confitures et pâtes à tartiner aux fruits", "Boissons rafraîchissantes et sirops", "Produits à base de tomate"],
