@@ -6,10 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from dictionary_data import BY_SLUG as TERMS_BY_SLUG  # noqa: E402
-try:
-    from howitsmade_data import BY_SLUG, PROCESSES  # noqa: E402
-except ModuleNotFoundError:  # written test-first (plan Task 6); the data module lands in the next commit
-    BY_SLUG, PROCESSES = None, None
+from howitsmade_data import BY_SLUG, PROCESSES  # noqa: E402
 
 # E-codes like E471 are names, not figures; everything else that looks like a number must be verified.
 NUM = re.compile(r"(?<![A-Za-z\d.,])\d+(?:[.,]\d+)?")
@@ -27,7 +24,6 @@ def texts(p):
         yield f"variants[{i}]", label
 
 
-@unittest.skipIf(PROCESSES is None, "scripts/howitsmade_data.py not written yet")
 class HowItsMadeDataTests(unittest.TestCase):
     def test_the_five_processes(self):
         self.assertEqual([p["slug"] for p in PROCESSES], ["milk", "butter", "yogurt", "wheat-flour", "instant-coffee"])
