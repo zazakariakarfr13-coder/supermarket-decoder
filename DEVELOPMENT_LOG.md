@@ -326,3 +326,71 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - **Privacy/boundaries:** paid PDF, customer/order records and credentials remain outside the public repository. No buyer-level data copied, no social posts, no purchases.
 - **Next:** (1) approve/correct the two known Pinterest destinations, (2) manual scanner/privacy and accessibility QA, (3) review CDN integrity/CSP as a separate testable task, (4) measure language-tagged outbound clicks before revising the funnel or pricing.
 - **2026-12-02 – Promotion extended:** `LAUNCH40` (40% off, Supermarket Decoder only) extended in Gumroad to 29 December 2026, 23:59 Europe/Paris (22:59 UTC); Gumroad reports it active. Site copy (EN/FR/AR homepage and Episode 02) and client-side cutoffs moved to the same time.
+
+### 2026-12-08 — Top bar and Factory Dictionary (branch `factory-dictionary-topbar`)
+
+- **Top bar on every page** (`assets/nav.js`, `assets/nav.css`): brand, five main sections (Decoder, Dictionary, E-numbers, Factory vs. Kitchen, Free guides) with the current one highlighted, site-wide search (same index and ranking as the homepage search), and the ☰ menu moved inside. Sticky, swipeable section row on phones, EN/FR/AR, RTL-safe; plain page headers stay for no-JS readers. Optional `.sd-reveal` fade-in, skipped for reduced motion.
+- **Factory Dictionary** (`dictionary/`, `fr/dictionary/`, `ar/dictionary/`): 20 sourced terms in 6 families, index with term of the day, family filters and a heat-treatment chart; term pages with related terms, numbered sources and `DefinedTerm` structured data. New search/menu group "Factory Dictionary". Sitemap: 63 new URLs.
+- Owner rules recorded in the design doc: neutral tone, no personal stories in content, the paid guide is only pointed to, never paraphrased.
+- Checks: `check_site.py` passes (206 pages), 48 Python tests and 4 JS tests pass. Visual check in Chrome at 1366 px and 390 px (EN, FR, AR).
+- Next (planned in the design doc): How It's Made process maps (phase 2); product of the week, daily game, vote and decoder level (phase 3).
+
+
+### 2026-12-08 — Explore and return, Task 0: starting point
+
+- Owner chose to **keep PR #1** (`factory-dictionary-topbar`). It is merged into the working branch `claude/awesome-lamport-k87xpp` (on top of `main` with the handoff docs). Tasks 1–5 will run as review-and-fix passes against the spec.
+- Checks after the merge: `check_site.py` passes (206 pages), 48 Python tests and 4 JS tests pass.
+- Note: on Node 22, `node --test tests/js/` (a directory) fails to start; run `node --test tests/js/*.cjs` instead.
+
+### 2026-12-08 — Explore and return, Task 1: top bar (review-and-fix)
+
+- Reviewed PR #1's top bar against spec Section 1: brand, section links with gold current pill, bar search (shared `wireBox`, Enter/Escape), ☰ menu inside the bar with the old fixed CSS kept as fallback, sticky + scroll shadow, `scroll-padding-top`, side-column offset, ≤ 980 px two-row layout, print, plain `header` hidden, `.sd-reveal` with `translate` and reduced-motion skip — all present.
+- Fixed: the sections now live in one `SECTIONS` array with labels keyed by section in `T.sec` (en/fr/ar), so How It's Made and Play can be added in one place; new exported pure helper `sectionOf(path)` (strips `fr/`/`ar/`, homepage → none) drives the highlight. 3 new node tests (7 total).
+- Browser check (Playwright, Chromium): home, decoder, `additives/e471`, `factory-vs-kitchen/oreos`, `story/`, `dictionary/` in EN and AR at 390 and 1366 px — no overlap, no horizontal scroll, correct section highlighted. Only console errors: the external Gumroad cover image, blocked by the sandbox network.
+- Checks: `check_site.py` passes, 48 Python tests, 7 JS tests.
+
+### 2026-12-08 — Explore and return, Task 2: Dictionary data (review-and-fix)
+
+- PR #1's 20 terms match the spec list; all families used; related links and https sources OK; every cited source URL is in `docs/content/verified-sources.md`.
+- Added the `episode=""` field to every term (reel link for "Seen in the factory", hidden while empty).
+- New tests: `episode` present (empty or https), every number in `short/what/why/changes/where` appears in `verified-sources.md` (E-codes skipped as names), no first-person words in lists (51 Python tests).
+- Rule 4 fix: the Brix "1 g per 100 g" definition and retort "above 100 °C" were not backed by a verified source (still under "To verify"; eCFR and FAO unreachable from this session). Rewritten without figures in EN, FR and AR; 6 pages regenerated.
+- Checks: `check_site.py` passes, 51 Python + 7 JS tests; Brix and Retort pages viewed in EN and AR at 390/1366 px, no console errors.
+- Follow-up (same day, after the owner opened eCFR and FAO to the session): both figures verified and restored in EN, FR and AR. Brix: "1 gram per 100 grams" from 7 CFR 93.2 (percent by weight of soluble solids; refractometer), added as a source on the page. Retort: "for low-acid foods often between 116 and 121 °C" from FAO Bulletin 119, ch. 5, added as a source. `verified-sources.md` updated; both removed from "To verify"; university/extension sources kept as backups.
+
+### 2026-12-08 — Explore and return, Task 3: Dictionary generator and pages (review-and-fix)
+
+- Reviewed `scripts/make_dictionary.py` and the 63 pages against spec Section 2: index (term of the day and filters hidden without JS, grouped cards with `sd-reveal`, heat chart, links, note, `DefinedTermSet`) and term pages (sections, heat chart on heat terms only, numbered sources in a new tab, one guide link, `DefinedTerm`) match. All 21 English URLs are in `sitemap.xml`; meta descriptions are 110–165 characters in all three languages.
+- Added **"Seen in the factory"** (FR "Vu à l’usine", AR «من داخل المصنع»): shown only when a term's `episode` is set, as a plain link to the reel in a new tab (no embed script). New `check_term()` rejects a non-https episode.
+- New tests (55 Python total): block present only with an episode (EN, AR), episode must be https, meta description length for every generated page in every language, JS-only blocks hidden in the HTML.
+- Browser check: index EN/AR with JS and EN without JS (all 20 cards readable), a temporary term page with an episode in EN/AR at 390/1366 px (removed afterwards). No console errors except the Gumroad cover image, which the sandbox blocks.
+
+### 2026-12-08 — Explore and return, Task 4: French and Arabic Dictionary (review-and-fix)
+
+- Reviewed all 20 terms in `scripts/i18n/fr/dictionary.py` and `scripts/i18n/ar/dictionary.py` and the FR/AR UI strings: every text field translated, same list lengths and numbers (guard), French uses "vous", Arabic is Modern Standard Arabic with Western digits; label lists mix the French and Arabic words seen on Moroccan packs.
+- Fixes: French decimals written the French way ("11,2", "0,85"; the guard reads them as the same numbers); French heading "Où on le rencontre" → "Où vous le rencontrez"; curly apostrophe in the French words on Arabic label lists. New test: Arabic text uses Western digits only (56 Python tests).
+- `make_dictionary.py check` ok; pages regenerated; FR and AR pages viewed at 390/1366 px, no console errors.
+- **Terms for the owner to check** (shipped as written, listed in the Phase 1 PR):
+  - FR: "Ferments lactiques (cultures starter)" ("starter" is an anglicism; "levains lactiques" is an option); "Séchage par atomisation"; "Stérilisation en autoclave (appertisation)"; "Conditionnement sous atmosphère modifiée (MAP)" with label "conditionné sous atmosphère protectrice".
+  - AR: «السلق (التبييض)» for blanching; «المعالجة في المعقّم (التعليب)» for retort; «البادئات اللبنية (المزارع اللبنية)» for lactic cultures; «النشاط المائي» for water activity; «دهن مقسّى» on the hydrogenation label list; «الرفراكتومتر (مقياس الانكسار)» for refractometer.
+- Owner wording decisions applied (same day): FR lactic cultures = "Ferments lactiques"; AR blanching = «السلق السريع (التبييض)», retort = «التعقيم في الأوتوكلاف (التعليب)», hydrogenation labels «زيوت نباتية مهدرجة» and «دهون مهدرجة» (instead of «دهن مقسّى»), refractometer = «مقياس الانكسار (الرفراكتومتر)». Kept: atomisation, appertisation, MAP, «البادئات اللبنية», «النشاط المائي». Pages and search index regenerated.
+
+### 2026-12-08 — Review team audit of Tasks 0–4 (`/review-all`)
+
+- Merged `origin/main` (PR #3, review team) into the branch first. The four reviewers ran in parallel (as general agents following `.claude/agents/*.md`, since this session predates them); the re-review used `work-reviewer` directly: **PASS**.
+- **Found and fixed:**
+  - Rule 4: the heat chart's figures had no source on the index, blanching and sterilisation pages, and its caption contradicted the bars. The chart now carries its own source list (21 CFR 1240.61, 21 CFR 131.3, UK SI 1995/1086) and a test checks it.
+  - Dead FAO dairy-glossary link and the FAO table-of-contents link were replaced by the Codex milk code, the Codex juice standard PDF, FAO chapter pages and 21 CFR 113.3 (all checked today; rows added to `verified-sources.md`). The water-activity line was rewritten to match 21 CFR 113.3.
+  - Without JS the term-of-the-day box and filters showed (page CSS beat `hidden`). Fixed, with a test.
+  - Top bar: visible focus ring; current section scrolled into view on phones (it ran before `nav.css` loaded and was wrong in RTL); bar after the skip link; phone scroll-padding; reduced-motion hover.
+  - Arabic: hold time used the storage word; the Brix degree sign flipped in RTL (left-to-right mark plus a test); chart unit «°م». About ten smaller FR/AR wording fixes.
+- **Open (minor):** claims whose only sources are on hosts this sandbox can't reach (legislation.gov.uk: UHT 135 °C · 1 s; eur-lex: apple Brix 11.2, while Codex gives 11.5; britannica/uoguelph: 18 µm / 2 µm; fda.gov; food.gov.uk; efsa; pubmed; wsu; springer; gov.mb.ca; idfa) are not re-verified. 21 CFR 1240.61 shows twice on heat pages (chart + page sources). The 1240.61 temperatures are 3 °C higher for cream and sweetened products.
+- **Words for the owner:** AR «البروتين النباتي المحبَّب», «خمائر» on yogurt labels, «الجعة», the long shelf-life heading; FR "pickles".
+- Checks: `check_site.py` passes (206 pages, 0 warnings), 58 Python and 7 JS tests, twins and i18n checks clean.
+
+### 2026-12-08 — Explore and return, Task 5: search, menu, docs
+
+- Search/menu group "Factory Dictionary" (FR « Dictionnaire de l’usine », AR «قاموس المصنع») sits right after E-numbers, with a fixed index label and term labels cut at ":"; the Dictionary is in the side-column "Free tools" list. Both came with PR #1 and were verified; a new test locks the group order, labels and entry count in all three languages (59 Python tests).
+- README: Dictionary (generator, check mode, `episode` reel block, source rules, `/add-dictionary-term`), the top bar in `nav.js`/`nav.css`, and the current design and plan in `docs/superpowers/`.
+- Checks: `check_site.py` passes (206 pages, 0 warnings), 59 Python + 7 JS tests, twins and i18n checks clean, search indexes unchanged after regeneration. Browser (Playwright): E471 page in EN and AR at 390 and 1366 px — ☰ menu shows the Dictionary group (21 links) after E-numbers, side column links to the Dictionary, no console errors. `work-reviewer`: its two paperwork findings (this entry, the plan ticks) and three minors fixed.
+- Opened the Phase 1 PR: https://github.com/zazakariakarfr13-coder/supermarket-decoder/pull/4 (replaces PR #1). Waiting for the owner's merge approval.

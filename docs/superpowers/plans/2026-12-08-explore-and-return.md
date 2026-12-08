@@ -14,7 +14,7 @@
 ## Global constraints (apply to every task)
 
 - Branch per phase (`phase-1-…`, `phase-2-…`, `phase-3-…`); one commit per task; **never push to `main` / merge without the owner's yes**; open a PR per phase and report its link.
-- `python scripts/check_site.py` passes with no new warnings; `python -m pytest -q tests` and `node --test tests/js/` pass.
+- `python scripts/check_site.py` passes with no new warnings; `python -m pytest -q tests` and `node --test tests/js/*.cjs` pass.
 - Every new page exists in EN, FR (`fr/`), AR (`ar/`, `dir="rtl"`); numbers identical (guard).
 - Owner's rules in `CLAUDE.md` (neutral, no personal stories, ebook separate, sourced numbers).
 - Visual check at 390 px and 1366 px, EN + AR; screenshots in the PR when a browser is available.
@@ -35,50 +35,50 @@
 ## Phase 0
 
 ### Task 0: Decide the starting point
-- [ ] `git fetch origin` and check PR #1 (`factory-dictionary-topbar`): `gh api repos/zazakariakarfr13-coder/supermarket-decoder/pulls/1 --jq .state,.merged`.
-- [ ] Ask the owner: "Keep PR #1 (top bar + 20-term dictionary already built) and finish it to spec, or rebuild Phase 1 from scratch?" Default if no answer: keep.
-- [ ] If keeping: check out that branch, then run Tasks 1–5 as **review-and-fix** passes (compare with spec; tick what already matches; fix gaps). If rebuilding: close PR #1 (with the owner's OK) and start from `main`.
+- [x] `git fetch origin` and check PR #1 (`factory-dictionary-topbar`): `gh api repos/zazakariakarfr13-coder/supermarket-decoder/pulls/1 --jq .state,.merged`.
+- [x] Ask the owner: "Keep PR #1 (top bar + 20-term dictionary already built) and finish it to spec, or rebuild Phase 1 from scratch?" Default if no answer: keep.
+- [x] If keeping: check out that branch, then run Tasks 1–5 as **review-and-fix** passes (compare with spec; tick what already matches; fix gaps). If rebuilding: close PR #1 (with the owner's OK) and start from `main`.
 
 ## Phase 1 — Find everything, go deeper
 
 ### Task 1: Top bar
 **Files:** `assets/nav.js`, `assets/nav.css`, `tests/js/nav.test.cjs`.
-- [ ] Test first: export a pure helper `sectionOf(pathAfterBase)` → `"dictionary"` etc. (strips `fr/` / `ar/`); add node tests for EN/FR/AR paths and the homepage (none).
-- [ ] Build the bar per spec Section 1 (div, not header; strings in `T` for en/fr/ar; sections list in one array so later tasks can add How It's Made and Play).
-- [ ] Move the ☰ menu into the bar; keep the old fixed-position CSS only as a fallback when the bar is absent.
-- [ ] Generic `wireBox(data, input, list, status)` used by both the homepage search and the bar search.
-- [ ] Reveal helper: `.sd-reveal` elements fade in on scroll; skip when `prefers-reduced-motion`; animate with the CSS `translate` property (hover effects use `transform`).
-- [ ] CSS: sticky bar, scroll shadow, `scroll-padding-top`, side-column sticky offset, ≤ 980 px two-row layout, print hides the bar, plain `header:not([class])` hidden when the bar exists.
-- [ ] Verify pages: home, `decoder/`, `additives/e471.html`, `factory-vs-kitchen/oreos.html`, `story/` (has its own `header.topbar`), in EN and AR at 390/1366 px. No overlap, no console errors.
-- [ ] Commit "Add top navigation bar".
+- [x] Test first: export a pure helper `sectionOf(pathAfterBase)` → `"dictionary"` etc. (strips `fr/` / `ar/`); add node tests for EN/FR/AR paths and the homepage (none).
+- [x] Build the bar per spec Section 1 (div, not header; strings in `T` for en/fr/ar; sections list in one array so later tasks can add How It's Made and Play).
+- [x] Move the ☰ menu into the bar; keep the old fixed-position CSS only as a fallback when the bar is absent.
+- [x] Generic `wireBox(data, input, list, status)` used by both the homepage search and the bar search.
+- [x] Reveal helper: `.sd-reveal` elements fade in on scroll; skip when `prefers-reduced-motion`; animate with the CSS `translate` property (hover effects use `transform`).
+- [x] CSS: sticky bar, scroll shadow, `scroll-padding-top`, side-column sticky offset, ≤ 980 px two-row layout, print hides the bar, plain `header:not([class])` hidden when the bar exists.
+- [x] Verify pages: home, `decoder/`, `additives/e471.html`, `factory-vs-kitchen/oreos.html`, `story/` (has its own `header.topbar`), in EN and AR at 390/1366 px. No overlap, no console errors.
+- [x] Commit "Add top navigation bar".
 
 ### Task 2: Dictionary data (English)
 **Files:** `scripts/dictionary_data.py`, `tests/test_dictionary.py`.
-- [ ] Tests first: ≥ 20 terms; every family used; related slugs exist and aren't self; sources non-empty and `https://`; no first-person words; every number in `what/why/changes` appears in `docs/content/verified-sources.md` (simple check: each number token found in that file).
-- [ ] Write the 20 terms listed in the spec, each sourced from `verified-sources.md`. Add `episode=""`.
-- [ ] Commit "Add Factory Dictionary data".
+- [x] Tests first: ≥ 20 terms; every family used; related slugs exist and aren't self; sources non-empty and `https://`; no first-person words; every number in `what/why/changes` appears in `docs/content/verified-sources.md` (simple check: each number token found in that file).
+- [x] Write the 20 terms listed in the spec, each sourced from `verified-sources.md`. Add `episode=""`.
+- [x] Commit "Add Factory Dictionary data".
 
 ### Task 3: Dictionary generator and pages
 **Files:** `scripts/make_dictionary.py`, `dictionary/*.html`, `sitemap.xml`, `tests/test_dictionary.py`.
-- [ ] Tests first: English output equals committed files after `i18n_pages.Site().apply`; heat chart only on heat terms; "Seen in the factory" only when `episode` is set; FR page has `lang="fr"`, `../../assets/site.css`, `utm_content=<slug>-fr`; AR page has `dir="rtl"`; UI tables complete in 3 languages; number change in an overlay raises `numbers differ`; missing field raises `<slug>.<field>`.
-- [ ] Generator modelled on `make_additives.py`: `localized()`, `head()`, `foot()`, `term_page()`, `index_page()`, `heat_chart()` (HTML/CSS bars), `check()`, CLI `pages|check`.
-- [ ] Index: term of the day (date-based, hidden without JS), filter box + chips (hidden without JS), grouped cards with `sd-reveal`, heat chart, links, note, `DefinedTermSet` JSON-LD. Meta descriptions 110–165 chars in every language.
-- [ ] Add English URLs (`dictionary/`, each term) to `sitemap.xml`, run the generator (it runs `i18n_pages`).
-- [ ] Commit "Add Factory Dictionary pages".
+- [x] Tests first: English output equals committed files after `i18n_pages.Site().apply`; heat chart only on heat terms; "Seen in the factory" only when `episode` is set; FR page has `lang="fr"`, `../../assets/site.css`, `utm_content=<slug>-fr`; AR page has `dir="rtl"`; UI tables complete in 3 languages; number change in an overlay raises `numbers differ`; missing field raises `<slug>.<field>`.
+- [x] Generator modelled on `make_additives.py`: `localized()`, `head()`, `foot()`, `term_page()`, `index_page()`, `heat_chart()` (HTML/CSS bars), `check()`, CLI `pages|check`.
+- [x] Index: term of the day (date-based, hidden without JS), filter box + chips (hidden without JS), grouped cards with `sd-reveal`, heat chart, links, note, `DefinedTermSet` JSON-LD. Meta descriptions 110–165 chars in every language.
+- [x] Add English URLs (`dictionary/`, each term) to `sitemap.xml`, run the generator (it runs `i18n_pages`).
+- [x] Commit "Add Factory Dictionary pages".
 
 ### Task 4: French and Arabic Dictionary
 **Files:** `scripts/i18n/fr/dictionary.py`, `scripts/i18n/ar/dictionary.py`.
-- [ ] Translate every TEXT field (same list lengths, same numbers, Western digits; French "vous"; Arabic MSA); `label` lists use words seen on local packs (Moroccan labels are often French + Arabic).
-- [ ] `python scripts/make_dictionary.py check` → ok; regenerate pages.
-- [ ] List uncertain terms in the PR for the owner (e.g. FR "atomisé", "cultures starter"; AR «السلق (التبييض)», «المعالجة في المعقّم»).
-- [ ] Commit "Translate Factory Dictionary (FR, AR)".
+- [x] Translate every TEXT field (same list lengths, same numbers, Western digits; French "vous"; Arabic MSA); `label` lists use words seen on local packs (Moroccan labels are often French + Arabic).
+- [x] `python scripts/make_dictionary.py check` → ok; regenerate pages.
+- [x] List uncertain terms in the PR for the owner (e.g. FR "atomisé", "cultures starter"; AR «السلق (التبييض)», «المعالجة في المعقّم»).
+- [x] Commit "Translate Factory Dictionary (FR, AR)".
 
 ### Task 5: Search, menu, docs, PR
 **Files:** `scripts/make_search_index.py`, `assets/search-index*.json`, `README.md`, `DEVELOPMENT_LOG.md`.
-- [ ] Add group "Factory Dictionary" (FR "Dictionnaire de l’usine", AR "قاموس المصنع") after "E-numbers"; fixed label for the index; term labels = title before ":".
-- [ ] Add the Dictionary to the side-column "Free tools" list in `nav.js`.
-- [ ] Run search index, `check_site.py`, all tests; browser check; README + log entry.
-- [ ] Open PR "Phase 1: top bar + Factory Dictionary"; ask the owner to approve the merge.
+- [x] Add group "Factory Dictionary" (FR "Dictionnaire de l’usine", AR "قاموس المصنع") after "E-numbers"; fixed label for the index; term labels = title before ":".
+- [x] Add the Dictionary to the side-column "Free tools" list in `nav.js`.
+- [x] Run search index, `check_site.py`, all tests; browser check; README + log entry.
+- [x] Open PR "Phase 1: top bar + Factory Dictionary"; ask the owner to approve the merge. (PR #4, replaces #1)
 
 ## Phase 2 — See the process
 

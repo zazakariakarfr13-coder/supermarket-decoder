@@ -4,6 +4,7 @@
   "Free guides",
   "Articles",
   "E-numbers",
+  "Factory Dictionary",
   "Factory vs. Kitchen",
   "Comic & stories",
   "About"
@@ -164,6 +165,132 @@
    "t": "E951 (Aspartame)",
    "g": "E-numbers",
    "k": "E951 (Aspartame): What It Is, Uses and Safety | Supermarket Decoder E951: Aspartame E951 is aspartame, a low-calorie sweetener about 200 times sweeter than sugar. It's used in diet drinks, sugar-free gum and yoghurts."
+  },
+  {
+   "u": "dictionary/",
+   "t": "All factory terms",
+   "g": "Factory Dictionary",
+   "k": "Factory Dictionary: food-processing words explained | Supermarket Decoder The Factory Dictionary Plain-language definitions of food-processing words: pasteurisation, UHT, homogenisation, extrusion, spray-drying, fermentation, water activity and more."
+  },
+  {
+   "u": "dictionary/aseptic-filling.html",
+   "t": "Aseptic filling",
+   "g": "Factory Dictionary",
+   "k": "Aseptic filling: what it means in food processing | Supermarket Decoder Aseptic filling Filling an already sterile product into sterile packs in a germ-free area. Combined with UHT treatment, it gives a commercially sterile product that keeps…"
+  },
+  {
+   "u": "dictionary/blanching.html",
+   "t": "Blanching",
+   "g": "Factory Dictionary",
+   "k": "Blanching: what it means in food processing | Supermarket Decoder Blanching A short dip in hot water or steam before vegetables are frozen, canned or dried. It stops the vegetable's own enzymes, which would otherwise keep working…"
+  },
+  {
+   "u": "dictionary/brix.html",
+   "t": "Brix (°Bx)",
+   "g": "Factory Dictionary",
+   "k": "Brix (°Bx): what it means in food processing | Supermarket Decoder Brix (°Bx) A measure of how much dissolved sugar and other solids are in a liquid. Factories use it to check ripeness, sweetness and the strength of juices, jams and…"
+  },
+  {
+   "u": "dictionary/concentration.html",
+   "t": "Concentration (evaporation)",
+   "g": "Factory Dictionary",
+   "k": "Concentration (evaporation): what it means in food processing | Supermarket Decoder Concentration (evaporation) Removing part of the water from a liquid to make it thicker and smaller. Less water means less weight to transport and store. For juice, water is added…"
+  },
+  {
+   "u": "dictionary/emulsification.html",
+   "t": "Emulsification",
+   "g": "Factory Dictionary",
+   "k": "Emulsification: what it means in food processing | Supermarket Decoder Emulsification Mixing fat and water so they stay together instead of separating. It keeps products smooth and stops them splitting on the shelf: mayonnaise, spreads,…"
+  },
+  {
+   "u": "dictionary/extrusion.html",
+   "t": "Extrusion",
+   "g": "Factory Dictionary",
+   "k": "Extrusion: what it means in food processing | Supermarket Decoder Extrusion Cooking a dough inside a screw machine and pushing it out through a shaped hole. One continuous machine can mix, cook and shape food in a single step, in…"
+  },
+  {
+   "u": "dictionary/fermentation.html",
+   "t": "Fermentation",
+   "g": "Factory Dictionary",
+   "k": "Fermentation: what it means in food processing | Supermarket Decoder Fermentation Letting helpful microbes change a food by feeding on its sugars. It preserves food, because the acids or alcohol stop many spoilage germs, and it creates…"
+  },
+  {
+   "u": "dictionary/freeze-drying.html",
+   "t": "Freeze-drying",
+   "g": "Factory Dictionary",
+   "k": "Freeze-drying: what it means in food processing | Supermarket Decoder Freeze-drying Freezing a food, then removing its ice as vapour under a vacuum. It removes water without high heat, so it keeps more of the aroma, colour and shape than…"
+  },
+  {
+   "u": "dictionary/homogenisation.html",
+   "t": "Homogenisation",
+   "g": "Factory Dictionary",
+   "k": "Homogenisation: what it means in food processing | Supermarket Decoder Homogenisation Pushing milk through a tiny gap at high pressure so the fat no longer rises to the top. In untreated milk the fat rises and forms a layer of cream.…"
+  },
+  {
+   "u": "dictionary/htst.html",
+   "t": "HTST (high temperature, short time)",
+   "g": "Factory Dictionary",
+   "k": "HTST (high temperature, short time): what it means in food processing | Supermarket Decoder HTST (high temperature, short time) The most common way to pasteurise milk: a quick, hot heat instead of a long, warm one. It treats a continuous flow of milk, so a dairy can process a lot…"
+  },
+  {
+   "u": "dictionary/hydrogenation.html",
+   "t": "Hydrogenation",
+   "g": "Factory Dictionary",
+   "k": "Hydrogenation: what it means in food processing | Supermarket Decoder Hydrogenation Adding hydrogen to a liquid oil to make it more solid. Solid fats spread, bake and stay firm at room temperature, and they keep longer without going rancid."
+  },
+  {
+   "u": "dictionary/lactic-cultures.html",
+   "t": "Lactic cultures (starter cultures)",
+   "g": "Factory Dictionary",
+   "k": "Lactic cultures (starter cultures): what it means in food processing | Supermarket Decoder Lactic cultures (starter cultures) Selected bacteria added on purpose to start a fermentation. Known cultures give the same taste and texture every time and ferment faster and more safely…"
+  },
+  {
+   "u": "dictionary/modified-atmosphere-packaging.html",
+   "t": "Modified atmosphere packaging (MAP)",
+   "g": "Factory Dictionary",
+   "k": "Modified atmosphere packaging (MAP): what it means in food processing | Supermarket Decoder Modified atmosphere packaging (MAP) Replacing the air inside a pack with a chosen mix of gases to slow spoilage. Carbon dioxide slows the growth of many spoilage germs and nitrogen fills the…"
+  },
+  {
+   "u": "dictionary/pasteurisation.html",
+   "t": "Pasteurisation",
+   "g": "Factory Dictionary",
+   "k": "Pasteurisation: what it means in food processing | Supermarket Decoder Pasteurisation Heating a food just enough to kill the germs that cause illness, then cooling it quickly. It makes the food safe to drink without cooking it fully, and it…"
+  },
+  {
+   "u": "dictionary/retort.html",
+   "t": "Retort processing (canning)",
+   "g": "Factory Dictionary",
+   "k": "Retort processing (canning): what it means in food processing | Supermarket Decoder Retort processing (canning) Heating food after it is sealed in its can, jar or pouch, inside a giant pressure cooker. It makes low-acid foods like vegetables, beans, fish and meat…"
+  },
+  {
+   "u": "dictionary/shelf-life.html",
+   "t": "Shelf life (use-by and best before)",
+   "g": "Factory Dictionary",
+   "k": "Shelf life (use-by and best before): what it means in food processing | Supermarket Decoder Shelf life (use-by and best before) How long a food stays safe and at its best, shown on the pack as a date. It tells shops and shoppers when to sell, eat or throw away the food, and it sets…"
+  },
+  {
+   "u": "dictionary/spray-drying.html",
+   "t": "Spray-drying",
+   "g": "Factory Dictionary",
+   "k": "Spray-drying: what it means in food processing | Supermarket Decoder Spray-drying Spraying a liquid as a fine mist into hot air so it dries into powder in seconds. It turns a liquid into a light powder that is cheap to store and ship…"
+  },
+  {
+   "u": "dictionary/sterilisation.html",
+   "t": "Sterilisation (commercial sterility)",
+   "g": "Factory Dictionary",
+   "k": "Sterilisation (commercial sterility): what it means in food processing | Supermarket Decoder Sterilisation (commercial sterility) A heat treatment strong enough that no germ can grow in the sealed food at room temperature. It lets food be stored for a long time without a fridge,…"
+  },
+  {
+   "u": "dictionary/uht.html",
+   "t": "UHT (ultra-high temperature)",
+   "g": "Factory Dictionary",
+   "k": "UHT (ultra-high temperature): what it means in food processing | Supermarket Decoder UHT (ultra-high temperature) Heating a liquid far above boiling for a few seconds so it keeps for months without a fridge. Together with sterile packing, it gives a product that can…"
+  },
+  {
+   "u": "dictionary/water-activity.html",
+   "t": "Water activity (aw)",
+   "g": "Factory Dictionary",
+   "k": "Water activity (aw): what it means in food processing | Supermarket Decoder Water activity (aw) A measure of how much of a food's water is free for germs to use. It is one of the main tools for making food keep without a fridge. US canning rules use…"
   },
   {
    "u": "factory-vs-kitchen/",
