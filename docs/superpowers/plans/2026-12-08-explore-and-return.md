@@ -35,9 +35,9 @@
 ## Phase 0
 
 ### Task 0: Decide the starting point
-- [ ] `git fetch origin` and check PR #1 (`factory-dictionary-topbar`): `gh api repos/zazakariakarfr13-coder/supermarket-decoder/pulls/1 --jq .state,.merged`.
-- [ ] Ask the owner: "Keep PR #1 (top bar + 20-term dictionary already built) and finish it to spec, or rebuild Phase 1 from scratch?" Default if no answer: keep.
-- [ ] If keeping: check out that branch, then run Tasks 1–5 as **review-and-fix** passes (compare with spec; tick what already matches; fix gaps). If rebuilding: close PR #1 (with the owner's OK) and start from `main`.
+- [x] `git fetch origin` and check PR #1 (`factory-dictionary-topbar`): `gh api repos/zazakariakarfr13-coder/supermarket-decoder/pulls/1 --jq .state,.merged`.
+- [x] Ask the owner: "Keep PR #1 (top bar + 20-term dictionary already built) and finish it to spec, or rebuild Phase 1 from scratch?" Default if no answer: keep.
+- [x] If keeping: check out that branch, then run Tasks 1–5 as **review-and-fix** passes (compare with spec; tick what already matches; fix gaps). If rebuilding: close PR #1 (with the owner's OK) and start from `main`.
 
 ## Phase 1 — Find everything, go deeper
 

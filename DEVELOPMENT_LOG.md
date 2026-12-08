@@ -335,3 +335,9 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - Checks: `check_site.py` passes (206 pages), 48 Python tests and 4 JS tests pass. Visual check in Chrome at 1366 px and 390 px (EN, FR, AR).
 - Next (planned in the design doc): How It's Made process maps (phase 2); product of the week, daily game, vote and decoder level (phase 3).
 
+
+### 2026-12-08 — Explore and return, Task 0: starting point
+
+- Owner chose to **keep PR #1** (`factory-dictionary-topbar`). It is merged into the working branch `claude/awesome-lamport-k87xpp` (on top of `main` with the handoff docs). Tasks 1–5 will run as review-and-fix passes against the spec.
+- Checks after the merge: `check_site.py` passes (206 pages), 48 Python tests and 4 JS tests pass.
+- Note: on Node 22, `node --test tests/js/` (a directory) fails to start; run `node --test tests/js/*.cjs` instead.
