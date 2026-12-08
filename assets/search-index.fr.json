@@ -4,6 +4,7 @@
   "Guides gratuits",
   "Articles",
   "Additifs (E)",
+  "Dictionnaire de l’usine",
   "Usine ou cuisine",
   "BD et histoires",
   "À propos"
@@ -164,6 +165,132 @@
    "t": "E951 (Aspartame)",
    "g": "Additifs (E)",
    "k": "E951 (Aspartame) : ce que c’est, à quoi ça sert, est-ce sûr ? | Supermarket Decoder E951: Aspartame E951 est l’aspartame, un édulcorant peu calorique environ 200 fois plus sucré que le sucre. On le trouve dans les sodas light, les chewing-gums sans sucre…"
+  },
+  {
+   "u": "fr/dictionary/",
+   "t": "Tous les termes de l’usine",
+   "g": "Dictionnaire de l’usine",
+   "k": "Dictionnaire de l’usine : les mots de la transformation alimentaire expliqués | Supermarket Decoder Le Dictionnaire de l’usine Des définitions simples des mots de la transformation alimentaire : pasteurisation, UHT, homogénéisation, extrusion, fermentation, activité de l’eau…"
+  },
+  {
+   "u": "fr/dictionary/water-activity.html",
+   "t": "Activité de l’eau (aw)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Activité de l’eau (aw) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Activité de l’eau (aw) Une mesure de la part de l’eau d’un aliment qui reste libre et utilisable par les germes. C’est l’un des principaux moyens de conserver un aliment sans…"
+  },
+  {
+   "u": "fr/dictionary/blanching.html",
+   "t": "Blanchiment",
+   "g": "Dictionnaire de l’usine",
+   "k": "Blanchiment : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Blanchiment Un court passage dans l’eau chaude ou la vapeur avant que les légumes soient surgelés, mis en conserve ou séchés. Il arrête les enzymes du légume, qui…"
+  },
+  {
+   "u": "fr/dictionary/concentration.html",
+   "t": "Concentration (évaporation)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Concentration (évaporation) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Concentration (évaporation) Retirer une partie de l’eau d’un liquide pour le rendre plus épais et moins volumineux. Moins d’eau, c’est moins de poids à transporter et à stocker. Pour…"
+  },
+  {
+   "u": "fr/dictionary/aseptic-filling.html",
+   "t": "Conditionnement aseptique",
+   "g": "Dictionnaire de l’usine",
+   "k": "Conditionnement aseptique : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Conditionnement aseptique Remplir des emballages stériles avec un produit déjà stérile, dans une zone sans germes. Combiné au traitement UHT, il donne un produit commercialement…"
+  },
+  {
+   "u": "fr/dictionary/modified-atmosphere-packaging.html",
+   "t": "Conditionnement sous atmosphère modifiée (MAP)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Conditionnement sous atmosphère modifiée (MAP) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Conditionnement sous atmosphère modifiée (MAP) Remplacer l’air d’un emballage par un mélange de gaz choisi pour ralentir l’altération. Le dioxyde de carbone ralentit la croissance de nombreux germes…"
+  },
+  {
+   "u": "fr/dictionary/brix.html",
+   "t": "Degré Brix (°Bx)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Degré Brix (°Bx) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Degré Brix (°Bx) Une mesure de la quantité de sucre et d’autres matières dissoutes dans un liquide. Les usines l’utilisent pour contrôler la maturité, le goût sucré et la…"
+  },
+  {
+   "u": "fr/dictionary/shelf-life.html",
+   "t": "Durée de conservation (DLC et DDM)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Durée de conservation (DLC et DDM) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Durée de conservation (DLC et DDM) Combien de temps un aliment reste sûr et à son meilleur, indiqué sur l’emballage par une date. Elle indique aux magasins et aux clients quand vendre,…"
+  },
+  {
+   "u": "fr/dictionary/extrusion.html",
+   "t": "Extrusion",
+   "g": "Dictionnaire de l’usine",
+   "k": "Extrusion : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Extrusion Cuire une pâte dans une machine à vis et la pousser à travers un orifice qui lui donne sa forme. Une seule machine continue peut mélanger, cuire et…"
+  },
+  {
+   "u": "fr/dictionary/fermentation.html",
+   "t": "Fermentation",
+   "g": "Dictionnaire de l’usine",
+   "k": "Fermentation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Fermentation Laisser des microbes utiles transformer un aliment en se nourrissant de ses sucres. Elle conserve l’aliment, car les acides ou l’alcool bloquent de…"
+  },
+  {
+   "u": "fr/dictionary/lactic-cultures.html",
+   "t": "Ferments lactiques (cultures starter)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Ferments lactiques (cultures starter) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Ferments lactiques (cultures starter) Des bactéries sélectionnées, ajoutées volontairement pour lancer une fermentation. Des ferments connus donnent le même goût et la même texture à chaque…"
+  },
+  {
+   "u": "fr/dictionary/homogenisation.html",
+   "t": "Homogénéisation",
+   "g": "Dictionnaire de l’usine",
+   "k": "Homogénéisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Homogénéisation Faire passer le lait sous haute pression dans un passage minuscule pour que la matière grasse ne remonte plus à la surface. Dans un lait non traité, la…"
+  },
+  {
+   "u": "fr/dictionary/htst.html",
+   "t": "HTST (haute température, temps court)",
+   "g": "Dictionnaire de l’usine",
+   "k": "HTST (haute température, temps court) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder HTST (haute température, temps court) La façon la plus courante de pasteuriser le lait : une chaleur forte et rapide plutôt qu’une chaleur douce et longue. Elle traite un flux continu de lait,…"
+  },
+  {
+   "u": "fr/dictionary/hydrogenation.html",
+   "t": "Hydrogénation",
+   "g": "Dictionnaire de l’usine",
+   "k": "Hydrogénation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Hydrogénation Ajouter de l’hydrogène à une huile liquide pour la rendre plus solide. Les graisses solides se tartinent, se travaillent en pâtisserie et restent fermes à…"
+  },
+  {
+   "u": "fr/dictionary/freeze-drying.html",
+   "t": "Lyophilisation",
+   "g": "Dictionnaire de l’usine",
+   "k": "Lyophilisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Lyophilisation Congeler un aliment, puis retirer sa glace sous forme de vapeur sous vide. Elle retire l’eau sans forte chaleur, donc elle préserve mieux l’arôme, la…"
+  },
+  {
+   "u": "fr/dictionary/pasteurisation.html",
+   "t": "Pasteurisation",
+   "g": "Dictionnaire de l’usine",
+   "k": "Pasteurisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Pasteurisation Chauffer un aliment juste assez pour tuer les germes qui rendent malade, puis le refroidir rapidement. Elle rend l’aliment sûr à boire sans le cuire…"
+  },
+  {
+   "u": "fr/dictionary/sterilisation.html",
+   "t": "Stérilisation (stérilité commerciale)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Stérilisation (stérilité commerciale) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Stérilisation (stérilité commerciale) Un traitement thermique assez fort pour qu’aucun germe ne puisse se développer dans l’aliment fermé à température ambiante. Elle permet de conserver un…"
+  },
+  {
+   "u": "fr/dictionary/retort.html",
+   "t": "Stérilisation en autoclave (appertisation)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Stérilisation en autoclave (appertisation) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Stérilisation en autoclave (appertisation) Chauffer l’aliment après l’avoir scellé dans sa boîte, son bocal ou son sachet, dans un énorme autocuiseur. Elle rend commercialement stériles les…"
+  },
+  {
+   "u": "fr/dictionary/spray-drying.html",
+   "t": "Séchage par atomisation",
+   "g": "Dictionnaire de l’usine",
+   "k": "Séchage par atomisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Séchage par atomisation Pulvériser un liquide en fine brume dans de l’air chaud pour qu’il sèche en poudre en quelques secondes. Il transforme un liquide en une poudre légère,…"
+  },
+  {
+   "u": "fr/dictionary/uht.html",
+   "t": "UHT (ultra-haute température)",
+   "g": "Dictionnaire de l’usine",
+   "k": "UHT (ultra-haute température) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder UHT (ultra-haute température) Chauffer un liquide bien au-delà de l’ébullition pendant quelques secondes pour qu’il se garde des mois hors du réfrigérateur. Associée à un…"
+  },
+  {
+   "u": "fr/dictionary/emulsification.html",
+   "t": "Émulsification",
+   "g": "Dictionnaire de l’usine",
+   "k": "Émulsification : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Émulsification Mélanger la graisse et l’eau pour qu’elles restent ensemble au lieu de se séparer. Elle garde les produits lisses et les empêche de se séparer en rayon :…"
   },
   {
    "u": "fr/factory-vs-kitchen/",
