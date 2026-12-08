@@ -123,7 +123,7 @@ TR = {
         label=["fermenté", "ferments lactiques", "ferments vivants"],
     ),
     "lactic-cultures": dict(
-        term="Ferments lactiques (cultures starter)",
+        term="Ferments lactiques",
         short="Des bactéries sélectionnées, ajoutées volontairement pour lancer une fermentation.",
         what="Au lieu d’attendre les microbes sauvages, l’usine ajoute une dose mesurée de bactéries lactiques choisies dans du lait tiède ou un autre aliment. Elles transforment le sucre en acide lactique, qui épaissit le lait en yaourt et lui donne son goût acidulé.",
         why="Des ferments connus donnent le même goût et la même texture à chaque fois, et fermentent plus vite et de façon plus sûre que les microbes sauvages.",
