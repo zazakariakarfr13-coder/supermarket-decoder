@@ -34,7 +34,15 @@
     return scored.slice(0, limit).map(function (x) { return x[1]; });
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { match: match, fold: fold };
+  // Main sections shown in the top bar, in order. Later sections (How It's Made, Play) are added here and in T.sec.
+  var SECTIONS = ["decoder", "dictionary", "additives", "factory-vs-kitchen", "free-resources"];
+  // "fr/additives/e471.html" -> "additives"; the homepage and pages outside the sections -> null.
+  function sectionOf(pathAfterBase) {
+    var first = String(pathAfterBase).replace(/^\/+/, "").replace(/^(fr|ar)(\/|$)/, "").split("/")[0];
+    return SECTIONS.indexOf(first) >= 0 ? first : null;
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { match: match, fold: fold, sectionOf: sectionOf, SECTIONS: SECTIONS };
   if (typeof document === "undefined") return;
 
   var me = document.currentScript;
@@ -51,7 +59,7 @@
           decoder: ["Ingredient Decoder", "paste or scan a label"], additives: ["E-number lookup", "what each code does"],
           fvk: ["Factory vs. Kitchen", "can you make it at home?"], kot: ["Keep or Toss", "how long food lasts"],
           dict: ["Factory Dictionary", "what happens inside food factories"],
-          home: "Supermarket Decoder home", nav: "Main sections", links: ["Decoder", "Dictionary", "E-numbers", "Factory vs. Kitchen", "Free guides"],
+          home: "Supermarket Decoder home", nav: "Main sections", sec: { "decoder": "Decoder", "dictionary": "Dictionary", "additives": "E-numbers", "factory-vs-kitchen": "Factory vs. Kitchen", "free-resources": "Free guides" },
           search: "Search the site", searchPh: "Search: sugar, E471, UHT…", searchBtn: "Search", close: "Close search",
           noMatch: "No match. Try a simpler word, like “sugar” or “E471”.", showing1: "Showing 1 matching page.",
           showingN: "Showing {n} matching pages.", none: "No matching pages found.", cover: "Cover of the Supermarket Decoder ebook" },
@@ -61,7 +69,7 @@
           decoder: ["Décodeur d’ingrédients", "collez ou scannez une étiquette"], additives: ["Fiches additifs (E)", "à quoi sert chaque code"],
           fvk: ["Usine ou cuisine", "peut-on le faire maison ?"], kot: ["Keep or Toss", "combien de temps se garde un aliment"],
           dict: ["Dictionnaire de l’usine", "ce qui se passe dans les usines"],
-          home: "Accueil Supermarket Decoder", nav: "Rubriques principales", links: ["Décodeur", "Dictionnaire", "Additifs (E)", "Usine ou cuisine", "Guides gratuits"],
+          home: "Accueil Supermarket Decoder", nav: "Rubriques principales", sec: { "decoder": "Décodeur", "dictionary": "Dictionnaire", "additives": "Additifs (E)", "factory-vs-kitchen": "Usine ou cuisine", "free-resources": "Guides gratuits" },
           search: "Rechercher sur le site", searchPh: "Rechercher : sucre, E471, UHT…", searchBtn: "Rechercher", close: "Fermer la recherche",
           noMatch: "Aucun résultat. Essayez un mot plus simple, comme « sucre » ou « E471 ».", showing1: "1 page trouvée.",
           showingN: "{n} pages trouvées.", none: "Aucune page trouvée.", cover: "Couverture de l’ebook Supermarket Decoder" },
@@ -71,7 +79,7 @@
           decoder: ["مفكّك المكوّنات", "الصق ملصقًا أو امسحه"], additives: ["دليل الإضافات (E)", "وظيفة كل رمز"],
           fvk: ["المصنع أم المطبخ", "هل يمكن صنعه في البيت؟"], kot: ["Keep or Toss", "كم يدوم الطعام"],
           dict: ["قاموس المصنع", "ما يحدث داخل مصانع الغذاء"],
-          home: "الصفحة الرئيسية لـ Supermarket Decoder", nav: "الأقسام الرئيسية", links: ["المفكّك", "القاموس", "الإضافات (E)", "المصنع أم المطبخ", "أدلة مجانية"],
+          home: "الصفحة الرئيسية لـ Supermarket Decoder", nav: "الأقسام الرئيسية", sec: { "decoder": "المفكّك", "dictionary": "القاموس", "additives": "الإضافات (E)", "factory-vs-kitchen": "المصنع أم المطبخ", "free-resources": "أدلة مجانية" },
           search: "ابحث في الموقع", searchPh: "ابحث: سكر، E471، UHT…", searchBtn: "بحث", close: "إغلاق البحث",
           noMatch: "لا نتيجة. جرّب كلمة أبسط، مثل «سكر» أو «E471».", showing1: "صفحة واحدة مطابقة.",
           showingN: "عدد الصفحات المطابقة: {n}.", none: "لا توجد صفحات مطابقة.", cover: "غلاف كتاب Supermarket Decoder الإلكتروني" }
@@ -166,12 +174,11 @@
 
   /* ---------- top bar: brand, main sections, site search and the ☰ menu (every page) ----------
      The page's own plain <header> stays in the HTML for readers without JavaScript; CSS hides it once the bar exists. */
-  var SECTIONS = ["decoder/", "dictionary/", "additives/", "factory-vs-kitchen/", "free-resources/"];
   function buildTop() {
-    var path = location.href.split("#")[0].split("?")[0].slice(base.href.length).replace(/^(fr|ar)\//, "");
-    var links = SECTIONS.map(function (sec, i) {
-      var cur = path.indexOf(sec) === 0 ? ' aria-current="page"' : "";
-      return '<li><a href="' + esc(new URL(pre + sec, base).href) + '"' + cur + ">" + esc(T.links[i]) + "</a></li>";
+    var here = sectionOf(location.href.split("#")[0].split("?")[0].slice(base.href.length));
+    var links = SECTIONS.map(function (sec) {
+      var cur = sec === here ? ' aria-current="page"' : "";
+      return '<li><a href="' + esc(new URL(pre + sec + "/", base).href) + '"' + cur + ">" + esc(T.sec[sec]) + "</a></li>";
     }).join("");
     var top = document.createElement("div"); // a div, so page styles written for <header> don't leak into the bar
     top.className = "sd-top";

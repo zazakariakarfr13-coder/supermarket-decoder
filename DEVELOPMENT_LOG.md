@@ -341,3 +341,10 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - Owner chose to **keep PR #1** (`factory-dictionary-topbar`). It is merged into the working branch `claude/awesome-lamport-k87xpp` (on top of `main` with the handoff docs). Tasks 1–5 will run as review-and-fix passes against the spec.
 - Checks after the merge: `check_site.py` passes (206 pages), 48 Python tests and 4 JS tests pass.
 - Note: on Node 22, `node --test tests/js/` (a directory) fails to start; run `node --test tests/js/*.cjs` instead.
+
+### 2026-12-08 — Explore and return, Task 1: top bar (review-and-fix)
+
+- Reviewed PR #1's top bar against spec Section 1: brand, section links with gold current pill, bar search (shared `wireBox`, Enter/Escape), ☰ menu inside the bar with the old fixed CSS kept as fallback, sticky + scroll shadow, `scroll-padding-top`, side-column offset, ≤ 980 px two-row layout, print, plain `header` hidden, `.sd-reveal` with `translate` and reduced-motion skip — all present.
+- Fixed: the sections now live in one `SECTIONS` array with labels keyed by section in `T.sec` (en/fr/ar), so How It's Made and Play can be added in one place; new exported pure helper `sectionOf(path)` (strips `fr/`/`ar/`, homepage → none) drives the highlight. 3 new node tests (7 total).
+- Browser check (Playwright, Chromium): home, decoder, `additives/e471`, `factory-vs-kitchen/oreos`, `story/`, `dictionary/` in EN and AR at 390 and 1366 px — no overlap, no horizontal scroll, correct section highlighted. Only console errors: the external Gumroad cover image, blocked by the sandbox network.
+- Checks: `check_site.py` passes, 48 Python tests, 7 JS tests.

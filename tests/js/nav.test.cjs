@@ -19,3 +19,23 @@ test("arabic article and hamza fold", () => {
 test("e-codes still found", () => {
   assert.deepEqual(match(pages(["E471 Mono- and diglycerides"]), "e471", 5).length, 1);
 });
+
+const { sectionOf, SECTIONS } = require("../../assets/nav.js");
+
+test("sectionOf finds the section in EN, FR and AR paths", () => {
+  assert.equal(sectionOf("dictionary/"), "dictionary");
+  assert.equal(sectionOf("dictionary/uht.html"), "dictionary");
+  assert.equal(sectionOf("fr/additives/e471.html"), "additives");
+  assert.equal(sectionOf("ar/factory-vs-kitchen/oreos.html"), "factory-vs-kitchen");
+  assert.equal(sectionOf("ar/decoder/"), "decoder");
+  assert.equal(sectionOf("free-resources/hidden-sugar-names.html"), "free-resources");
+});
+test("sectionOf returns null for the homepage and pages outside the sections", () => {
+  for (const p of ["", "index.html", "fr/", "ar/index.html", "about.html", "story/", "fr/articles/x.html", "dictionaryx/a.html"]) {
+    assert.equal(sectionOf(p), null, p);
+  }
+});
+test("every section has a label in all three languages", () => {
+  const src = require("node:fs").readFileSync(require.resolve("../../assets/nav.js"), "utf8");
+  for (const s of SECTIONS) assert.equal((src.match(new RegExp('"' + s + '": "', "g")) || []).length, 3, s);
+});

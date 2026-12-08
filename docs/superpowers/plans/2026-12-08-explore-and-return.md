@@ -43,14 +43,14 @@
 
 ### Task 1: Top bar
 **Files:** `assets/nav.js`, `assets/nav.css`, `tests/js/nav.test.cjs`.
-- [ ] Test first: export a pure helper `sectionOf(pathAfterBase)` → `"dictionary"` etc. (strips `fr/` / `ar/`); add node tests for EN/FR/AR paths and the homepage (none).
-- [ ] Build the bar per spec Section 1 (div, not header; strings in `T` for en/fr/ar; sections list in one array so later tasks can add How It's Made and Play).
-- [ ] Move the ☰ menu into the bar; keep the old fixed-position CSS only as a fallback when the bar is absent.
-- [ ] Generic `wireBox(data, input, list, status)` used by both the homepage search and the bar search.
-- [ ] Reveal helper: `.sd-reveal` elements fade in on scroll; skip when `prefers-reduced-motion`; animate with the CSS `translate` property (hover effects use `transform`).
-- [ ] CSS: sticky bar, scroll shadow, `scroll-padding-top`, side-column sticky offset, ≤ 980 px two-row layout, print hides the bar, plain `header:not([class])` hidden when the bar exists.
-- [ ] Verify pages: home, `decoder/`, `additives/e471.html`, `factory-vs-kitchen/oreos.html`, `story/` (has its own `header.topbar`), in EN and AR at 390/1366 px. No overlap, no console errors.
-- [ ] Commit "Add top navigation bar".
+- [x] Test first: export a pure helper `sectionOf(pathAfterBase)` → `"dictionary"` etc. (strips `fr/` / `ar/`); add node tests for EN/FR/AR paths and the homepage (none).
+- [x] Build the bar per spec Section 1 (div, not header; strings in `T` for en/fr/ar; sections list in one array so later tasks can add How It's Made and Play).
+- [x] Move the ☰ menu into the bar; keep the old fixed-position CSS only as a fallback when the bar is absent.
+- [x] Generic `wireBox(data, input, list, status)` used by both the homepage search and the bar search.
+- [x] Reveal helper: `.sd-reveal` elements fade in on scroll; skip when `prefers-reduced-motion`; animate with the CSS `translate` property (hover effects use `transform`).
+- [x] CSS: sticky bar, scroll shadow, `scroll-padding-top`, side-column sticky offset, ≤ 980 px two-row layout, print hides the bar, plain `header:not([class])` hidden when the bar exists.
+- [x] Verify pages: home, `decoder/`, `additives/e471.html`, `factory-vs-kitchen/oreos.html`, `story/` (has its own `header.topbar`), in EN and AR at 390/1366 px. No overlap, no console errors.
+- [x] Commit "Add top navigation bar".
 
 ### Task 2: Dictionary data (English)
 **Files:** `scripts/dictionary_data.py`, `tests/test_dictionary.py`.
