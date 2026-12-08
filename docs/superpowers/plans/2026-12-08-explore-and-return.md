@@ -54,9 +54,9 @@
 
 ### Task 2: Dictionary data (English)
 **Files:** `scripts/dictionary_data.py`, `tests/test_dictionary.py`.
-- [ ] Tests first: ≥ 20 terms; every family used; related slugs exist and aren't self; sources non-empty and `https://`; no first-person words; every number in `what/why/changes` appears in `docs/content/verified-sources.md` (simple check: each number token found in that file).
-- [ ] Write the 20 terms listed in the spec, each sourced from `verified-sources.md`. Add `episode=""`.
-- [ ] Commit "Add Factory Dictionary data".
+- [x] Tests first: ≥ 20 terms; every family used; related slugs exist and aren't self; sources non-empty and `https://`; no first-person words; every number in `what/why/changes` appears in `docs/content/verified-sources.md` (simple check: each number token found in that file).
+- [x] Write the 20 terms listed in the spec, each sourced from `verified-sources.md`. Add `episode=""`.
+- [x] Commit "Add Factory Dictionary data".
 
 ### Task 3: Dictionary generator and pages
 **Files:** `scripts/make_dictionary.py`, `dictionary/*.html`, `sitemap.xml`, `tests/test_dictionary.py`.

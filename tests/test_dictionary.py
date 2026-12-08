@@ -1,4 +1,5 @@
 import copy
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -36,6 +37,32 @@ class DictionaryDataTests(unittest.TestCase):
         for t in TERMS:
             text = " ".join([t["short"], t["what"], t["why"], t["changes"]]).lower()
             for word in (" i ", " i've ", " my ", " internship"):
+                self.assertNotIn(word, f" {text} ", t["slug"])
+
+
+    def test_every_term_has_episode_field(self):
+        for t in TERMS:
+            self.assertIn("episode", t, t["slug"])
+            self.assertTrue(t["episode"] == "" or t["episode"].startswith("https://"), t["slug"])
+
+    def test_numbers_are_in_verified_sources(self):
+        # Rule 4: every number must come from a verified source. Simple check: each number token in the
+        # explanatory text appears in docs/content/verified-sources.md.
+        verified = (ROOT / "docs/content/verified-sources.md").read_text(encoding="utf-8")
+        num = re.compile(r"(?<![A-Za-z\d.,])\d+(?:[.,]\d+)?")  # E-codes like E471 are names, not figures
+        found = set(num.findall(verified))
+        for t in TERMS:
+            for f in ("short", "what", "why", "changes"):
+                for n in num.findall(t[f]):
+                    self.assertIn(n, found, f"{t['slug']}.{f}: {n}")
+            for item in t["where"]:
+                for n in num.findall(item):
+                    self.assertIn(n, found, f"{t['slug']}.where: {n}")
+
+    def test_no_personal_voice_in_lists(self):
+        for t in TERMS:
+            text = " ".join(t["where"] + t["label"]).lower()
+            for word in (" i ", " my ", " internship"):
                 self.assertNotIn(word, f" {text} ", t["slug"])
 
 

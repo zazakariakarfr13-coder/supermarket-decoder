@@ -348,3 +348,11 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - Fixed: the sections now live in one `SECTIONS` array with labels keyed by section in `T.sec` (en/fr/ar), so How It's Made and Play can be added in one place; new exported pure helper `sectionOf(path)` (strips `fr/`/`ar/`, homepage → none) drives the highlight. 3 new node tests (7 total).
 - Browser check (Playwright, Chromium): home, decoder, `additives/e471`, `factory-vs-kitchen/oreos`, `story/`, `dictionary/` in EN and AR at 390 and 1366 px — no overlap, no horizontal scroll, correct section highlighted. Only console errors: the external Gumroad cover image, blocked by the sandbox network.
 - Checks: `check_site.py` passes, 48 Python tests, 7 JS tests.
+
+### 2026-12-08 — Explore and return, Task 2: Dictionary data (review-and-fix)
+
+- PR #1's 20 terms match the spec list; all families used; related links and https sources OK; every cited source URL is in `docs/content/verified-sources.md`.
+- Added the `episode=""` field to every term (reel link for "Seen in the factory", hidden while empty).
+- New tests: `episode` present (empty or https), every number in `short/what/why/changes/where` appears in `verified-sources.md` (E-codes skipped as names), no first-person words in lists (51 Python tests).
+- Rule 4 fix: the Brix "1 g per 100 g" definition and retort "above 100 °C" were not backed by a verified source (still under "To verify"; eCFR and FAO unreachable from this session). Rewritten without figures in EN, FR and AR; 6 pages regenerated.
+- Checks: `check_site.py` passes, 51 Python + 7 JS tests; Brix and Retort pages viewed in EN and AR at 390/1366 px, no console errors.

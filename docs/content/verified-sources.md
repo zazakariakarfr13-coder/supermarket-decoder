@@ -57,6 +57,6 @@ See `sources.html` (EFSA additives, EU food information law, UK FSA, WHO healthy
 
 ## To verify before use (not yet checked)
 
-- Brix definition (1 °Bx ≈ 1 g of dissolved solids, mostly sugar, per 100 g of liquid) — standard, but find an official or university source.
-- Retort temperatures (often quoted around 121 °C) — find an official source before printing a number.
+- Brix definition (1 °Bx ≈ 1 g of dissolved solids, mostly sugar, per 100 g of liquid) — standard, but find an official or university source. Until then the Dictionary `brix` entry gives no figure (removed 2026-12-08; eCFR and FAO were not reachable from the build session).
+- Retort temperatures (often quoted around 121 °C) — find an official source before printing a number. The Dictionary `retort` entry says "well above the temperature of boiling water", with no figure.
 - Butter churning and washing steps, yogurt incubation temperatures, flour extraction rates, instant-coffee extraction temperatures — needed for How It's Made; verify each.

@@ -7,7 +7,8 @@ Each entry is written by hand. Rules:
   - Don't copy the paid guide: this section explains factory processes, the guide teaches label reading.
 
 Fields: term, short (1 sentence), what (how it works), why (why factories do it), changes (what it changes in
-the food), where (products, list), label (words seen on packs, list), related (slugs), sources ((title, url)).
+the food), where (products, list), label (words seen on packs, list), related (slugs), sources ((title, url)),
+episode (optional reel URL for "Seen in the factory"; "" hides the block).
 French and Arabic text lives in scripts/i18n/<lang>/dictionary.py and must keep the same numbers.
 """
 
@@ -66,6 +67,7 @@ TERMS = [
         label=["pasteurised", "pasteurized", "heat-treated"],
         related=["htst", "uht", "sterilisation", "homogenisation"],
         sources=[S_ECFR_PAST, S_IDFA],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="htst", term="HTST (high temperature, short time)", family="heat",
@@ -77,6 +79,7 @@ TERMS = [
         label=["pasteurised", "HTST"],
         related=["pasteurisation", "uht", "homogenisation"],
         sources=[S_IDFA, S_ECFR_PAST],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="uht", term="UHT (ultra-high temperature)", family="heat",
@@ -88,6 +91,7 @@ TERMS = [
         label=["UHT", "long life", "ultra-heat treated"],
         related=["aseptic-filling", "sterilisation", "pasteurisation"],
         sources=[S_UK_UHT, S_FAO_UHT, S_CODEX_MILK],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="sterilisation", term="Sterilisation (commercial sterility)", family="heat",
@@ -99,6 +103,7 @@ TERMS = [
         label=["sterilised", "commercially sterile"],
         related=["retort", "uht", "aseptic-filling"],
         sources=[S_ECFR_113, S_FAO_FV],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="blanching", term="Blanching", family="heat",
@@ -110,6 +115,7 @@ TERMS = [
         label=["blanched"],
         related=["sterilisation", "freeze-drying"],
         sources=[S_FAO_FV],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Structure ----------------
     dict(
@@ -122,6 +128,7 @@ TERMS = [
         label=["homogenised", "homogenized"],
         related=["emulsification", "pasteurisation", "htst"],
         sources=[S_GUELPH_HOMOG, S_BRIT_HOMOG],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="emulsification", term="Emulsification", family="structure",
@@ -133,6 +140,7 @@ TERMS = [
         label=["emulsifier", "lecithin", "E322", "E471"],
         related=["homogenisation", "hydrogenation"],
         sources=[S_EFSA_ADD, S_GUELPH_HOMOG],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="extrusion", term="Extrusion", family="structure",
@@ -144,6 +152,7 @@ TERMS = [
         label=["puffed", "extruded", "textured vegetable protein"],
         related=["spray-drying", "emulsification"],
         sources=[S_PUBMED_EXTR, S_WSU_EXTR],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="hydrogenation", term="Hydrogenation", family="structure",
@@ -155,6 +164,7 @@ TERMS = [
         label=["hydrogenated", "partially hydrogenated", "hardened fat"],
         related=["emulsification"],
         sources=[S_FDA_PHO],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Drying and concentrating ----------------
     dict(
@@ -167,6 +177,7 @@ TERMS = [
         label=["powder", "dried", "instant"],
         related=["freeze-drying", "concentration", "water-activity"],
         sources=[S_SPRINGER_DRY, S_FAO_DRY],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="freeze-drying", term="Freeze-drying", family="drying",
@@ -178,6 +189,7 @@ TERMS = [
         label=["freeze-dried"],
         related=["spray-drying", "water-activity", "blanching"],
         sources=[S_SPRINGER_DRY, S_FAO_DRY],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="concentration", term="Concentration (evaporation)", family="drying",
@@ -189,6 +201,7 @@ TERMS = [
         label=["from concentrate", "concentrated", "evaporated"],
         related=["brix", "spray-drying", "water-activity"],
         sources=[S_FAO_DRY, S_EU_JUICE],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Living processes ----------------
     dict(
@@ -201,6 +214,7 @@ TERMS = [
         label=["fermented", "cultured", "live cultures"],
         related=["lactic-cultures"],
         sources=[S_MB_FERM],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="lactic-cultures", term="Lactic cultures (starter cultures)", family="living",
@@ -212,6 +226,7 @@ TERMS = [
         label=["live cultures", "lactic ferments", "cultures"],
         related=["fermentation", "pasteurisation"],
         sources=[S_MB_FERM],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Preservation and packaging ----------------
     dict(
@@ -224,6 +239,7 @@ TERMS = [
         label=["packaged in a protective atmosphere"],
         related=["aseptic-filling", "shelf-life", "water-activity"],
         sources=[S_FSA_MAP],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="aseptic-filling", term="Aseptic filling", family="packaging",
@@ -235,6 +251,7 @@ TERMS = [
         label=["UHT", "long life"],
         related=["uht", "sterilisation", "retort"],
         sources=[S_FAO_UHT, S_UK_UHT],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="water-activity", term="Water activity (aw)", family="packaging",
@@ -246,29 +263,32 @@ TERMS = [
         label=["store in a dry place"],
         related=["spray-drying", "freeze-drying", "concentration"],
         sources=[S_FDA_AW, S_VT_AW, S_FAO_DRY],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="retort", term="Retort processing (canning)", family="packaging",
         short="Heating food after it is sealed in its can, jar or pouch, inside a giant pressure cooker.",
-        what="The food is filled into cans, jars or pouches and sealed. The closed packs then go into a retort, a large pressure vessel where steam or hot water heats them well above 100 °C for a calculated time.",
+        what="The food is filled into cans, jars or pouches and sealed. The closed packs then go into a retort, a large pressure vessel where steam or hot water heats them well above the temperature of boiling water for a calculated time.",
         why="It makes low-acid foods like vegetables, beans, fish and meat commercially sterile, so the sealed pack keeps for years.",
         changes="The long heating softens texture and gives canned food its typical cooked taste. Because the pack is sealed first, nothing can get back in until it is opened.",
         where=["Canned beans, vegetables and soups", "Canned tuna and sardines", "Ready meals in pouches", "Pet food cans"],
         label=["canned", "sterilised"],
         related=["sterilisation", "aseptic-filling", "blanching"],
         sources=[S_ECFR_113],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Measures ----------------
     dict(
         slug="brix", term="Brix (°Bx)", family="measures",
         short="A measure of how much dissolved sugar and other solids are in a liquid.",
-        what="One degree Brix means about 1 gram of dissolved solids, mostly sugars, in 100 grams of liquid. It is measured with a refractometer, which reads how much the liquid bends light.",
+        what="The more dissolved solids, mostly sugars, a liquid holds, the higher its Brix. It is measured with a refractometer, which reads how much the liquid bends light.",
         why="Factories use it to check ripeness, sweetness and the strength of juices, jams and syrups. For juice made from concentrate, EU rules set a minimum Brix: for apple juice it is 11.2.",
         changes="It's a quality check, not a processing step. It helps make sure water added back to concentrate brings the juice back to normal strength, not weaker.",
         where=["Fruit juices and nectars", "Jams and fruit spreads", "Soft drinks and syrups", "Tomato products"],
         label=["°Brix", "from concentrate"],
         related=["concentration"],
         sources=[S_EU_JUICE, S_CODEX_JUICE],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="shelf-life", term="Shelf life (use-by and best before)", family="measures",
@@ -280,6 +300,7 @@ TERMS = [
         label=["use by", "best before", "best before end (BBE)"],
         related=["modified-atmosphere-packaging", "water-activity", "pasteurisation"],
         sources=[S_FSA_DATES],
+        episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
 ]
 
