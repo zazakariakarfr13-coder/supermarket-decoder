@@ -14,7 +14,7 @@
 ## Global constraints (apply to every task)
 
 - Branch per phase (`phase-1-…`, `phase-2-…`, `phase-3-…`); one commit per task; **never push to `main` / merge without the owner's yes**; open a PR per phase and report its link.
-- `python scripts/check_site.py` passes with no new warnings; `python -m pytest -q tests` and `node --test tests/js/` pass.
+- `python scripts/check_site.py` passes with no new warnings; `python -m pytest -q tests` and `node --test tests/js/*.cjs` pass.
 - Every new page exists in EN, FR (`fr/`), AR (`ar/`, `dir="rtl"`); numbers identical (guard).
 - Owner's rules in `CLAUDE.md` (neutral, no personal stories, ebook separate, sourced numbers).
 - Visual check at 390 px and 1366 px, EN + AR; screenshots in the PR when a browser is available.

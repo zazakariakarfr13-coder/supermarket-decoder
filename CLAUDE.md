@@ -48,7 +48,7 @@ commit, ticking checkboxes as you go. Use `/next-task` to pick up where the last
 ```bash
 python scripts/check_site.py            # must pass before every commit (same as CI)
 python -m pytest -q tests               # Python tests
-node --test tests/js/                   # JS tests
+node --test tests/js/*.cjs              # JS tests (Node 22 does not accept a folder)
 python scripts/make_search_index.py     # after adding or renaming any page
 python scripts/i18n_pages.py            # after adding pages (hreflang, switcher, sitemap alternates)
 python scripts/make_twins.py --check    # FR/AR twins of hand-written pages up to date?
