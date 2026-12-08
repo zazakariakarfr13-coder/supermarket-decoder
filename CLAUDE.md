@@ -48,7 +48,7 @@ commit, ticking checkboxes as you go. Use `/next-task` to pick up where the last
 ```bash
 python scripts/check_site.py            # must pass before every commit (same as CI)
 python -m pytest -q tests               # Python tests
-node --test tests/js/                   # JS tests
+node --test tests/js/*.cjs              # JS tests (Node 22 needs the file pattern, not the folder)
 python scripts/make_search_index.py     # after adding or renaming any page
 python scripts/i18n_pages.py            # after adding pages (hreflang, switcher, sitemap alternates)
 python scripts/make_twins.py --check    # FR/AR twins of hand-written pages up to date?
@@ -59,12 +59,27 @@ Python 3.12 standard library only; no new dependencies (no pip installs) unless 
 
 - [ ] `check_site.py` passes with **no new warnings** (meta descriptions 110–165 characters).
 - [ ] All tests pass, including the new ones the task adds.
+- [ ] The review team (below) ran on the task and every blocker/major finding is fixed.
 - [ ] EN, FR and AR versions exist and read naturally (French: "vous"; Arabic: Modern Standard, simple, RTL checked).
 - [ ] Looked at in a real browser at 390 px and 1366 px wide, in English and Arabic, with no console errors. If Playwright/Chrome is available, take screenshots; otherwise say so in the PR.
 - [ ] Works without JavaScript (content readable; JS only adds filters, games, animation).
 - [ ] Respects `prefers-reduced-motion`; keyboard reachable; colour contrast like existing pages.
 - [ ] `DEVELOPMENT_LOG.md` gets a short dated entry; the plan's checkboxes are ticked.
 - [ ] Commit message ends with the attribution lines the session gives you.
+
+## Review team (subagents in `.claude/agents/`)
+
+You are the builder. These agents check your work independently so mistakes don't pile up. Call them with the Agent/Task tool; run independent ones **in parallel**.
+
+| Agent | When | What it returns |
+|---|---|---|
+| `researcher` | **Before** writing new content (terms, process steps, weekly products, game rounds) | Facts with official/university URLs and passages; gaps |
+| `work-reviewer` | **After every task**, before ticking it | PASS / FIX FIRST + ranked findings vs spec, plan and owner's rules |
+| `source-verifier` | After content with numbers/claims changes; before each phase PR | Each number checked against its source: VERIFIED / NOT FOUND / … |
+| `translation-reviewer` | After FR/AR changes; before each phase PR | Meaning, terms, numbers, RTL issues + words for the owner to confirm |
+| `ui-tester` | After page/CSS/JS changes; before each phase PR | Screenshots EN/AR at 390/1366 px, no-JS, reduced motion, console errors |
+
+Loop for every task: (researcher if new content) → build → run `work-reviewer` + the relevant checkers in parallel → fix every **blocker** and **major** → re-run the reviewer if you changed more than wording → tick the task. List **minor** findings you didn't fix in `DEVELOPMENT_LOG.md`. Never tick a task on a FIX FIRST verdict. Agents never edit files; you make the fixes.
 
 ## Style
 
