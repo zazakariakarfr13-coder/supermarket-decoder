@@ -78,7 +78,7 @@
 - [x] Add group "Factory Dictionary" (FR "Dictionnaire de l’usine", AR "قاموس المصنع") after "E-numbers"; fixed label for the index; term labels = title before ":".
 - [x] Add the Dictionary to the side-column "Free tools" list in `nav.js`.
 - [x] Run search index, `check_site.py`, all tests; browser check; README + log entry.
-- [ ] Open PR "Phase 1: top bar + Factory Dictionary"; ask the owner to approve the merge.
+- [x] Open PR "Phase 1: top bar + Factory Dictionary"; ask the owner to approve the merge. (PR #4, replaces #1)
 
 ## Phase 2 — See the process
 
