@@ -115,7 +115,7 @@ UI = {
         "title": "{term} : ce que ça veut dire dans l’industrie alimentaire",
         "kicker": "Dictionnaire de l’usine · {fam}",
         "what_h": "Comment ça marche", "why_h": "Pourquoi les usines le font", "changes_h": "Ce que ça change dans l’aliment",
-        "where_h": "Où on le rencontre", "label_h": "Mots que vous pouvez voir sur l’emballage",
+        "where_h": "Où vous le rencontrez", "label_h": "Mots que vous pouvez voir sur l’emballage",
         "seen_h": "Vu à l’usine", "seen_text": "Une courte vidéo montre ce procédé étape par étape.",
         "seen_link": "Voir la vidéo", "new_tab": "(s’ouvre dans un nouvel onglet)",
         "related_h": "Termes proches", "sources_h": "Sources",

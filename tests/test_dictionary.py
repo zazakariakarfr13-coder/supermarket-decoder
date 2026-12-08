@@ -125,6 +125,16 @@ class DictionaryPageTests(unittest.TestCase):
         items = md.localized("ar", mirror())
         self.assertIn('<html lang="ar" dir="rtl">', md.term_page(items[0], "ar", {t["slug"]: t for t in items}))
 
+    def test_arabic_uses_western_digits(self):
+        # CLAUDE.md rule 5: Arabic pages write numbers with Western digits (0-9), not ٠-٩ or ۰-۹.
+        from i18n.ar.dictionary import TR
+        for slug, fields in TR.items():
+            for f, v in fields.items():
+                text = " ".join(v) if isinstance(v, list) else v
+                self.assertIsNone(re.search(r"[\u0660-\u0669\u06f0-\u06f9]", text), f"{slug}.{f}")
+        for v in md.UI["ar"].values():
+            self.assertIsNone(re.search(r"[\u0660-\u0669\u06f0-\u06f9]", str(v)))
+
     def test_number_change_fails(self):
         tr = mirror()
         tr["htst"]["what"] = tr["htst"]["what"].replace("72 °C", "75 °C")

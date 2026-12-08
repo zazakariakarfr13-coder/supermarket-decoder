@@ -364,3 +364,12 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - Added **"Seen in the factory"** (FR "Vu à l’usine", AR «من داخل المصنع»): shown only when a term's `episode` is set, as a plain link to the reel in a new tab (no embed script). New `check_term()` rejects a non-https episode.
 - New tests (55 Python total): block present only with an episode (EN, AR), episode must be https, meta description length for every generated page in every language, JS-only blocks hidden in the HTML.
 - Browser check: index EN/AR with JS and EN without JS (all 20 cards readable), a temporary term page with an episode in EN/AR at 390/1366 px (removed afterwards). No console errors except the Gumroad cover image, which the sandbox blocks.
+
+### 2026-12-08 — Explore and return, Task 4: French and Arabic Dictionary (review-and-fix)
+
+- Reviewed all 20 terms in `scripts/i18n/fr/dictionary.py` and `scripts/i18n/ar/dictionary.py` and the FR/AR UI strings: every text field translated, same list lengths and numbers (guard), French uses "vous", Arabic is Modern Standard Arabic with Western digits; label lists mix the French and Arabic words seen on Moroccan packs.
+- Fixes: French decimals written the French way ("11,2", "0,85"; the guard reads them as the same numbers); French heading "Où on le rencontre" → "Où vous le rencontrez"; curly apostrophe in the French words on Arabic label lists. New test: Arabic text uses Western digits only (56 Python tests).
+- `make_dictionary.py check` ok; pages regenerated; FR and AR pages viewed at 390/1366 px, no console errors.
+- **Terms for the owner to check** (shipped as written, listed in the Phase 1 PR):
+  - FR: "Ferments lactiques (cultures starter)" ("starter" is an anglicism; "levains lactiques" is an option); "Séchage par atomisation"; "Stérilisation en autoclave (appertisation)"; "Conditionnement sous atmosphère modifiée (MAP)" with label "conditionné sous atmosphère protectrice".
+  - AR: «السلق (التبييض)» for blanching; «المعالجة في المعقّم (التعليب)» for retort; «البادئات اللبنية (المزارع اللبنية)» for lactic cultures; «النشاط المائي» for water activity; «دهن مقسّى» on the hydrogenation label list; «الرفراكتومتر (مقياس الانكسار)» for refractometer.

@@ -68,10 +68,10 @@
 
 ### Task 4: French and Arabic Dictionary
 **Files:** `scripts/i18n/fr/dictionary.py`, `scripts/i18n/ar/dictionary.py`.
-- [ ] Translate every TEXT field (same list lengths, same numbers, Western digits; French "vous"; Arabic MSA); `label` lists use words seen on local packs (Moroccan labels are often French + Arabic).
-- [ ] `python scripts/make_dictionary.py check` → ok; regenerate pages.
-- [ ] List uncertain terms in the PR for the owner (e.g. FR "atomisé", "cultures starter"; AR «السلق (التبييض)», «المعالجة في المعقّم»).
-- [ ] Commit "Translate Factory Dictionary (FR, AR)".
+- [x] Translate every TEXT field (same list lengths, same numbers, Western digits; French "vous"; Arabic MSA); `label` lists use words seen on local packs (Moroccan labels are often French + Arabic).
+- [x] `python scripts/make_dictionary.py check` → ok; regenerate pages.
+- [x] List uncertain terms in the PR for the owner (e.g. FR "atomisé", "cultures starter"; AR «السلق (التبييض)», «المعالجة في المعقّم»).
+- [x] Commit "Translate Factory Dictionary (FR, AR)".
 
 ### Task 5: Search, menu, docs, PR
 **Files:** `scripts/make_search_index.py`, `assets/search-index*.json`, `README.md`, `DEVELOPMENT_LOG.md`.
