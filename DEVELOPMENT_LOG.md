@@ -326,3 +326,12 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - **Privacy/boundaries:** paid PDF, customer/order records and credentials remain outside the public repository. No buyer-level data copied, no social posts, no purchases.
 - **Next:** (1) approve/correct the two known Pinterest destinations, (2) manual scanner/privacy and accessibility QA, (3) review CDN integrity/CSP as a separate testable task, (4) measure language-tagged outbound clicks before revising the funnel or pricing.
 - **2026-12-02 – Promotion extended:** `LAUNCH40` (40% off, Supermarket Decoder only) extended in Gumroad to 29 December 2026, 23:59 Europe/Paris (22:59 UTC); Gumroad reports it active. Site copy (EN/FR/AR homepage and Episode 02) and client-side cutoffs moved to the same time.
+
+### 2026-12-08 — Top bar and Factory Dictionary (branch `factory-dictionary-topbar`)
+
+- **Top bar on every page** (`assets/nav.js`, `assets/nav.css`): brand, five main sections (Decoder, Dictionary, E-numbers, Factory vs. Kitchen, Free guides) with the current one highlighted, site-wide search (same index and ranking as the homepage search), and the ☰ menu moved inside. Sticky, swipeable section row on phones, EN/FR/AR, RTL-safe; plain page headers stay for no-JS readers. Optional `.sd-reveal` fade-in, skipped for reduced motion.
+- **Factory Dictionary** (`dictionary/`, `fr/dictionary/`, `ar/dictionary/`): 20 sourced terms in 6 families, index with term of the day, family filters and a heat-treatment chart; term pages with related terms, numbered sources and `DefinedTerm` structured data. New search/menu group "Factory Dictionary". Sitemap: 63 new URLs.
+- Owner rules recorded in the design doc: neutral tone, no personal stories in content, the paid guide is only pointed to, never paraphrased.
+- Checks: `check_site.py` passes (206 pages), 48 Python tests and 4 JS tests pass. Visual check in Chrome at 1366 px and 390 px (EN, FR, AR).
+- Next (planned in the design doc): How It's Made process maps (phase 2); product of the week, daily game, vote and decoder level (phase 3).
+

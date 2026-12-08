@@ -24,11 +24,8 @@
 .sd-list a { display: block; padding: 4px 0; color: var(--ink, #13321F); text-decoration: none; font-size: 15px; line-height: 1.35; }
 .sd-list a:hover { text-decoration: underline; }
 .sd-list a[aria-current="page"] { font-weight: 800; color: var(--accent, #D9481C); }
-/* keep the fixed button clear of existing header text */
-body.has-sd-menu > header { padding-inline-end: 120px; }
-body.has-sd-menu .bar .r { visibility: hidden; }
-body.has-sd-menu .bar .wrap { padding-inline-end: 130px; }
-@media (max-width: 520px) { body.has-sd-menu .bar .wrap { padding-inline-end: 64px; } }
+/* keep the fixed button clear of existing header text (only if the top bar could not be built) */
+body.has-sd-menu:not(.has-sd-top) > header { padding-inline-end: 120px; }
 
 .sd-sr-only {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -54,4 +51,60 @@ body.has-sd-menu .bar .wrap { padding-inline-end: 130px; }
 .sd-r-t { font-weight: 700; }
 .sd-r-g { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted, #5A7363); white-space: nowrap; align-self: center; }
 .sd-none { padding: 10px 12px; color: var(--muted, #5A7363); }
-@media (max-width: 520px) { .sd-menu > summary span { display: none; } .sd-menu > summary { padding: 9px 11px; } body.has-sd-menu > header { padding-inline-end: 70px; } }
+@media (max-width: 520px) { .sd-menu > summary span { display: none; } .sd-menu > summary { padding: 9px 11px; } body.has-sd-menu:not(.has-sd-top) > header { padding-inline-end: 70px; } }
+
+/* ---------- top bar (built by nav.js on every page) ---------- */
+html { scroll-padding-top: 76px; }
+.sd-top { position: sticky; top: 0; z-index: 1000; background: var(--ink, #13321F); color: #F4EFE4; transition: box-shadow .2s ease;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+[lang="ar"] .sd-top { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
+.sd-top.scrolled { box-shadow: 0 8px 24px rgba(0, 0, 0, .22); }
+.sd-top-in { max-width: 1240px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 14px; }
+/* the page's own plain header repeats the brand; hide it when the bar is there */
+body.has-sd-top > header:not([class]) { display: none; }
+.sd-brand { display: flex; align-items: center; gap: 9px; color: #F4EFE4; text-decoration: none; flex: none; }
+.sd-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent, #D9481C); color: #fff;
+  font: 900 14px/1 Inter, system-ui, sans-serif; letter-spacing: .02em; }
+.sd-name { font-weight: 800; font-size: 15px; letter-spacing: .01em; white-space: nowrap; }
+.sd-name b { color: var(--gold, #F2B51C); }
+.sd-links { flex: 1 1 auto; min-width: 0; }
+.sd-links ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.sd-links ul::-webkit-scrollbar { display: none; }
+.sd-links li { margin: 0; flex: none; }
+.sd-links a { display: block; padding: 8px 11px; border-radius: 999px; color: #E7EFE9; text-decoration: none; font-weight: 700; font-size: 14.5px; white-space: nowrap;
+  transition: background .15s ease, color .15s ease; }
+.sd-links a:hover, .sd-links a:focus-visible { background: rgba(242, 181, 28, .18); color: #fff; outline: none; }
+.sd-links a[aria-current="page"] { color: var(--ink, #13321F); background: var(--gold, #F2B51C); }
+.sd-q { position: relative; flex: 0 1 260px; min-width: 0; }
+.sd-q input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 9px 14px 9px 38px; border-radius: 999px; border: 2px solid transparent;
+  background: rgba(255, 255, 255, .1) no-repeat 13px 50% / 17px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE4' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+  color: #fff; transition: background-color .15s ease, border-color .15s ease; }
+[dir="rtl"] .sd-q input { padding: 9px 38px 9px 14px; background-position: right 13px center; }
+.sd-q input::placeholder { color: #B9CDBF; }
+.sd-q input:focus { outline: none; border-color: var(--gold, #F2B51C); background-color: rgba(255, 255, 255, .16); }
+.sd-q .sd-results { min-width: 300px; inset-inline-end: 0; left: auto; right: auto; }
+.sd-q-btn { display: none; flex: none; width: 40px; height: 40px; border-radius: 999px; border: 0; cursor: pointer; background: rgba(255, 255, 255, .12); color: #F4EFE4; }
+.sd-q-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.sd-menu-slot { flex: none; }
+.sd-top .sd-menu { position: relative; top: auto; inset-inline-end: auto; z-index: auto; }
+.sd-top .sd-menu > summary { box-shadow: none; }
+@media (min-width: 1200px) { body.with-side .sd-stick { top: 76px; } }
+@media (max-width: 980px) {
+  .sd-top-in { flex-wrap: wrap; row-gap: 6px; padding: 8px 12px 6px; }
+  .sd-brand { margin-inline-end: auto; }
+  .sd-links { order: 5; flex-basis: 100%; }
+  .sd-links a { padding: 6px 10px; font-size: 14px; }
+  .sd-q { display: none; order: 4; flex-basis: 100%; }
+  .sd-top.searching .sd-q { display: block; }
+  .sd-q .sd-results { min-width: 0; left: 0; right: 0; }
+  .sd-q-btn { display: inline-grid; place-items: center; }
+  .sd-top.searching .sd-q-btn { background: var(--gold, #F2B51C); color: var(--ink, #13321F); }
+}
+@media (max-width: 380px) { .sd-name { font-size: 13.5px; } }
+@media print { .sd-top { display: none !important; } body.has-sd-top > header:not([class]) { display: block; } }
+
+/* ---------- card reveal (only when nav.js adds .sd-anim, i.e. JS on and no reduced-motion request) ---------- */
+/* uses `translate` (not `transform`) so hover effects on the same cards keep working */
+.sd-anim .sd-reveal { transition: opacity .45s ease, translate .45s ease, transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.sd-anim .sd-reveal:not(.in) { opacity: 0; translate: 0 14px; }

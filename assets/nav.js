@@ -50,6 +50,9 @@
           buy: "Get it · $9", guideLang: "", tools: "Free tools", more: "More in ", side: "More on this site",
           decoder: ["Ingredient Decoder", "paste or scan a label"], additives: ["E-number lookup", "what each code does"],
           fvk: ["Factory vs. Kitchen", "can you make it at home?"], kot: ["Keep or Toss", "how long food lasts"],
+          dict: ["Factory Dictionary", "what happens inside food factories"],
+          home: "Supermarket Decoder home", nav: "Main sections", links: ["Decoder", "Dictionary", "E-numbers", "Factory vs. Kitchen", "Free guides"],
+          search: "Search the site", searchPh: "Search: sugar, E471, UHT…", searchBtn: "Search", close: "Close search",
           noMatch: "No match. Try a simpler word, like “sugar” or “E471”.", showing1: "Showing 1 matching page.",
           showingN: "Showing {n} matching pages.", none: "No matching pages found.", cover: "Cover of the Supermarket Decoder ebook" },
     fr: { menu: "Menu", contents: "Contenu du site", onPage: "Sur cette page", verdict: "Verdict", score: "Score cuisine",
@@ -57,6 +60,9 @@
           buy: "Le prendre · 9 $", guideLang: "En anglais.", tools: "Outils gratuits", more: "Plus dans : ", side: "Plus sur ce site",
           decoder: ["Décodeur d’ingrédients", "collez ou scannez une étiquette"], additives: ["Fiches additifs (E)", "à quoi sert chaque code"],
           fvk: ["Usine ou cuisine", "peut-on le faire maison ?"], kot: ["Keep or Toss", "combien de temps se garde un aliment"],
+          dict: ["Dictionnaire de l’usine", "ce qui se passe dans les usines"],
+          home: "Accueil Supermarket Decoder", nav: "Rubriques principales", links: ["Décodeur", "Dictionnaire", "Additifs (E)", "Usine ou cuisine", "Guides gratuits"],
+          search: "Rechercher sur le site", searchPh: "Rechercher : sucre, E471, UHT…", searchBtn: "Rechercher", close: "Fermer la recherche",
           noMatch: "Aucun résultat. Essayez un mot plus simple, comme « sucre » ou « E471 ».", showing1: "1 page trouvée.",
           showingN: "{n} pages trouvées.", none: "Aucune page trouvée.", cover: "Couverture de l’ebook Supermarket Decoder" },
     ar: { menu: "القائمة", contents: "محتويات الموقع", onPage: "في هذه الصفحة", verdict: "الحكم", score: "نقاط المطبخ",
@@ -64,6 +70,9 @@
           buy: "احصل عليه · 9 $", guideLang: "باللغة الإنجليزية.", tools: "أدوات مجانية", more: "المزيد في: ", side: "المزيد في هذا الموقع",
           decoder: ["مفكّك المكوّنات", "الصق ملصقًا أو امسحه"], additives: ["دليل الإضافات (E)", "وظيفة كل رمز"],
           fvk: ["المصنع أم المطبخ", "هل يمكن صنعه في البيت؟"], kot: ["Keep or Toss", "كم يدوم الطعام"],
+          dict: ["قاموس المصنع", "ما يحدث داخل مصانع الغذاء"],
+          home: "الصفحة الرئيسية لـ Supermarket Decoder", nav: "الأقسام الرئيسية", links: ["المفكّك", "القاموس", "الإضافات (E)", "المصنع أم المطبخ", "أدلة مجانية"],
+          search: "ابحث في الموقع", searchPh: "ابحث: سكر، E471، UHT…", searchBtn: "بحث", close: "إغلاق البحث",
           noMatch: "لا نتيجة. جرّب كلمة أبسط، مثل «سكر» أو «E471».", showing1: "صفحة واحدة مطابقة.",
           showingN: "عدد الصفحات المطابقة: {n}.", none: "لا توجد صفحات مطابقة.", cover: "غلاف كتاب Supermarket Decoder الإلكتروني" }
   }[lang];
@@ -113,6 +122,7 @@
       encodeURIComponent(key + (lang === "en" ? "" : "-" + lang)) + '" target="_blank" rel="noopener">' + esc(T.buy) + '</a></div></div>';
     var tools = [["decoder/", "🔍", T.decoder[0], T.decoder[1]],
                  ["additives/", "🧪", T.additives[0], T.additives[1]],
+                 ["dictionary/", "📖", T.dict[0], T.dict[1]],
                  ["factory-vs-kitchen/", "🏭", T.fvk[0], T.fvk[1]]];
     box += '<div class="sd-box sd-tools"><div class="sd-bh">' + esc(T.tools) + '</div><ul>' + tools.map(function (t) {
       return '<li><a href="' + esc(new URL(pre + t[0], base).href) + '"><span aria-hidden="true">' + t[1] + "</span><span><b>" + esc(t[2]) +
@@ -154,6 +164,59 @@
   }
   var side = buildSide();
 
+  /* ---------- top bar: brand, main sections, site search and the ☰ menu (every page) ----------
+     The page's own plain <header> stays in the HTML for readers without JavaScript; CSS hides it once the bar exists. */
+  var SECTIONS = ["decoder/", "dictionary/", "additives/", "factory-vs-kitchen/", "free-resources/"];
+  function buildTop() {
+    var path = location.href.split("#")[0].split("?")[0].slice(base.href.length).replace(/^(fr|ar)\//, "");
+    var links = SECTIONS.map(function (sec, i) {
+      var cur = path.indexOf(sec) === 0 ? ' aria-current="page"' : "";
+      return '<li><a href="' + esc(new URL(pre + sec, base).href) + '"' + cur + ">" + esc(T.links[i]) + "</a></li>";
+    }).join("");
+    var top = document.createElement("div"); // a div, so page styles written for <header> don't leak into the bar
+    top.className = "sd-top";
+    top.innerHTML = '<div class="sd-top-in">' +
+      '<a class="sd-brand" href="' + esc(new URL(pre, base).href) + '" aria-label="' + esc(T.home) + '"><span class="sd-logo" aria-hidden="true">SD</span>' +
+      '<span class="sd-name">Supermarket <b>Decoder</b></span></a>' +
+      '<nav class="sd-links" aria-label="' + esc(T.nav) + '"><ul>' + links + "</ul></nav>" +
+      '<div class="sd-q" role="search"><label class="sd-sr-only" for="sd-q">' + esc(T.search) + "</label>" +
+      '<input id="sd-q" type="search" placeholder="' + esc(T.searchPh) + '" autocomplete="off" aria-controls="sd-q-results">' +
+      '<ul id="sd-q-results" class="sd-results" hidden></ul><p id="sd-q-status" class="sd-sr-only" aria-live="polite"></p></div>' +
+      '<button type="button" class="sd-q-btn" aria-expanded="false" aria-controls="sd-q" aria-label="' + esc(T.searchBtn) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>' +
+      '<div class="sd-menu-slot"></div></div>';
+    var sw = document.querySelector("body > .lang-switch");
+    if (sw) sw.insertAdjacentElement("afterend", top); else document.body.insertBefore(top, document.body.firstChild);
+    document.body.classList.add("has-sd-top");
+    var btn = top.querySelector(".sd-q-btn"), input = top.querySelector("#sd-q");
+    btn.addEventListener("click", function () {
+      var open = !top.classList.contains("searching");
+      top.classList.toggle("searching", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? T.close : T.searchBtn);
+      if (open) input.focus();
+    });
+    var cur = top.querySelector('.sd-links a[aria-current="page"]');
+    if (cur && cur.scrollIntoView) { var ul = cur.closest("ul"); ul.scrollLeft = cur.offsetLeft - 16 * (lang === "ar" ? -1 : 1); }
+    function shade() { top.classList.toggle("scrolled", window.scrollY > 4); }
+    window.addEventListener("scroll", shade, { passive: true });
+    shade();
+    return top;
+  }
+  var topBar = buildTop();
+
+  /* ---------- gentle reveal for cards marked .sd-reveal (skipped when reduced motion is asked for) ---------- */
+  if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var rv = [].slice.call(document.querySelectorAll(".sd-reveal"));
+    if (rv.length) {
+      document.documentElement.classList.add("sd-anim");
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      rv.forEach(function (el) { rio.observe(el); });
+    }
+  }
+
   function buildMenu(data) {
     var here = location.href.split("#")[0].split("?")[0].replace(/index\.html$/, "");
     var groups = data.groups.map(function (g) {
@@ -169,18 +232,17 @@
       '<summary aria-label="' + esc(T.menu) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
       "<span>" + esc(T.menu) + "</span></summary>" +
       '<nav class="sd-panel" aria-label="' + esc(T.contents) + '"><ul class="sd-list">' + groups + "</ul></nav>";
-    document.body.appendChild(menu);
+    var slot = topBar && topBar.querySelector(".sd-menu-slot");
+    (slot || document.body).appendChild(menu);
     document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
     });
   }
 
-  function wireSearch(data) {
-    var input = document.getElementById("sd-search");
-    var list = document.getElementById("sd-results");
-    var status = document.getElementById("sd-search-status");
+  function wireBox(data, input, list, status) {
     if (!input || !list || !status) return;
+    var box = input.parentNode;
     function render() {
       var query = input.value.trim();
       var hits = match(data.pages, query, 8);
@@ -199,11 +261,13 @@
       if (e.key === "Escape") { input.value = ""; render(); }
     });
     document.addEventListener("click", function (e) {
-      if (!e.target.closest(".sd-search")) {
-        list.hidden = true;
-      }
+      if (!box.contains(e.target)) list.hidden = true;
     });
     input.addEventListener("focus", render);
+  }
+  function wireSearch(data) {
+    wireBox(data, document.getElementById("sd-search"), document.getElementById("sd-results"), document.getElementById("sd-search-status"));
+    wireBox(data, document.getElementById("sd-q"), document.getElementById("sd-q-results"), document.getElementById("sd-q-status"));
   }
 
   fetch(new URL(lang === "en" ? "assets/search-index.json" : "assets/search-index." + lang + ".json", base).href)
