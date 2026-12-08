@@ -116,6 +116,15 @@ class DictionaryPageTests(unittest.TestCase):
         for sel in (".tod[hidden]", ".dt-tools[hidden]"):
             self.assertRegex(md.STYLE, re.escape(sel) + r"[^{]*\{display:none\}")
 
+    def test_heat_chart_sources_on_every_page_with_the_chart(self):
+        # Rule 4: the chart's numbers need their sources on the same page, the index included.
+        from dictionary_data import CHART_SOURCES
+        pages = [md.term_page(t, "en") for t in TERMS if t["family"] == "heat"] + [md.index_page("en")]
+        for page in pages:
+            self.assertIn('class="heat"', page)
+            for _, url in CHART_SOURCES:
+                self.assertIn(f'href="{url}"', page)
+
     def test_french_paths_and_lang(self):
         items = md.localized("fr", mirror())
         html = md.term_page(items[0], "fr", {t["slug"]: t for t in items})

@@ -18,16 +18,16 @@ S_ECFR_PAST = ("US Code of Federal Regulations, 21 CFR 1240.61: pasteurization t
                "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-L/part-1240/subpart-D/section-1240.61")
 S_IDFA = ("International Dairy Foods Association: Pasteurization",
           "https://www.idfa.org/news-views/media-kits/milk/pasteurization")
-S_FAO_UHT = ("FAO Gateway to dairy production and products: glossary, UHT (Codex Alimentarius definition)",
-             "https://www.fao.org/dairy-production-products/resources/glossary/en/?index=u")
 S_UK_UHT = ("UK legislation: Dairy Products (Hygiene) Regulations 1995, Schedule 4 (UHT milk)",
             "https://legislation.gov.uk/uksi/1995/1086/schedule/4/paragraph/5/made/data.html")
 S_CODEX_MILK = ("Codex Alimentarius: Code of Hygienic Practice for Milk and Milk Products (CAC/RCP 57-2004)",
                 "https://www.fao.org/fileadmin/user_upload/livestockgov/documents/CXP_057e.pdf")
 S_ECFR_113 = ("US Code of Federal Regulations, 21 CFR Part 113: thermally processed low-acid foods in sealed containers",
               "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-113")
-S_FAO_FV = ("FAO: Fruit and vegetable processing (Agricultural Services Bulletin 119)",
-            "https://www.fao.org/4/V5030E/V5030E00.htm")
+S_ECFR_131 = ("US Code of Federal Regulations, 21 CFR 131.3: definitions, ultra-pasteurized (at or above 280 °F for at least 2 seconds)",
+              "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-131/subpart-A/section-131.3")
+S_FAO_BLANCH = ("FAO: Fruit and vegetable processing, chapter 9: blanching to stop enzymes",
+                "https://www.fao.org/4/V5030E/V5030E0q.htm")
 S_FAO_DRY = ("FAO: Preservation by reduction of water content: drying, dehydration and concentration",
              "https://www.fao.org/4/V5030E/V5030E0b.htm")
 S_GUELPH_HOMOG = ("University of Guelph, Dairy Science and Technology: Homogenization of milk and milk products",
@@ -47,8 +47,8 @@ S_FAO_STER = ("FAO: Fruit and vegetable processing, chapter 5: general procedure
               "https://www.fao.org/4/V5030E/V5030E0e.htm")
 S_EU_JUICE = ("EU Directive 2009/106/EC on fruit juices: juice from concentrate and minimum Brix values",
               "https://eur-lex.europa.eu/eli/dir/2009/106/oj")
-S_CODEX_JUICE = ("Codex Alimentarius: Task Force on Fruit and Vegetable Juices (General Standard CXS 247-2005)",
-                 "https://codex.fao.org/codex-committees/ad-hoc-intergovernmental-task-forces/TFFJ")
+S_CODEX_JUICE = ("Codex Alimentarius: General Standard for Fruit Juices and Nectars (CXS 247-2005)",
+                 "https://www.fao.org/input/download/standards/10154/CXS_247e.pdf")
 S_MB_FERM = ("Government of Manitoba: Safety of fermented foods, glossary of terms",
              "https://www.gov.mb.ca/agriculture/food-safety/education-resources/pubs/fermented-glossary.pdf")
 S_FSA_MAP = ("UK Food Standards Agency: Safety and shelf life of vacuum and modified atmosphere packed chilled foods",
@@ -82,7 +82,7 @@ TERMS = [
         where=["Fresh chilled milk", "Cream", "Milk used to make yogurt and cheese"],
         label=["pasteurised", "HTST"],
         related=["pasteurisation", "uht", "homogenisation"],
-        sources=[S_IDFA, S_ECFR_PAST],
+        sources=[S_ECFR_PAST, S_CODEX_MILK, S_IDFA],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
@@ -94,7 +94,7 @@ TERMS = [
         where=["Long-life milk and cream", "Plant drinks (oat, soy, almond)", "Cartons of juice and liquid desserts", "Cooking cream"],
         label=["UHT", "long life", "ultra-heat treated"],
         related=["aseptic-filling", "sterilisation", "pasteurisation"],
-        sources=[S_UK_UHT, S_FAO_UHT, S_CODEX_MILK],
+        sources=[S_UK_UHT, S_CODEX_MILK],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
@@ -106,7 +106,7 @@ TERMS = [
         where=["Canned vegetables, beans and fish", "Jarred sauces and soups", "Sterilised milk", "Ready meals in pouches"],
         label=["sterilised", "commercially sterile"],
         related=["retort", "uht", "aseptic-filling"],
-        sources=[S_ECFR_113, S_FAO_FV],
+        sources=[S_ECFR_113, S_FAO_STER],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
@@ -118,7 +118,7 @@ TERMS = [
         where=["Frozen vegetables", "Canned vegetables", "Dried vegetables and soup mixes", "Some nuts (blanched almonds)"],
         label=["blanched"],
         related=["sterilisation", "freeze-drying"],
-        sources=[S_FAO_FV],
+        sources=[S_FAO_BLANCH, S_FAO_DRY],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Structure ----------------
@@ -204,7 +204,7 @@ TERMS = [
         where=["Juice \"from concentrate\"", "Tomato paste and purée", "Condensed and evaporated milk", "Fruit syrups"],
         label=["from concentrate", "concentrated", "evaporated"],
         related=["brix", "spray-drying", "water-activity"],
-        sources=[S_FAO_DRY, S_EU_JUICE],
+        sources=[S_FAO_DRY, S_CODEX_JUICE, S_EU_JUICE],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     # ---------------- Living processes ----------------
@@ -254,19 +254,19 @@ TERMS = [
         where=["Long-life milk and plant drink cartons", "Juice cartons", "Soups and sauces in cartons", "Fruit purée pouches"],
         label=["UHT", "long life"],
         related=["uht", "sterilisation", "retort"],
-        sources=[S_FAO_UHT, S_UK_UHT],
+        sources=[S_CODEX_MILK, S_ECFR_113, S_UK_UHT],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
         slug="water-activity", term="Water activity (aw)", family="packaging",
         short="A measure of how much of a food's water is free for germs to use.",
         what="Water activity runs from 0 to 1. Pure water is 1. Sugar, salt and drying \"lock up\" water so microbes can't use it, which lowers the number even if the food still contains some water.",
-        why="It is one of the main tools for making food keep without a fridge. US FDA guidance treats foods below 0.85 as too dry for harmful bacteria to grow.",
+        why="It is one of the main tools for making food keep without a fridge. US canning rules use 0.85 as a line: a low-acid food with a water activity above 0.85 needs a full heat treatment when it is sealed in a can or jar.",
         changes="It explains why honey, jam, dried fruit, crackers and salami keep at room temperature while fresh meat and milk don't. Moulds and yeasts can still grow at lower values than bacteria.",
         where=["Jam and honey", "Dried fruit and crackers", "Cured meats", "Cereal bars and biscuits"],
         label=["store in a dry place"],
         related=["spray-drying", "freeze-drying", "concentration"],
-        sources=[S_FDA_AW, S_VT_AW, S_FAO_DRY],
+        sources=[S_ECFR_113, S_FDA_AW, S_VT_AW, S_FAO_DRY],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
     dict(
@@ -311,4 +311,6 @@ TERMS = [
 BY_SLUG = {t["slug"]: t for t in TERMS}
 
 # Heat-treatment chart (dictionary pages): (label key, °C, hold time text key). Values from S_ECFR_PAST, S_IDFA, S_UK_UHT.
+# Every page that shows the heat chart also lists these sources under it (rule 4).
+CHART_SOURCES = [S_ECFR_PAST, S_ECFR_131, S_UK_UHT]
 HEAT_CHART = [("vat", 63, "t_vat"), ("htst", 72, "t_htst"), ("up", 138, "t_up"), ("uht", 135, "t_uht")]

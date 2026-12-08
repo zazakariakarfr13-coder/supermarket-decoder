@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dictionary_data import BY_SLUG, FAMILIES, HEAT_CHART, TERMS  # noqa: E402
+from dictionary_data import BY_SLUG, CHART_SOURCES, FAMILIES, HEAT_CHART, TERMS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://zazakariakarfr13-coder.github.io/supermarket-decoder"
@@ -64,6 +64,8 @@ STYLE = """
 .hc-v{grid-area:v;font-size:13px;font-weight:800;color:var(--ink,#13321F)}
 [dir="rtl"] .hc-v{text-align:end}
 .heat figcaption{font-size:13.5px;color:var(--muted,#5A7363);margin-top:6px}
+.hc-src-h{display:block;margin-top:8px;font-weight:800;color:var(--ink,#13321F)}
+.hc-src{font-size:13px;margin:4px 0 0;padding-inline-start:20px}
 .pill{display:inline-block;background:var(--accent,#D9481C);color:#fff !important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
 .pill.ghost{background:transparent;color:var(--ink,#13321F) !important;border:2px solid var(--line,#E2DCCF)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
@@ -101,7 +103,8 @@ UI = {
         "idx_note": "This dictionary explains processes; it doesn't rate foods as good or bad. Rules and limits differ between countries.",
         "idx_back": "← All free resources",
         "chart_title": "Heat treatments compared (temperature)",
-        "chart_cap": "Minimum temperature and holding time. Pasteurisation pairs from US dairy rules; UHT from UK rules. The hotter the treatment, the shorter the hold.",
+        "chart_cap": "Minimum temperature and holding time. In general, the hotter the treatment, the shorter the hold. Pasteurisation figures come from US rules, UHT from UK rules.",
+        "chart_src": "Chart sources",
         "vat": "Batch pasteurisation", "htst": "HTST pasteurisation", "up": "Ultra-pasteurised (US)", "uht": "UHT",
         "t_vat": "30 min", "t_htst": "15 s", "t_up": "2 s", "t_uht": "1 s",
         "ld_set": "Supermarket Decoder Factory Dictionary",
@@ -134,7 +137,8 @@ UI = {
         "idx_note": "Ce dictionnaire explique des procédés ; il ne classe pas les aliments en bons ou mauvais. Les règles et les limites varient selon les pays.",
         "idx_back": "← Toutes les ressources gratuites",
         "chart_title": "Les traitements thermiques comparés (température)",
-        "chart_cap": "Température minimale et temps de maintien. Pasteurisation selon les règles laitières américaines ; UHT selon les règles britanniques. Plus le traitement est chaud, plus le maintien est court.",
+        "chart_cap": "Température minimale et temps de maintien. En général, plus le traitement est chaud, plus le maintien est court. Pasteurisation selon les règles américaines ; UHT selon les règles britanniques.",
+        "chart_src": "Sources du graphique",
         "vat": "Pasteurisation en cuve", "htst": "Pasteurisation HTST", "up": "Ultra-pasteurisé (États-Unis)", "uht": "UHT",
         "t_vat": "30 min", "t_htst": "15 s", "t_up": "2 s", "t_uht": "1 s",
         "ld_set": "Dictionnaire de l’usine Supermarket Decoder",
@@ -167,7 +171,8 @@ UI = {
         "idx_note": "يشرح هذا القاموس العمليات، ولا يصنّف الأطعمة إلى جيدة أو سيئة. تختلف القواعد والحدود من بلد إلى آخر.",
         "idx_back": "→ كل الموارد المجانية",
         "chart_title": "مقارنة المعالجات الحرارية (درجة الحرارة)",
-        "chart_cap": "أدنى درجة حرارة ومدة الإبقاء. أزواج البسترة من قواعد الألبان الأمريكية، وUHT من القواعد البريطانية. كلما ارتفعت الحرارة قصرت مدة الإبقاء.",
+        "chart_cap": "أدنى درجة حرارة ومدة الإبقاء. وبوجه عام، كلما ارتفعت الحرارة قصرت مدة الإبقاء. أرقام البسترة من القواعد الأمريكية، وأرقام UHT من القواعد البريطانية.",
+        "chart_src": "مصادر الرسم البياني",
         "vat": "بسترة في حوض", "htst": "بسترة HTST", "up": "فائق البسترة (الولايات المتحدة)", "uht": "UHT",
         "t_vat": "30 دقيقة", "t_htst": "15 ثانية", "t_up": "2 ثانية", "t_uht": "1 ثانية",
         "ld_set": "قاموس المصنع من Supermarket Decoder",
@@ -264,7 +269,9 @@ def heat_chart(lang: str) -> str:
                     f'<span class="hc-bar{hot}" style="width:{temp / 150 * 100:.1f}%"></span></span>'
                     f'<span class="hc-v" dir="ltr">{temp} °C · <bdi>{E(T[tkey])}</bdi></span></div>')
     return (f'<figure class="heat" role="group" aria-label="{E(T["chart_title"])}"><div class="hc">' + "".join(rows)
-            + f'</div><figcaption>{E(T["chart_cap"])}</figcaption></figure>')
+            + f'</div><figcaption>{E(T["chart_cap"])}<span class="hc-src-h">{E(T["chart_src"])}</span><ol class="src hc-src">'
+            + "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, u in CHART_SOURCES)
+            + '</ol></figcaption></figure>')
 
 
 def card(t: dict, lang: str, href: str, reveal: bool = True) -> str:
