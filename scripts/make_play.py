@@ -88,12 +88,12 @@ UI = {
         "lead": "Deux produits, deux listes d’ingrédients. Choisissez le plus transformé, selon les groupes de transformation NOVA. Une nouvelle paire chaque jour.",
         "game": "Partie n° {n}", "question": "Lequel est le plus transformé ?", "or": "ou", "ingredients": "Ingrédients :",
         "hint": "Touchez un produit. Une seule réponse par jour.",
-        "right": "Bravo !", "wrong": "Pas cette fois.", "answer": "Le plus transformé est : {name}.",
+        "right": "Bonne réponse !", "wrong": "Pas cette fois.", "answer": "Le plus transformé est : {name}.",
         "learn": "En savoir plus :", "share": "Partager mon résultat", "copied": "Copié ! Collez-le où vous voulez.",
         "tomorrow": "Revenez demain pour une nouvelle paire.",
         "all_h": "Toutes les paires, avec les réponses", "all_note": "Votre navigateur fonctionne sans JavaScript : voici toutes les paires. Ouvrez « Voir la réponse » une fois votre choix fait.",
         "show": "Voir la réponse",
-        "nova_h": "Comment la réponse est décidée",
+        "nova_h": "Comment la réponse est déterminée",
         "nova_text": "NOVA classe les aliments en quatre groupes selon l’ampleur et le but de leur transformation. La réponse est toujours le produit du groupe le plus élevé.",
         "g1": "Groupe 1 : aliments non transformés ou peu transformés", "g2": "Groupe 2 : ingrédients culinaires transformés",
         "g3": "Groupe 3 : aliments transformés", "g4": "Groupe 4 : aliments ultra-transformés",
@@ -109,18 +109,18 @@ UI = {
         "lead": "منتجان وقائمتا مكوّنات. اختر المنتج الأكثر معالجة، حسب مجموعات NOVA لمعالجة الأغذية. زوج جديد كل يوم.",
         "game": "اللعبة رقم {n}", "question": "أيّهما أكثر معالجة؟", "or": "أم", "ingredients": "المكوّنات:",
         "hint": "اضغط على منتج. لك إجابة واحدة في اليوم.",
-        "right": "إجابة صحيحة!", "wrong": "ليس هذه المرة.", "answer": "الأكثر معالجة هو: {name}.",
+        "right": "إجابة صحيحة!", "wrong": "لم تُصب هذه المرة.", "answer": "الأكثر معالجة هو: {name}.",
         "learn": "اعرف المزيد:", "share": "شارك نتيجتي", "copied": "تم النسخ! الصقها أينما شئت.",
         "tomorrow": "عُد غدًا لزوج جديد.",
         "all_h": "كل الأزواج مع الإجابات", "all_note": "متصفّحك يعمل دون JavaScript، لذا إليك كل الأزواج. افتح «أظهر الإجابة» بعد أن تختار.",
         "show": "أظهر الإجابة",
         "nova_h": "كيف تُحدَّد الإجابة",
-        "nova_text": "يصنّف نظام NOVA الأغذية في أربع مجموعات حسب مدى معالجتها والغرض منها. والإجابة دائمًا هي المنتج الذي في المجموعة الأعلى.",
+        "nova_text": "يصنّف نظام NOVA الأغذية في أربع مجموعات حسب مدى معالجتها والغرض من هذه المعالجة. والإجابة دائمًا هي المنتج الذي في المجموعة الأعلى.",
         "g1": "المجموعة 1: أغذية غير معالَجة أو قليلة المعالجة", "g2": "المجموعة 2: مكوّنات طبخ معالَجة",
         "g3": "المجموعة 3: أغذية معالَجة", "g4": "المجموعة 4: أغذية فائقة المعالجة",
         "nova_note": "يصف نظام NOVA المعالجة لا القيمة الغذائية: فقد يختلف غذاءان من المجموعة نفسها اختلافًا كبيرًا، ولا تقول اللعبة إن أي غذاء جيد أو سيئ. اقرأ المزيد في <a href=\"../articles/nova-food-processing-levels.html\">مقال NOVA</a>.",
         "sources_h": "المصدر",
-        "sources_note": "المجموعات مأخوذة من تصنيف NOVA كما يصفه هذا التقرير (بالإنجليزية). وتوضّح الفاو أن نشره لا يعني اعتماد نظام NOVA.",
+        "sources_note": "المجموعات مأخوذة من تصنيف NOVA كما يصفه هذا التقرير (بالإنجليزية). وتوضّح الفاو أن نشره لا يعني المصادقة على صحة نظام NOVA.",
         "guide": md.UI["ar"]["guide"], "back": "→ كل الموارد المجانية",
     },
 }
@@ -195,7 +195,7 @@ def page(lang: str = "en", items: list | None = None) -> str:
 <div class="kicker">{E(T['kicker'])}</div>
 <h1>{E(T['h1'])}</h1>
 <p class="lead">{E(T['lead'])}</p>
-<div id="pl-app" hidden aria-live="polite"></div>
+<div id="pl-app" hidden aria-live="polite" data-no-toc></div>
 <script type="application/json" id="pl-data">{blob}</script>
 <h2 id="pl-all-h">{E(T['all_h'])}</h2>
 <p id="pl-all-note" class="note">{E(T['all_note'])}</p>

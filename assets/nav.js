@@ -117,7 +117,7 @@
   function buildSide() {
     var main = document.querySelector("main");
     if (!main || !document.body.classList.contains("with-side")) return null;
-    var hs = [].slice.call(main.querySelectorAll("h2")).filter(function (h) { return !h.closest("[hidden]"); });
+    var hs = [].slice.call(main.querySelectorAll("h2")).filter(function (h) { return !h.closest("[hidden],[data-no-toc]"); });
     var used = {};
     hs.forEach(function (h, i) {
       if (!h.id) { var id = slug(h.textContent) || "section-" + i; while (document.getElementById(id) || used[id]) id += "-" + i; h.id = id; }

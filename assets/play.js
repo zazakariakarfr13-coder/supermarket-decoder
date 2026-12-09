@@ -51,7 +51,8 @@
   var store = makeStore(storage, "sd-play-v1");
 
   var today = todayIso();
-  var r = rounds[roundIndex(dayNumber(today), rounds.length)];
+  // Game #1 is round 1 on the launch date (and on any day before it); then one round per day, cycling.
+  var r = rounds[roundIndex(Math.max(0, dayNumber(today) - dayNumber(data.start)), rounds.length)];
   var no = gameNumber(today, data.start);
 
   function card(side) {
@@ -85,13 +86,20 @@
     if (focus) box.focus();
     app.querySelector(".pl-share-btn").addEventListener("click", function () {
       var text = shareText(no, right), url = location.href.split("#")[0], status = app.querySelector(".pl-copied");
+      function copy() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text + " " + url).then(function () { status.textContent = T.copied; },
+            function () { status.textContent = text + " " + url; });
+        } else {
+          status.textContent = text + " " + url; // last resort: show it so it can be copied by hand
+        }
+      }
       if (navigator.share) {
-        navigator.share({ text: text, url: url }).catch(function () { /* cancelled */ });
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text + " " + url).then(function () { status.textContent = T.copied; },
-          function () { status.textContent = text + " " + url; });
+        navigator.share({ text: text, url: url }).catch(function (err) {
+          if (!err || err.name !== "AbortError") copy(); // the visitor cancelling is fine; any other failure: copy instead
+        });
       } else {
-        status.textContent = text + " " + url; // last resort: show it so it can be copied by hand
+        copy();
       }
     });
   }

@@ -90,10 +90,13 @@ Source: Monteiro et al., *Ultra-processed foods, diet quality, and health using 
 | Group 1 includes fresh or pasteurised milk and plain yoghurt, juices with no added sugar, sweeteners or flavours, pasta and couscous made with flour and water, flour, grains, legumes, eggs, fresh meat and fish, frozen vegetables, tea, coffee, drinking water | p. 11 |
 | Group 2: oils, butter, lard, sugar, honey, salt | p. 11 |
 | Group 3: canned or bottled vegetables and legumes in brine, salted nuts, salted, cured or smoked meats and fish (ham, smoked fish), freshly made breads, simple cheeses | pp. 7, 12 |
-| Group 4 examples: soft drinks, sweets, packaged breads, margarines and spreads, cake mixes, breakfast cereals, cereal bars, milk drinks, fruit yoghurts, fruit drinks, cocoa drinks, nuggets, sausages, hot dogs, instant noodles and soups, yeast extracts | pp. 8–12 |
+| Group 4 examples: carbonated soft drinks, sweets, packaged breads, margarines and spreads, cake mixes, breakfast cereals, cereal bars, milk drinks, fruit yoghurts, fruit drinks, cocoa drinks, nuggets, sausages, hot dogs, instant noodles and soups, yeast extracts | pp. 8–12 |
 | Group 4 marker additives (one is enough): flavours, flavour enhancers, colours, emulsifiers, emulsifying salts, sweeteners, thickeners, glazing agents…; marker substances include maltodextrin, dextrose, invert sugar, fruit juice concentrate | p. 10 |
 | Bread with only flour, water, salt and yeast = processed (group 3); with emulsifiers or colours = ultra-processed. Plain cereals become ultra-processed with flavours or colours | p. 10 |
-| Preservative additives may be used in processed and ultra-processed foods (and infrequently in group 1) | pp. 9, 11 |
+| Preservative additives may be used in processed and ultra-processed foods (and infrequently in group 1); group 3 "may contain additives that prolong product duration" | pp. 9, 11, 12 |
+| Juices with no added sugar, sweeteners or flavours, herbs (including mint) fresh or dried, and spring and tap water are group 1; freezing and roasting are minimal processing | pp. 6, 11 |
+| Group 3 includes salted or sugared nuts and seeds; salted, dried, cured or smoked meats and fish; vegetables and legumes canned in brine | p. 12 |
+| Group 4: sweet or savoury packaged snacks; extrusion, moulding and pre-frying are ultra-processing techniques; reconstituted meat products; "meat, yeast and other extracts" among ultra-processed products | pp. 9, 12 |
 
 ## Already used elsewhere on the site
 
