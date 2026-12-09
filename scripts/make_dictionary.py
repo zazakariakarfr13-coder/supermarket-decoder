@@ -80,9 +80,9 @@ UI = {
         "header": "Supermarket Decoder · Read · Decode · Swap",
         "foot": "© 2026 Zakaria Froud · <a href=\"../about.html\">About</a> · <a href=\"../sources.html\">Sources and method</a> · Educational content only, not medical or personalised nutrition advice.",
         "fam": {"heat": "Heat treatments", "structure": "Texture and structure", "drying": "Drying and concentrating",
-                "living": "Living processes", "packaging": "Preserving and packaging", "measures": "Measures and dates"},
+                "living": "Living processes", "packaging": "Preserving and packaging", "measures": "Measures and dates", "lab": "Lab tests"},
         "fam1": {"heat": "Heat treatment", "structure": "Texture and structure", "drying": "Drying",
-                 "living": "Living process", "packaging": "Preserving and packaging", "measures": "Measure"},
+                 "living": "Living process", "packaging": "Preserving and packaging", "measures": "Measure", "lab": "Lab test"},
         "title": "{term}: what it means in food processing",
         "kicker": "Factory Dictionary · {fam}",
         "what_h": "How it works", "why_h": "Why factories do it", "changes_h": "What it changes in the food",
@@ -114,9 +114,9 @@ UI = {
         "header": "Supermarket Decoder · Lire · Décoder · Remplacer",
         "foot": "© 2026 Zakaria Froud · <a href=\"../about.html\">À propos</a> · <a href=\"../sources.html\">Sources et méthode</a> · Contenu éducatif, pas un avis médical ni nutritionnel personnalisé.",
         "fam": {"heat": "Traitements thermiques", "structure": "Texture et structure", "drying": "Séchage et concentration",
-                "living": "Procédés vivants", "packaging": "Conservation et emballage", "measures": "Mesures et dates"},
+                "living": "Procédés vivants", "packaging": "Conservation et emballage", "measures": "Mesures et dates", "lab": "Tests de laboratoire"},
         "fam1": {"heat": "Traitement thermique", "structure": "Texture et structure", "drying": "Séchage",
-                 "living": "Procédé vivant", "packaging": "Conservation et emballage", "measures": "Mesure"},
+                 "living": "Procédé vivant", "packaging": "Conservation et emballage", "measures": "Mesure", "lab": "Test de laboratoire"},
         "title": "{term} : ce que ça veut dire dans l’industrie alimentaire",
         "kicker": "Dictionnaire de l’usine · {fam}",
         "what_h": "Comment ça marche", "why_h": "Pourquoi les usines le font", "changes_h": "Ce que ça change dans l’aliment",
@@ -148,9 +148,9 @@ UI = {
         "header": "Supermarket Decoder · اقرأ · فكّك · استبدل",
         "foot": "© 2026 Zakaria Froud · <a href=\"../about.html\">من نحن</a> · <a href=\"../sources.html\">المصادر والمنهج</a> · محتوى تعليمي، وليس نصيحة طبية أو غذائية شخصية.",
         "fam": {"heat": "المعالجات الحرارية", "structure": "القوام والبنية", "drying": "التجفيف والتركيز",
-                "living": "عمليات حيّة", "packaging": "الحفظ والتعبئة", "measures": "مقاييس وتواريخ"},
+                "living": "عمليات حيّة", "packaging": "الحفظ والتعبئة", "measures": "مقاييس وتواريخ", "lab": "اختبارات المختبر"},
         "fam1": {"heat": "معالجة حرارية", "structure": "القوام والبنية", "drying": "تجفيف",
-                 "living": "عملية حيّة", "packaging": "الحفظ والتعبئة", "measures": "مقياس"},
+                 "living": "عملية حيّة", "packaging": "الحفظ والتعبئة", "measures": "مقياس", "lab": "اختبار مخبري"},
         "title": "{term}: ماذا يعني في تصنيع الغذاء",
         "kicker": "قاموس المصنع · {fam}",
         "what_h": "كيف تعمل", "why_h": "لماذا تقوم بها المصانع", "changes_h": "ماذا تغيّر في الطعام",
@@ -180,7 +180,7 @@ UI = {
     },
 }
 
-ICON = {"heat": "🔥", "structure": "🧱", "drying": "💨", "living": "🦠", "packaging": "📦", "measures": "📏"}
+ICON = {"heat": "🔥", "structure": "🧱", "drying": "💨", "living": "🦠", "packaging": "📦", "measures": "📏", "lab": "🧪"}
 
 
 def localized(lang: str, overlay: dict | None = None) -> list[dict]:

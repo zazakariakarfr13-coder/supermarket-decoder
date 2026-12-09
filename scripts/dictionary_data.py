@@ -12,7 +12,7 @@ episode (optional reel URL for "Seen in the factory"; "" hides the block).
 French and Arabic text lives in scripts/i18n/<lang>/dictionary.py and must keep the same numbers.
 """
 
-FAMILIES = ["heat", "structure", "drying", "living", "packaging", "measures"]
+FAMILIES = ["heat", "structure", "drying", "living", "packaging", "measures", "lab"]
 
 S_ECFR_PAST = ("US Code of Federal Regulations, 21 CFR 1240.61: pasteurization time and temperature table",
                "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-L/part-1240/subpart-D/section-1240.61")
@@ -76,6 +76,12 @@ S_KSU_TEMPER = ("Kansas State University Extension: Wheat tempering, mixer alter
                 "https://bookstore.ksre.ksu.edu/pubs/mf3076.pdf")
 S_CGC_MILL = ("Canadian Grain Commission: Milling for quality evaluation of new wheat lines (laboratory mill)",
               "https://www.canada.ca/en/grain-commission/services/science/research-papers-reports/milling-evaluation-new-wheat-lines.html")
+S_CODEX_FERM = ("Codex Alimentarius: Standard for Fermented Milks (CXS 243-2003)",
+                "https://www.fao.org/input/download/standards/400/CXS_243e.pdf")
+S_CODEX_BUTTER = ("Codex Alimentarius: Standard for Butter (CXS 279-1971)",
+                  "https://www.fao.org/input/download/standards/170/CXS_279e.pdf")
+S_FAO_MILK_TEST = ("FAO Dairy Production and Products: Quality and testing",
+                   "https://www.fao.org/dairy-production-products/products/quality-and-testing/en")
 S_EU_COFFEE = ("EU Directive 1999/4/EC on coffee extracts and chicory extracts, Annex (definitions)",
                "https://legislation.gov.uk/eudr/1999/4/annex/data.htm")
 
@@ -433,6 +439,79 @@ TERMS = [
         label=["coffee extract", "instant coffee", "soluble coffee"],
         related=["concentration", "spray-drying", "freeze-drying"],
         sources=[S_EU_COFFEE],
+        episode="",
+    ),
+    # ---------------- Lab tests (2026-12-09) ----------------
+    dict(
+        slug="alkaline-phosphatase-test", term="Alkaline phosphatase test", family="lab",
+        short="A quick lab test that shows whether milk was heated enough to be pasteurised.",
+        what="Alkaline phosphatase is an enzyme found naturally in raw milk. Pasteurisation heat destroys it, so pasteurised milk should give a negative result when it is tested straight after heating. The Codex hygiene code takes a very low level (below 10 µg of p-nitrophenol per ml) as proof that the milk was pasteurised correctly and not mixed with raw milk.",
+        why="Dairies and inspectors use it to check that every batch was heated enough. The Codex code calls it the most appropriate way to verify pasteurisation.",
+        changes="It changes nothing in the milk; it is only a check. The test must be done right after heating, because the enzyme can become active again in some products such as cream and cheese.",
+        where=["Pasteurised milk", "Cream", "Milk used for cheese"],
+        label=["pasteurised"],
+        related=["pasteurisation", "htst", "lactometer"],
+        sources=[S_CODEX_MILK, S_FAO_SSFP9],
+        episode="",
+    ),
+    dict(
+        slug="lactometer", term="Lactometer (milk density test)", family="lab",
+        short="A floating glass gauge that measures how dense milk is, one of the first checks when milk arrives at the dairy.",
+        what="The lactometer (a type of hydrometer) is dropped into a sample of milk. How deep it sinks shows the milk's density (specific gravity). The FAO lists it among the reception tests, with smell, taste and sight checks, the clot-on-boiling test and acidity tests.",
+        why="An unusual density is a warning sign. An FAO guide says the reading can help detect adulteration, such as water added to the milk.",
+        changes="It changes nothing in the milk; it only decides whether the dairy accepts it.",
+        where=["Milk collection centres", "Dairy reception"],
+        label=["raw milk"],
+        related=["titratable-acidity", "alkaline-phosphatase-test", "standardisation"],
+        sources=[S_FAO_MILK_TEST, S_FAO_SSFP9, S_FAO_T9],
+        episode="",
+    ),
+    dict(
+        slug="titratable-acidity", term="Titratable acidity", family="lab",
+        short="How much acid a food contains, measured by adding a base drop by drop until a colour changes.",
+        what="In an FAO method, 20 ml of milk gets 8 to 10 drops of phenolphthalein, a colour indicator. A weak sodium hydroxide solution (0.1N) is added drop by drop until the milk stays pink. The amount used, multiplied by 5, gives the result in ml per 100 ml of milk.",
+        why="For fresh milk, a high result means the milk is going sour: the FAO method calls normal milk 17 to 21 ml per 100 ml. For yogurt, it shows the fermentation went far enough: the Codex standard asks for at least 0.6% acidity, counted as lactic acid.",
+        changes="It changes nothing in the food; it is a check on freshness or on fermentation.",
+        where=["Raw milk at the dairy", "Yogurt and fermented milks", "Cheese making"],
+        label=["lactic acid"],
+        related=["lactometer", "fermentation", "lactic-cultures"],
+        sources=[S_FAO_T9, S_CODEX_FERM, S_FAO_MILK_TEST],
+        episode="",
+    ),
+    dict(
+        slug="cfu", term="CFU (colony-forming units)", family="lab",
+        short="The unit labs use to count live microbes: each one that can grow makes a visible spot (a colony) on a lab dish.",
+        what="A sample is diluted and spread on a growth medium. After incubation, each living cell that can multiply grows into a colony, and the colonies are counted. Results are given as CFU per gram or per ml. The Codex standard for fermented milks uses it: yogurt must hold at least 10 million CFU of its starter bacteria per gram until its date.",
+        why="It shows how many live microbes a food has: enough live cultures in yogurt, or too many unwanted germs in a hygiene check.",
+        changes="It changes nothing in the food. The Codex minimum must still be met at the date on the pot, after storage as the label says.",
+        where=["Yogurt and fermented milks", "Probiotic products", "Hygiene checks of milk and water"],
+        label=["live cultures", "CFU"],
+        related=["lactic-cultures", "incubation", "fermentation"],
+        sources=[S_CODEX_FERM, S_FAO_SSFP9],
+        episode="",
+    ),
+    dict(
+        slug="moisture-content", term="Moisture content", family="lab",
+        short="How much water a food contains, as a percentage of its weight.",
+        what="A common way is to weigh a sample, dry it in an oven and weigh it again: the weight lost is the water. The Canadian Grain Commission dries 10 grams of grain for 1 hour at 130 °C. Results are often compared on a fixed moisture basis, such as 14% for flour yields.",
+        why="Water decides how long a dry food keeps and how much of what you pay for is water. Rules set limits: the Codex standard allows at most 15.5% moisture in wheat flour and at most 16% water in butter.",
+        changes="It changes nothing in the food; it is a check. How freely that water can move also matters for keeping: see water activity.",
+        where=["Flour and grain", "Butter", "Milk powder and instant coffee", "Dried fruit"],
+        label=["moisture", "water"],
+        related=["water-activity", "tempering", "ash-content"],
+        sources=[S_CGC_MILL, S_CODEX_FLOUR, S_CODEX_BUTTER],
+        episode="",
+    ),
+    dict(
+        slug="ash-content", term="Ash content (flour)", family="lab",
+        short="What is left when a flour sample is burnt: the minerals. It shows how much bran is in the flour.",
+        what="A weighed sample is burnt at a very high temperature until only a grey powder, the ash, is left; it is weighed and given as a percentage. Bran holds more minerals than the white inside of the grain, so more bran means more ash. The Canadian Grain Commission's test mill aims for about 0.49% ash in its bread-wheat flour.",
+        why="Millers and bakers use it as a measure of how white and refined a flour is. Wheat that is conditioned too dry gives more ground-up bran, so more ash.",
+        changes="It changes nothing in the flour; it is a check. Lower-ash flour is whiter; wholemeal flour has more ash.",
+        where=["White and wholemeal flour", "Semolina"],
+        label=["flour type", "wholemeal"],
+        related=["extraction-rate", "tempering", "moisture-content"],
+        sources=[S_CGC_MILL, S_KSU_TEMPER, S_CODEX_FLOUR],
         episode="",
     ),
 ]

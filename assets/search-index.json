@@ -174,10 +174,22 @@
    "k": "Factory Dictionary: food-processing words explained | Supermarket Decoder The Factory Dictionary Plain-language definitions of food-processing words: pasteurisation, UHT, homogenisation, extrusion, spray-drying, fermentation, water activity and more."
   },
   {
+   "u": "dictionary/alkaline-phosphatase-test.html",
+   "t": "Alkaline phosphatase test",
+   "g": "Factory Dictionary",
+   "k": "Alkaline phosphatase test: what it means in food processing | Supermarket Decoder Alkaline phosphatase test A quick lab test that shows whether milk was heated enough to be pasteurised. Dairies and inspectors use it to check that every batch was heated enough.…"
+  },
+  {
    "u": "dictionary/aseptic-filling.html",
    "t": "Aseptic filling",
    "g": "Factory Dictionary",
    "k": "Aseptic filling: what it means in food processing | Supermarket Decoder Aseptic filling Filling an already sterile product into sterile packs in a germ-free area. Combined with UHT treatment, it gives a commercially sterile product that keeps…"
+  },
+  {
+   "u": "dictionary/ash-content.html",
+   "t": "Ash content (flour)",
+   "g": "Factory Dictionary",
+   "k": "Ash content (flour): what it means in food processing | Supermarket Decoder Ash content (flour) What is left when a flour sample is burnt: the minerals. It shows how much bran is in the flour. Millers and bakers use it as a measure of how white and…"
   },
   {
    "u": "dictionary/blanching.html",
@@ -196,6 +208,12 @@
    "t": "Centrifugal separation (separator)",
    "g": "Factory Dictionary",
    "k": "Centrifugal separation (separator): what it means in food processing | Supermarket Decoder Centrifugal separation (separator) Spinning milk very fast so the cream, which holds the fat, comes away from the skim milk. It is the fastest way to take the cream off milk: to make cream…"
+  },
+  {
+   "u": "dictionary/cfu.html",
+   "t": "CFU (colony-forming units)",
+   "g": "Factory Dictionary",
+   "k": "CFU (colony-forming units): what it means in food processing | Supermarket Decoder CFU (colony-forming units) The unit labs use to count live microbes: each one that can grow makes a visible spot (a colony) on a lab dish. It shows how many live microbes a food…"
   },
   {
    "u": "dictionary/churning.html",
@@ -288,10 +306,22 @@
    "k": "Lactic cultures (starter cultures): what it means in food processing | Supermarket Decoder Lactic cultures (starter cultures) Selected bacteria added on purpose to start a fermentation. Known cultures give the same taste and texture every time and ferment faster and more safely…"
   },
   {
+   "u": "dictionary/lactometer.html",
+   "t": "Lactometer (milk density test)",
+   "g": "Factory Dictionary",
+   "k": "Lactometer (milk density test): what it means in food processing | Supermarket Decoder Lactometer (milk density test) A floating glass gauge that measures how dense milk is, one of the first checks when milk arrives at the dairy. An unusual density is a warning sign. An…"
+  },
+  {
    "u": "dictionary/modified-atmosphere-packaging.html",
    "t": "Modified atmosphere packaging (MAP)",
    "g": "Factory Dictionary",
    "k": "Modified atmosphere packaging (MAP): what it means in food processing | Supermarket Decoder Modified atmosphere packaging (MAP) Replacing the air inside a pack with a chosen mix of gases to slow spoilage. Carbon dioxide slows the growth of many spoilage germs and nitrogen fills the…"
+  },
+  {
+   "u": "dictionary/moisture-content.html",
+   "t": "Moisture content",
+   "g": "Factory Dictionary",
+   "k": "Moisture content: what it means in food processing | Supermarket Decoder Moisture content How much water a food contains, as a percentage of its weight. Water decides how long a dry food keeps and how much of what you pay for is water. Rules…"
   },
   {
    "u": "dictionary/pasteurisation.html",
@@ -334,6 +364,12 @@
    "t": "Sterilisation (commercial sterility)",
    "g": "Factory Dictionary",
    "k": "Sterilisation (commercial sterility): what it means in food processing | Supermarket Decoder Sterilisation (commercial sterility) A heat treatment strong enough that no germ can grow in the sealed food at room temperature. It lets food be stored for a long time without a fridge,…"
+  },
+  {
+   "u": "dictionary/titratable-acidity.html",
+   "t": "Titratable acidity",
+   "g": "Factory Dictionary",
+   "k": "Titratable acidity: what it means in food processing | Supermarket Decoder Titratable acidity How much acid a food contains, measured by adding a base drop by drop until a colour changes. For fresh milk, a high result means the milk is going sour:…"
   },
   {
    "u": "dictionary/uht.html",

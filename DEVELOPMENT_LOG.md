@@ -425,3 +425,10 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - New sources opened 2026-12-09 and added to `verified-sources.md`: Codex milk code, butter, fermented milks and wheat flour standards (re-read as text), FAO dairy manuals (Units 9, 10.2, ch. 9, village), FAO INPhO wheat, Kansas State MF3076, Canadian Grain Commission lab mill, EU Directive 1999/4/EC (coffee extracts), FAO/Viani purity limits.
 - Tests: ≥8 steps and a label line per process, inline links valid and required where a Dictionary word appears, translations must keep links (81 Python + 7 JS). `check_site.py` passes (251 pages). Browser: EN/FR/AR at 390 and 1366 px, light and dark scheme, no console errors.
 - Open: review team (source-verifier, translation-reviewer, work-reviewer) not run in this session. Still no official source for coffee roasting/extraction/drying temperatures (Springer behind login; patents and brand pages not used), so those steps have no numbers. Wheat roll counts come from the Canadian Grain Commission's laboratory mill and say so. Words for the owner: FR « mouillage » (or « conditionnement ») du blé, « convertissage »; AR «الترطيب (التكييف)», «أسطوانات التنعيم», «ضبط نسبة الدهن (التقييس)».
+
+### 2026-12-09 — Factory Dictionary: "Lab tests" family
+
+- Owner asked for laboratory words. New family `lab` (🧪 Lab tests / Tests de laboratoire / اختبارات المختبر) with 6 entries in EN/FR/AR: alkaline phosphatase test, lactometer, titratable acidity, CFU, moisture content, ash content (flour). 35 terms.
+- The How It's Made steps that already described these tests now link to them (milk reception, HTST check, butter water limit, yogurt acidity and CFU, wheat conditioning moisture, flour sifting + ash). Watched-words test extended.
+- Sources (rows added to `verified-sources.md`): FAO Dairy Gateway quality and testing; FAO Unit 9 acidity method; FAO small-scale processing ch. 9 (hydrometer, phosphatase); Codex CAC/RCP 57-2004 (phosphatase <10 µg/ml); Canadian Grain Commission (moisture oven 130 °C, ash 0.49%); Codex 243 (CFU minimums).
+- Open: no source read for the ash-oven temperature, so none is given. Review agents not run.

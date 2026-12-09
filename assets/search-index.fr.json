@@ -174,6 +174,12 @@
    "k": "Dictionnaire de l’usine : les mots de la transformation alimentaire expliqués | Supermarket Decoder Le Dictionnaire de l’usine Des définitions simples des mots de la transformation alimentaire : pasteurisation, UHT, homogénéisation, extrusion, fermentation, activité de l’eau…"
   },
   {
+   "u": "fr/dictionary/titratable-acidity.html",
+   "t": "Acidité titrable",
+   "g": "Dictionnaire de l’usine",
+   "k": "Acidité titrable : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Acidité titrable La quantité d’acide d’un aliment, mesurée en ajoutant une base goutte à goutte jusqu’à ce qu’une couleur change. Pour le lait frais, un résultat élevé…"
+  },
+  {
    "u": "fr/dictionary/water-activity.html",
    "t": "Activité de l’eau (aw)",
    "g": "Dictionnaire de l’usine",
@@ -282,6 +288,12 @@
    "k": "Incubation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Incubation Garder un aliment au chaud pendant des heures pour que les bactéries ajoutées se développent et le fassent fermenter. La bonne chaleur et la bonne durée…"
   },
   {
+   "u": "fr/dictionary/lactometer.html",
+   "t": "Lactomètre (test de densité du lait)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Lactomètre (test de densité du lait) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Lactomètre (test de densité du lait) Un flotteur en verre qui mesure la densité du lait, l’un des premiers contrôles à l’arrivée du lait à la laiterie. Une densité inhabituelle est un signal…"
+  },
+  {
    "u": "fr/dictionary/freeze-drying.html",
    "t": "Lyophilisation",
    "g": "Dictionnaire de l’usine",
@@ -324,10 +336,34 @@
    "k": "Séchage par atomisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Séchage par atomisation Pulvériser un liquide en fine brume dans de l’air chaud pour qu’il sèche en poudre en quelques secondes. Il transforme un liquide en une poudre légère,…"
   },
   {
+   "u": "fr/dictionary/ash-content.html",
+   "t": "Taux de cendres (farine)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Taux de cendres (farine) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Taux de cendres (farine) Ce qui reste quand on brûle un échantillon de farine : les minéraux. Il indique la quantité de son dans la farine. Les meuniers et les boulangers s’en…"
+  },
+  {
    "u": "fr/dictionary/extraction-rate.html",
    "t": "Taux d’extraction (farine)",
    "g": "Dictionnaire de l’usine",
    "k": "Taux d’extraction (farine) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Taux d’extraction (farine) La part du grain, en pourcentage, qui devient de la farine. Il indique aux boulangers et aux acheteurs quelle part du grain se trouve dans la farine, et…"
+  },
+  {
+   "u": "fr/dictionary/moisture-content.html",
+   "t": "Teneur en eau (humidité)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Teneur en eau (humidité) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Teneur en eau (humidité) La quantité d’eau d’un aliment, en pourcentage de son poids. L’eau décide de la durée de conservation d’un aliment sec et de la part d’eau dans ce que…"
+  },
+  {
+   "u": "fr/dictionary/alkaline-phosphatase-test.html",
+   "t": "Test de la phosphatase alcaline",
+   "g": "Dictionnaire de l’usine",
+   "k": "Test de la phosphatase alcaline : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Test de la phosphatase alcaline Un test de laboratoire rapide qui montre si le lait a été assez chauffé pour être pasteurisé. Les laiteries et les inspecteurs l’utilisent pour vérifier…"
+  },
+  {
+   "u": "fr/dictionary/cfu.html",
+   "t": "UFC (unités formant colonie)",
+   "g": "Dictionnaire de l’usine",
+   "k": "UFC (unités formant colonie) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder UFC (unités formant colonie) L’unité que les laboratoires utilisent pour compter les microbes vivants : chacun de ceux qui peuvent se multiplier forme une tache visible (une colonie)…"
   },
   {
    "u": "fr/dictionary/uht.html",

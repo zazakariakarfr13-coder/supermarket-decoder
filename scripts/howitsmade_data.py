@@ -17,18 +17,12 @@ French and Arabic text lives in scripts/i18n/<lang>/howitsmade.py and must keep 
 """
 import re
 
-from dictionary_data import (S_CGC_MILL, S_CODEX_FLOUR, S_CODEX_MILK, S_EU_COFFEE, S_FAO_DRY, S_FAO_EXTRACT,
+from dictionary_data import (S_CGC_MILL, S_CODEX_BUTTER, S_CODEX_FERM, S_FAO_MILK_TEST, S_CODEX_FLOUR, S_CODEX_MILK, S_EU_COFFEE, S_FAO_DRY, S_FAO_EXTRACT,
                              S_FAO_SSFP9, S_FAO_T9, S_FAO_T10, S_FAO_VILLAGE, S_FAO_WHEAT, S_KSU_TEMPER,
                              S_SPRINGER_DRY)
 
 S_FAO_MILK_PRES = ("FAO Dairy Production and Products: Milk preservation (cooling after milking)",
                    "https://www.fao.org/dairy-production-products/processing/milk-preservation/en")
-S_FAO_MILK_TEST = ("FAO Dairy Production and Products: Quality and testing",
-                   "https://www.fao.org/dairy-production-products/products/quality-and-testing/en")
-S_CODEX_BUTTER = ("Codex Alimentarius: Standard for Butter (CXS 279-1971)",
-                  "https://www.fao.org/input/download/standards/170/CXS_279e.pdf")
-S_CODEX_FERM = ("Codex Alimentarius: Standard for Fermented Milks (CXS 243-2003)",
-                "https://www.fao.org/input/download/standards/400/CXS_243e.pdf")
 S_ECFR_FLOUR = ("US Code of Federal Regulations, 21 CFR 137.105: flour",
                 "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-137/section-137.105")
 S_FAO_COFFEE = ("FAO and Royal Project Foundation: Global perspectives in coffee quality improvement (R. Viani, 2001)",
@@ -59,7 +53,7 @@ PROCESSES = [
               text="Milk leaves the cow warm. Germs in it are held back only for the first 3 to 4 hours after milking, so the milk is cooled in a farm tank. Cooling it to 4 °C within that time keeps its original quality.",
               numbers_source=0),
             S(name="Collection and testing",
-              text="A tanker collects the milk and takes it to the dairy. Before it is accepted, it is checked by smell, taste and sight. Quick tests follow: a small sample is boiled to see if it curdles (milk that is going sour does), and a floating gauge called a lactometer measures how dense the milk is.",
+              text="A tanker collects the milk and takes it to the dairy. Before it is accepted, it is checked by smell, taste and sight. Quick tests follow: a small sample is boiled to see if it curdles (milk that is going sour does), a floating gauge called a [lactometer](lactometer) measures how dense the milk is, and an [acidity test](titratable-acidity) shows if the milk is starting to turn sour.",
               numbers_source=None),
             S(name="Filtering and cooling at the dairy",
               text="The dairy pumps the milk through a filter, which removes larger dirt particles, and over a plate cooler, then into a storage tank.",
@@ -76,7 +70,7 @@ PROCESSES = [
               label="'Homogenised' on the pack means the fat is spread evenly through the milk. No fat is removed.",
               numbers_source=3),
             S(name="Pasteurisation",
-              text="The most common method is [HTST](htst). The milk flows in a thin, fast stream through a [heat exchanger](htst) (stacked metal plates), then through a holding tube. The Codex hygiene code sets the minimum: every drop must get the same effect as 72 °C for 15 seconds, or 63 °C for 30 minutes in a tank. To save energy, the hot milk leaving the plates warms the cold milk coming in. A lab test on a natural milk enzyme (alkaline phosphatase) then checks that the heating was enough.",
+              text="The most common method is [HTST](htst). The milk flows in a thin, fast stream through a [heat exchanger](htst) (stacked metal plates), then through a holding tube. The Codex hygiene code sets the minimum: every drop must get the same effect as 72 °C for 15 seconds, or 63 °C for 30 minutes in a tank. To save energy, the hot milk leaving the plates warms the cold milk coming in. A lab test on a natural milk enzyme, the [alkaline phosphatase test](alkaline-phosphatase-test), then checks that the heating was enough.",
               label="'Pasteurised' means this heat was used. The milk is not sterile, so it still needs the fridge.",
               numbers_source=1),
             S(name="Or: UHT for long-life milk",
@@ -118,7 +112,7 @@ PROCESSES = [
               label="Codex lets butter be labelled 'salted' or 'unsalted', following each country's rules.",
               numbers_source=4),
             S(name="Working",
-              text="The butter is kneaded (worked) until it is smooth and the water is spread in tiny drops all through the fat. The finished butter is a water-in-oil [emulsion](emulsification). The Codex standard sets at least 80% milk fat, at most 16% water and at most 2% other milk solids.",
+              text="The butter is kneaded (worked) until it is smooth and the water is spread in tiny drops all through the fat. The finished butter is a water-in-oil [emulsion](emulsification). The Codex standard sets at least 80% milk fat, at most 16% water ([moisture content](moisture-content)) and at most 2% other milk solids.",
               label="Codex allows only milk products, salt, starter cultures and drinking water as ingredients of butter.",
               numbers_source=0),
             S(name="Packing and storage",
@@ -155,13 +149,13 @@ PROCESSES = [
               text="The milk is kept warm so the bacteria can grow: this is [incubation](incubation). In the same village guide, it is kept between 42 and 45 °C for 2 to 5 hours. The bacteria turn milk sugar into lactic acid ([fermentation](fermentation)), and the milk thickens into yogurt.",
               numbers_source=1),
             S(name="Reaching the right sourness",
-              text="[Fermentation](fermentation) stops when the yogurt is sour enough. The Codex standard sets minimums for yogurt: at least 0.6% acidity (counted as lactic acid) and at least 2.7% milk protein.",
+              text="[Fermentation](fermentation) stops when the yogurt is sour enough. The Codex standard sets minimums for yogurt: at least 0.6% [acidity](titratable-acidity) (counted as lactic acid) and at least 2.7% milk protein.",
               numbers_source=0),
             S(name="Cooling and storing",
               text="The yogurt is cooled quickly, which slows the bacteria down, and kept cold. A small-scale FAO guide stores it at 4 °C and gives it a [shelf life](shelf-life) of 3 to 8 days below 10 °C.",
               numbers_source=2),
             S(name="Live or heat-treated",
-              text="In most yogurt the bacteria stay alive: the Codex standard asks for at least 10 million starter bacteria per gram until the date on the pot. Some yogurts are heated after fermenting so they keep longer; then the bacteria are no longer alive, and the standard allows thickeners such as gelatine and starch.",
+              text="In most yogurt the bacteria stay alive: the Codex standard asks for at least 10 million [colony-forming units (CFU)](cfu) of starter bacteria per gram until the date on the pot. Some yogurts are heated after fermenting so they keep longer; then the bacteria are no longer alive, and the standard allows thickeners such as gelatine and starch.",
               label="Look for 'live cultures' or 'heat-treated after fermentation'. Fruit, sugar and flavourings are listed in flavoured yogurts.",
               numbers_source=0),
         ],
@@ -181,7 +175,7 @@ PROCESSES = [
               text="Water is mixed into the clean grain. This is called [conditioning, or tempering](tempering). It softens the white inside and toughens the bran, so the bran comes off in large flakes instead of breaking into specks. A Kansas State University guide says mixers can add 5 to 7% water in one go. Harder, higher-protein or colder wheat needs longer.",
               numbers_source=4),
             S(name="Resting",
-              text="The damp grain rests in bins so the water can soak evenly into each grain. The Canadian Grain Commission's test mill usually rests it overnight, for at least 18 hours, and finds the result is the same for any total time between 12 and 48 hours. The target moisture depends on the wheat: 16.4% for a hard bread wheat, 14.5% for a soft white wheat.",
+              text="The damp grain rests in bins so the water can soak evenly into each grain. The Canadian Grain Commission's test mill usually rests it overnight, for at least 18 hours, and finds the result is the same for any total time between 12 and 48 hours. The target [moisture content](moisture-content) depends on the wheat: 16.4% for a hard bread wheat, 14.5% for a soft white wheat.",
               numbers_source=5),
             S(name="Break rolls",
               text="The grain passes between pairs of steel rollers with grooves (corrugated rolls) that turn at different speeds. They break the grain open and scrape the white inside off the bran. This is [roller milling](roller-milling); the Canadian Grain Commission's test mill uses 3 break passages.",
@@ -193,7 +187,7 @@ PROCESSES = [
               text="Smooth rollers grind the clean pieces of white inside into fine flour. The Canadian Grain Commission's test mill uses 3 reduction passages, then a final sifter separates the last flour from the bran.",
               numbers_source=5),
             S(name="Final sifting and checks",
-              text="The flour streams are blended and sifted. The Codex standard lists 98% or more of wheat flour passing through a 212-micron sieve, and at most 15.5% moisture.",
+              text="The flour streams are blended and sifted. The Codex standard lists 98% or more of wheat flour passing through a 212-micron sieve, and at most 15.5% [moisture](moisture-content). Labs also measure the [ash content](ash-content), which shows how much bran got into the flour.",
               numbers_source=0),
             S(name="Extraction rate",
               text="The share of the grain that ends up as flour is the [extraction rate](extraction-rate). An FAO guide says industrial milling generally gives 72 to 74% flour. Removing only the coarsest bran for whole-wheat flour can give up to 90%, and milling the whole grain, as in South Asia, 99% or more. The rest, about 25 to 30%, is mill feed (bran, germ and other parts).",

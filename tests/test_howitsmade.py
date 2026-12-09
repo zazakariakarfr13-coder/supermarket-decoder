@@ -112,7 +112,9 @@ class HowItsMadeDataTests(unittest.TestCase):
                    "incubation": "incubation", "extraction rate": "extraction-rate", "separator": "centrifugal-separation",
                    "standardisation": "standardisation", "tempering": "tempering", "roller milling": "roller-milling",
                    "spray-drying": "spray-drying", "freeze-drying": "freeze-drying", "starter culture": "lactic-cultures",
-                   "emulsion": "emulsification", "treatment agent": "flour-treatment-agents", "fermentation": "fermentation"}
+                   "emulsion": "emulsification", "treatment agent": "flour-treatment-agents", "fermentation": "fermentation",
+                   "lactometer": "lactometer", "phosphatase": "alkaline-phosphatase-test", "acidity": "titratable-acidity",
+                   "CFU": "cfu", "moisture content": "moisture-content", "ash content": "ash-content"}
         for p in PROCESSES:
             for s in p["steps"]:
                 for word, slug in watched.items():
