@@ -87,10 +87,10 @@ TERMS = [
     ),
     dict(
         slug="uht", term="UHT (ultra-high temperature)", family="heat",
-        short="Heating a liquid far above boiling for a few seconds so it keeps for months without a fridge.",
+        short="Heating a liquid far above boiling for a few seconds so that, packed sterile, it keeps without a fridge until opened.",
         what="Milk or another liquid is heated to at least 135 °C for at least 1 second, either with steam injected into it or through hot plates, then cooled. It is filled straight away into sterile cartons in a sterile area.",
         why="Together with sterile packing, it gives a product that can sit on a shelf at room temperature until it is opened.",
-        changes="UHT milk has a slightly cooked, caramel-like taste. Unopened, it keeps for months. Once opened, it needs the fridge like fresh milk.",
+        changes="UHT milk has a slightly cooked, caramel-like taste. Unopened, it keeps at room temperature. Once opened, it needs the fridge like fresh milk.",
         where=["Long-life milk and cream", "Plant drinks (oat, soy, almond)", "Cartons of juice and liquid desserts", "Cooking cream"],
         label=["UHT", "long life", "ultra-heat treated"],
         related=["aseptic-filling", "sterilisation", "pasteurisation"],

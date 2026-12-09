@@ -1,50 +1,60 @@
 {
  "label": "This week",
+ "soon": "Coming soon",
+ "from": "From {date}",
  "weeks": [
   {
    "s": "2026-12-14",
+   "d": "14 December 2026",
    "t": "Long-life (UHT) milk",
    "u": "weekly/#uht-milk",
    "i": "🥛"
   },
   {
    "s": "2026-12-21",
+   "d": "21 December 2026",
    "t": "Orange juice from concentrate",
    "u": "weekly/#orange-juice",
    "i": "🍊"
   },
   {
    "s": "2026-12-28",
+   "d": "28 December 2026",
    "t": "Packaged sliced bread",
    "u": "weekly/#sliced-bread",
    "i": "🍞"
   },
   {
    "s": "2027-01-04",
+   "d": "4 January 2027",
    "t": "Bagged salad",
    "u": "weekly/#bagged-salad",
    "i": "🥗"
   },
   {
    "s": "2027-01-11",
+   "d": "11 January 2027",
    "t": "Canned chickpeas",
    "u": "weekly/#canned-chickpeas",
    "i": "🥫"
   },
   {
    "s": "2027-01-18",
+   "d": "18 January 2027",
    "t": "Sliced cooked ham",
    "u": "weekly/#sliced-ham",
    "i": "🥓"
   },
   {
    "s": "2027-01-25",
+   "d": "25 January 2027",
    "t": "Chocolate milk drink",
    "u": "weekly/#chocolate-milk",
    "i": "🍫"
   },
   {
    "s": "2027-02-01",
+   "d": "1 February 2027",
    "t": "Diet cola",
    "u": "weekly/#diet-cola",
    "i": "🥤"

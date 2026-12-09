@@ -22,10 +22,10 @@ TR = {
     ),
     "uht": dict(
         term="UHT (ultra-haute température)",
-        short="Chauffer un liquide bien au-delà de l’ébullition pendant quelques secondes pour qu’il se garde des mois hors du réfrigérateur.",
+        short="Chauffer un liquide bien au-delà de l’ébullition pendant quelques secondes pour que, conditionné stérile, il se garde hors du réfrigérateur jusqu’à son ouverture.",
         what="Le lait ou un autre liquide est chauffé à au moins 135 °C pendant au moins 1 seconde, soit par injection directe de vapeur, soit en passant sur des plaques chaudes, puis refroidi. Il est aussitôt conditionné dans des briques stériles, dans une zone stérile.",
         why="Associée à un conditionnement stérile, elle donne un produit qui peut rester sur une étagère à température ambiante jusqu’à son ouverture.",
-        changes="Le lait UHT a un léger goût de cuit, un peu caramélisé. Fermé, il se garde des mois. Une fois ouvert, il doit aller au réfrigérateur comme le lait frais.",
+        changes="Le lait UHT a un léger goût de cuit, un peu caramélisé. Fermé, il se garde à température ambiante. Une fois ouvert, il doit aller au réfrigérateur comme le lait frais.",
         where=["Lait et crème longue conservation", "Boissons végétales (avoine, soja, amande)", "Jus et desserts liquides en brique", "Crème de cuisine"],
         label=["UHT", "lait UHT", "longue conservation", "stérilisé UHT"],
     ),

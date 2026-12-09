@@ -12,11 +12,11 @@ French and Arabic text lives in scripts/i18n/<lang>/weekly.py.
 WEEKS = [
     dict(
         start="2026-12-14", slug="uht-milk", product="Long-life (UHT) milk", icon="🥛",
-        summary="A carton of milk that keeps for months on a shelf. Three words on the pack explain how.",
+        summary="A carton of milk that keeps on a shelf until it is opened. Three label words explain how.",
         decode=[
-            ("UHT", "The milk was heated far above boiling for a very short time, then cooled. This is what lets it keep outside the fridge until it is opened.", "dictionary/uht"),
+            ("UHT", "The milk was heated far above boiling for a very short time, then cooled. Together with sterile packing, this lets it keep outside the fridge until it is opened.", "dictionary/uht"),
             ("Homogenised", "The fat was broken into tiny droplets, so no layer of cream forms on top.", "dictionary/homogenisation"),
-            ("Long life", "The milk was filled into a sterile carton in a germ-free area. Once opened, it needs the fridge like fresh milk.", "dictionary/aseptic-filling"),
+            ("Long life", "The milk was filled into a sterile carton in a germ-free area, so no germ can get in during filling.", "dictionary/aseptic-filling"),
         ],
         see="how-its-made/milk", reel="",
     ),
@@ -26,7 +26,7 @@ WEEKS = [
         decode=[
             ("From concentrate", "Water was taken out of the juice so it was smaller to ship, then added back later, usually in the country where it is sold.", "dictionary/concentration"),
             ("Pasteurised", "The juice was heated just enough to kill the germs that cause illness, then cooled quickly.", "dictionary/pasteurisation"),
-            ("Brix", "Not printed on most packs, but checked in the factory: it shows whether the water added back brings the juice to its normal strength.", "dictionary/brix"),
+            ("Behind the label: Brix", "A measure checked in the factory: it shows whether the water added back brings the juice to its normal strength.", "dictionary/brix"),
         ],
         see="", reel="",
     ),
@@ -41,10 +41,10 @@ WEEKS = [
     ),
     dict(
         start="2027-01-04", slug="bagged-salad", product="Bagged salad", icon="🥗",
-        summary="Washed leaves in a puffed-up bag. The words on the bag are about the air inside it and the date.",
+        summary="Salad leaves in a sealed bag. The words on the bag are about the air inside it and the date.",
         decode=[
             ("Packaged in a protective atmosphere", "The air in the bag was replaced with a mix of gases that slows spoilage.", "dictionary/modified-atmosphere-packaging"),
-            ("Keep refrigerated", "The gas mix only works together with cold storage. Once the bag is opened, the gas escapes and the leaves spoil at the normal rate.", "dictionary/modified-atmosphere-packaging"),
+            ("Keep refrigerated", "The gas mix doesn't replace the fridge: the leaves still need to be kept cold. Once the bag is opened, the gas escapes and the leaves spoil at the normal rate.", "dictionary/modified-atmosphere-packaging"),
             ("Use by", "A safety date: don't eat the salad after it, even if it looks and smells fine.", "dictionary/shelf-life"),
         ],
         see="", reel="",
@@ -54,14 +54,14 @@ WEEKS = [
         summary="Chickpeas that keep for years in a closed can. The secret is heating them after the can is sealed.",
         decode=[
             ("Canned", "The chickpeas were sealed in the can first, then heated under pressure in a retort, so the closed can keeps for years.", "dictionary/retort"),
-            ("Commercially sterile", "Not every germ is gone, but none that is left can grow in the sealed can at room temperature.", "dictionary/sterilisation"),
-            ("Once opened, keep in the fridge", "The seal is what keeps germs out. Once the can is opened, the food needs the fridge like any cooked food.", "dictionary/retort"),
+            ("Behind the label: commercially sterile", "Not every germ is gone, but none that is left can grow in the sealed can at room temperature.", "dictionary/sterilisation"),
+            ("Once opened, keep in the fridge", "The seal is what keeps germs out. Once the can is opened, that protection is gone, so follow the storage advice on the label.", "dictionary/retort"),
         ],
         see="", reel="",
     ),
     dict(
         start="2027-01-18", slug="sliced-ham", product="Sliced cooked ham", icon="🥓",
-        summary="Why ham is pink, why the pack is puffed up, and which date matters most.",
+        summary="Why ham is pink, what the gas in the pack does, and what its date means.",
         decode=[
             ("Preservative: E250", "Sodium nitrite. It protects cured meats against the bacterium behind botulism, and it is why ham is pink instead of grey.", "additives/e250"),
             ("Packaged in a protective atmosphere", "The air in the pack was replaced with a mix of gases that slows spoilage; the pack still needs the fridge.", "dictionary/modified-atmosphere-packaging"),
@@ -73,18 +73,18 @@ WEEKS = [
         start="2027-01-25", slug="chocolate-milk", product="Chocolate milk drink", icon="🍫",
         summary="A long-life chocolate drink where the cocoa doesn't sink to the bottom. Three words explain it.",
         decode=[
-            ("Thickener: E407", "Carrageenan, from red seaweed. It binds with milk proteins, so a small amount keeps the cocoa from sinking to the bottom.", "additives/e407"),
-            ("UHT", "The drink was heated far above boiling for a very short time, so the closed carton keeps outside the fridge.", "dictionary/uht"),
+            ("Stabiliser: carrageenan (E407)", "Carrageenan comes from red seaweed. It binds with milk proteins; in chocolate milk it keeps the cocoa from sinking to the bottom.", "additives/e407"),
+            ("UHT", "The drink was heated far above boiling for a very short time and packed in a sterile carton, so the closed carton keeps outside the fridge.", "dictionary/uht"),
             ("Homogenised", "The fat was broken into tiny droplets, so no layer of cream forms on top.", "dictionary/homogenisation"),
         ],
         see="how-its-made/milk", reel="",
     ),
     dict(
         start="2027-02-01", slug="diet-cola", product="Diet cola", icon="🥤",
-        summary="Sweet without sugar, brown without cocoa. The additive codes you may see on a diet cola label.",
+        summary="Sweet with almost no calories, and the same brown in every bottle. The additive codes you may see on a diet cola label.",
         decode=[
             ("Sweetener: E951", "Aspartame. It is so sweet that a tiny amount replaces a lot of sugar, with almost no calories.", "additives/e951"),
-            ("Colour: E150d", "Caramel colour. It gives the same brown colour in every bottle and adds almost no taste.", "additives/e150d"),
+            ("Colour: E150d", "Caramel colour. It gives the same brown colour in every bottle and, at the amounts used, adds almost no taste.", "additives/e150d"),
             ("Contains a source of phenylalanine", "Aspartame contains phenylalanine, which people with the genetic condition PKU can't process. The warning is for them.", "additives/e951"),
         ],
         see="", reel="",

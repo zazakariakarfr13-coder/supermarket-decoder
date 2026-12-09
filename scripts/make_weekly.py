@@ -38,6 +38,7 @@ STYLE = """
 .wk-now .k{display:block;font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--gold,#F2B51C)}
 .wk-now b{display:block;font-size:21px;line-height:1.25;color:#fff;margin-top:2px}
 .wk-now .go{color:var(--gold,#F2B51C);font-weight:800;font-size:14px}
+.wk-now:focus-visible{outline:3px solid var(--gold,#F2B51C);outline-offset:3px}
 .wk{background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:16px;padding:16px 20px;margin:0 0 18px}
 .wk[hidden]{display:none}
 .wk h2{margin:2px 0 6px;font-size:22px}
@@ -56,7 +57,7 @@ UI = {
         "desc": "Each week, one everyday supermarket product and the words on its label, decoded in plain language: UHT milk, sliced bread, bagged salad, canned chickpeas and more.",
         "kicker": "Product of the week", "h1": "Product of the week",
         "lead": "One everyday product a week, and the words on its pack explained. Come back each Monday for a new one; past weeks stay below.",
-        "now": "This week", "from": "From {date}", "go": "Decode it →",
+        "now": "This week", "soon": "Coming soon", "from": "From {date}", "go": "Decode it →",
         "week_of": "Week of {date}", "more": "Read more", "see": "See how it's made, step by step →",
         "note": "These pages explain label words; they don't rate products as good or bad. Labels differ between brands and countries.",
         "guide": md.UI["en"]["guide"], "back": "← All free resources",
@@ -66,17 +67,17 @@ UI = {
         "desc": "Chaque semaine, un produit courant du supermarché et les mots de son étiquette, expliqués simplement : lait UHT, pain de mie, salade en sachet et plus.",
         "kicker": "Le produit de la semaine", "h1": "Le produit de la semaine",
         "lead": "Un produit courant par semaine, et les mots de son emballage expliqués. Revenez chaque lundi pour un nouveau ; les semaines passées restent en dessous.",
-        "now": "Cette semaine", "from": "À partir du {date}", "go": "Le décoder →",
+        "now": "Cette semaine", "soon": "Bientôt", "from": "À partir du {date}", "go": "Le décoder →",
         "week_of": "Semaine du {date}", "more": "En savoir plus", "see": "Voir comment c’est fait, étape par étape →",
         "note": "Ces pages expliquent les mots des étiquettes ; elles ne classent pas les produits en bons ou mauvais. Les étiquettes varient selon les marques et les pays.",
         "guide": md.UI["fr"]["guide"], "back": "← Toutes les ressources gratuites",
     },
     "ar": {
-        "title": "منتج الأسبوع: ملصق غذاء يومي مفكَّك",
+        "title": "منتج الأسبوع: فكّ رموز ملصق غذاء يومي",
         "desc": "كل أسبوع، منتج يومي من المتجر والكلمات المكتوبة على ملصقه بشرح بسيط: حليب UHT، وخبز التوست، والسلطة في أكياس، والحمّص المعلَّب، وغيرها.",
         "kicker": "منتج الأسبوع", "h1": "منتج الأسبوع",
         "lead": "منتج يومي واحد كل أسبوع، مع شرح الكلمات المكتوبة على عبوته. عُد كل يوم اثنين لمنتج جديد؛ وتبقى الأسابيع الماضية في الأسفل.",
-        "now": "هذا الأسبوع", "from": "ابتداءً من {date}", "go": "← فكّك ملصقه",
+        "now": "هذا الأسبوع", "soon": "قريبًا", "from": "ابتداءً من {date}", "go": "فكّك ملصقه ←",
         "week_of": "أسبوع {date}", "more": "اقرأ المزيد", "see": "شاهد كيف يُصنع خطوة بخطوة ←",
         "note": "تشرح هذه الصفحات كلمات الملصقات، ولا تصنّف المنتجات إلى جيدة أو سيئة. تختلف الملصقات من علامة تجارية إلى أخرى ومن بلد إلى آخر.",
         "guide": md.UI["ar"]["guide"], "back": "→ كل الموارد المجانية",
@@ -86,7 +87,8 @@ UI = {
 
 def date_text(iso: str, lang: str) -> str:
     d = datetime.date.fromisoformat(iso)
-    return f"{d.day} {MONTHS[lang][d.month - 1]} {d.year}"
+    day = "1er" if lang == "fr" and d.day == 1 else str(d.day)
+    return f"{day} {MONTHS[lang][d.month - 1]} {d.year}"
 
 
 def localized(lang: str, overlay: dict | None = None) -> list[dict]:
@@ -134,7 +136,7 @@ def week_html(w: dict, lang: str) -> str:
     see = f'<p class="wk-see"><a href="../{w["see"]}.html">{T["see"]}</a></p>' if w.get("see") else ""
     return (f'<article class="wk" id="{w["slug"]}" data-start="{w["start"]}">'
             f'<p class="wk-date" data-date="{E(date_text(w["start"], lang))}">{E(T["week_of"].format(date=date_text(w["start"], lang)))}</p>'
-            f'<h2><span aria-hidden="true">{w["icon"]}</span> {E(w["product"])}</h2><p>{E(w["summary"])}</p>'
+            f'<h2 id="{w["slug"]}-title"><span aria-hidden="true">{w["icon"]}</span> {E(w["product"])}</h2><p>{E(w["summary"])}</p>'
             f'<dl class="wk-decode">{rows}</dl>{see}</article>')
 
 
@@ -144,7 +146,7 @@ def page(lang: str = "en", items: list | None = None) -> str:
     weeks = "".join(week_html(w, lang) for w in sorted(items, key=lambda w: w["start"], reverse=True))
     utm = "weekly" if lang == "en" else f"weekly-{lang}"
     # The "this week" box is filled by assets/nav.js (currentWeek); its texts travel in data attributes.
-    now = (f'<a class="wk-now" id="wk-now" hidden href="#" data-from="{E(T["from"])}">'
+    now = (f'<a class="wk-now" id="wk-now" hidden href="#" data-from="{E(T["from"])}" data-soon="{E(T["soon"])}">'
            f'<span class="ico" aria-hidden="true"></span><span><span class="k">{E(T["now"])}</span><b></b>'
            f'<span class="go">{E(T["go"])}</span></span></a>')
     return md.head(T["title"], T["desc"], "weekly/", lang, og_type="website", style=STYLE) + f"""
@@ -161,13 +163,15 @@ def page(lang: str = "en", items: list | None = None) -> str:
 
 def menu_json(lang: str) -> str:
     """Small file for the ☰ menu box on every page: the label, and each week's start, title, link and icon."""
-    weeks = [{"s": w["start"], "t": w["product"], "u": f"{PREFIX[lang]}weekly/#{w['slug']}", "i": w["icon"]} for w in localized(lang)]
-    return json.dumps({"label": UI[lang]["now"], "weeks": weeks}, ensure_ascii=False, indent=1) + "\n"
+    weeks = [{"s": w["start"], "d": date_text(w["start"], lang), "t": w["product"], "u": f"{PREFIX[lang]}weekly/#{w['slug']}", "i": w["icon"]}
+             for w in localized(lang)]
+    T = UI[lang]
+    return json.dumps({"label": T["now"], "soon": T["soon"], "from": T["from"], "weeks": weeks}, ensure_ascii=False, indent=1) + "\n"
 
 
 def check() -> None:
     for w in WEEKS:
-        for _, _, link in w["decode"]:
+        for link in [link for _, _, link in w["decode"]] + ([w["see"]] if w.get("see") else []):
             if not (ROOT / f"{link}.html").exists():
                 raise ValueError(f"{w['slug']}: link {link} has no page")
     for lang in ("fr", "ar"):

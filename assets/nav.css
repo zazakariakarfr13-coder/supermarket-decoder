@@ -23,6 +23,8 @@
 .sd-week small { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #F2B51C); }
 .sd-week b { display: block; font-size: 15px; line-height: 1.3; }
 .sd-week:hover b, .sd-week:focus-visible b { text-decoration: underline; }
+.sd-week:focus-visible { outline: 3px solid var(--gold, #F2B51C); outline-offset: 2px; }
+.sd-week b + small { margin-top: 2px; letter-spacing: .04em; text-transform: none; }
 .sd-group { padding: 12px 0; border-bottom: 1px solid var(--line, #E2DCCF); }
 .sd-group:last-child { border-bottom: 0; }
 .sd-h { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #D9481C); }

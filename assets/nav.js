@@ -281,7 +281,9 @@
         var a = document.createElement("a");
         a.className = "sd-week";
         a.href = new URL(w.u, base).href;
-        a.innerHTML = '<span aria-hidden="true">' + esc(w.i) + '</span><span><small>' + esc(data.label) + "</small><b>" + esc(w.t) + "</b></span>";
+        var soon = w.s > todayISO();
+        a.innerHTML = '<span aria-hidden="true">' + esc(w.i) + '</span><span><small>' + esc(soon ? data.soon : data.label) + "</small><b>" + esc(w.t) +
+          "</b>" + (soon ? "<small>" + esc(data.from.replace("{date}", w.d)) + "</small>" : "") + "</span>";
         panel.insertBefore(a, panel.firstChild);
       })
       .catch(function () { /* the box is an extra */ });
@@ -293,16 +295,18 @@
     var today = todayISO();
     var w = currentWeek(arts.map(function (el) { return { s: el.getAttribute("data-start"), el: el }; }), today);
     if (!w) return;
-    // weeks that haven't started yet stay hidden (they are all in the HTML for readers without JS)
-    arts.forEach(function (el) { if (el !== w.el && el.getAttribute("data-start") > today) el.hidden = true; });
+    // weeks that haven't started yet stay hidden (they are all in the HTML for readers without JS),
+    // except one a link points straight at
+    var target = decodeURIComponent(location.hash.slice(1)).replace(/-title$/, "");
+    arts.forEach(function (el) { if (el !== w.el && el.id !== target && el.getAttribute("data-start") > today) el.hidden = true; });
     box.href = "#" + w.el.id;
     box.querySelector(".ico").textContent = (w.el.querySelector("h2 [aria-hidden]") || {}).textContent || "";
     var h2 = w.el.querySelector("h2").cloneNode(true), ic = h2.querySelector("[aria-hidden]");
     if (ic) ic.remove();
     var title = h2.textContent.trim();
-    if (w.s > today) {
-      var when = w.el.querySelector(".wk-date").getAttribute("data-date");
-      title += " · " + box.getAttribute("data-from").replace("{date}", when);
+    if (w.s > today) { // not started yet: "Coming soon" instead of "This week", with the start date
+      box.querySelector(".k").textContent = box.getAttribute("data-soon");
+      box.querySelector(".go").textContent = box.getAttribute("data-from").replace("{date}", w.el.querySelector(".wk-date").getAttribute("data-date"));
     }
     box.querySelector("b").textContent = title;
     box.hidden = false;

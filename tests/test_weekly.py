@@ -55,9 +55,9 @@ class WeeklyDataTests(unittest.TestCase):
 
 class WeeklyPageTests(unittest.TestCase):
     def test_english_output_and_json_match_committed_files(self):
-        self.assertEqual(i18n_pages.Site().apply(mw.page("en"), "weekly/index.html"),
-                         (ROOT / "weekly/index.html").read_text(encoding="utf-8"))
         for lang in mw.available_langs():
+            path = f"{mw.PREFIX[lang]}weekly/index.html"
+            self.assertEqual(i18n_pages.Site().apply(mw.page(lang), path), (ROOT / path).read_text(encoding="utf-8"), lang)
             self.assertEqual(mw.menu_json(lang), (ROOT / mw.JSON_FILE[lang]).read_text(encoding="utf-8"), lang)
 
     def test_newest_first_with_dates_and_links(self):
@@ -73,7 +73,10 @@ class WeeklyPageTests(unittest.TestCase):
     def test_menu_json(self):
         data = json.loads(mw.menu_json("fr"))
         self.assertEqual(data["label"], mw.UI["fr"]["now"])
-        self.assertEqual(data["weeks"][0], {"s": "2026-12-14", "t": "Lait longue conservation (UHT)", "u": "fr/weekly/#uht-milk", "i": "🥛"})
+        self.assertEqual(data["weeks"][0], {"s": "2026-12-14", "d": "14 décembre 2026", "t": "Lait longue conservation (UHT)",
+                                            "u": "fr/weekly/#uht-milk", "i": "🥛"})
+        self.assertEqual(data["weeks"][-1]["d"], "1er février 2027")
+        self.assertIn('id="uht-milk-title"', mw.page("en"))  # fixed heading ids for the side-column links
 
     def test_french_and_arabic(self):
         fr = mw.page("fr", mw.localized("fr", mirror()))
