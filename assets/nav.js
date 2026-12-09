@@ -297,7 +297,9 @@
     if (!w) return;
     // weeks that haven't started yet stay hidden (they are all in the HTML for readers without JS),
     // except one a link points straight at
-    var target = decodeURIComponent(location.hash.slice(1)).replace(/-title$/, "");
+    var target = location.hash.slice(1);
+    try { target = decodeURIComponent(target); } catch (e) { /* malformed hash: keep it as it is */ }
+    target = target.replace(/-title$/, "");
     arts.forEach(function (el) { if (el !== w.el && el.id !== target && el.getAttribute("data-start") > today) el.hidden = true; });
     box.href = "#" + w.el.id;
     box.querySelector(".ico").textContent = (w.el.querySelector("h2 [aria-hidden]") || {}).textContent || "";

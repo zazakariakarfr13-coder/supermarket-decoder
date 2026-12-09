@@ -100,10 +100,10 @@
 
 ### Task 8: Product of the week
 **Files:** `scripts/weekly_data.py`, `scripts/make_weekly.py`, `weekly/`, translations, tests, `assets/nav.js` (menu box).
-- [ ] Ask the owner for the queue (or propose 8 for approval). Each `decode` row links to a Dictionary term, an additive page or a decoder example.
-- [ ] Pure JS helper `currentWeek(weeks, todayISO)` exported + node test (latest `start` ≤ today; none → newest).
-- [ ] Page lists all weeks (newest first; archive); "This week" box chosen in the browser; also shown in the ☰ panel.
-- [ ] Commit.
+- [x] Ask the owner for the queue (or propose 8 for approval). Each `decode` row links to a Dictionary term, an additive page or a decoder example.
+- [x] Pure JS helper `currentWeek(weeks, todayISO)` exported + node test (latest `start` ≤ today; none started → the soonest week, shown as "Coming soon · from <date>"; changed from "newest" so the box doesn't jump to the last week before the queue starts).
+- [x] Page lists all weeks (newest first; archive); "This week" box chosen in the browser; also shown in the ☰ panel.
+- [x] Commit.
 
 ### Task 9: Daily game "Which is more processed?"
 **Files:** `scripts/game_data.py` (≥ 30 rounds), `scripts/make_play.py`, `play/`, translations, `assets/play.js`, tests.
