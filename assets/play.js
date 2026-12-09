@@ -14,6 +14,8 @@
   function roundIndex(day, n) { return ((day % n) + n) % n; }
   // Game number shown and shared: 1 on the launch date (and before it), then one more each day.
   function gameNumber(todayIso, startIso) { return Math.max(1, dayNumber(todayIso) - dayNumber(startIso) + 1); }
+  // Which round to show: round 1 on the launch date (and on any day before it), then one per day, cycling.
+  function roundFor(todayIso, startIso, n) { return roundIndex(Math.max(0, dayNumber(todayIso) - dayNumber(startIso)), n); }
   function shareText(no, correct) { return "Supermarket Decoder #" + no + " " + (correct ? "✅" : "❌"); }
   // localStorage is an extra: blocked storage, private mode or bad data must never break the game.
   function makeStore(storage, key) {
@@ -28,7 +30,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { dayNumber: dayNumber, roundIndex: roundIndex, gameNumber: gameNumber, shareText: shareText, makeStore: makeStore };
+    module.exports = { dayNumber: dayNumber, roundIndex: roundIndex, roundFor: roundFor, gameNumber: gameNumber, shareText: shareText, makeStore: makeStore };
   }
   if (typeof document === "undefined") return;
 
@@ -51,8 +53,7 @@
   var store = makeStore(storage, "sd-play-v1");
 
   var today = todayIso();
-  // Game #1 is round 1 on the launch date (and on any day before it); then one round per day, cycling.
-  var r = rounds[roundIndex(Math.max(0, dayNumber(today) - dayNumber(data.start)), rounds.length)];
+  var r = rounds[roundFor(today, data.start, rounds.length)];
   var no = gameNumber(today, data.start);
 
   function card(side) {

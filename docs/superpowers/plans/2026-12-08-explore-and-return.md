@@ -107,11 +107,11 @@
 
 ### Task 9: Daily game "Which is more processed?"
 **Files:** `scripts/game_data.py` (≥ 30 rounds), `scripts/make_play.py`, `play/`, translations, `assets/play.js`, tests.
-- [ ] Pure helpers exported + node tests: `roundIndex(dayNumber, n)`, `shareText(gameNo, correct)`, storage wrapper that survives `localStorage` throwing.
-- [ ] Rounds use realistic, generic ingredient lists (no brand names unless already on the site), explanations neutral and tied to the site's NOVA article; each links to ≥ 1 Dictionary/additive page.
-- [ ] One answer per day; result card; Share (`navigator.share` → clipboard fallback); no-JS fallback with `<details>` answers.
-- [ ] Top-bar link "Play" (FR "Jouer", AR "العب"); search group.
-- [ ] Commit.
+- [x] Pure helpers exported + node tests: `roundIndex(dayNumber, n)`, `shareText(gameNo, correct)`, storage wrapper that survives `localStorage` throwing.
+- [x] Rounds use realistic, generic ingredient lists (no brand names unless already on the site), explanations neutral and tied to the site's NOVA article; each links to ≥ 1 Dictionary/additive page.
+- [x] One answer per day; result card; Share (`navigator.share` → clipboard fallback); no-JS fallback with `<details>` answers.
+- [x] Top-bar link "Play" (FR "Jouer", AR "العب"); search group.
+- [x] Commit.
 
 ### Task 10: "What should we decode next?" vote
 **Files:** `scripts/game_data.py` (`VOTE_FORM_URL = ""`), `scripts/make_play.py`, `scripts/make_dictionary.py`.

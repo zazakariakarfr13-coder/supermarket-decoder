@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { roundIndex, dayNumber, gameNumber, shareText, makeStore } = require("../../assets/play.js");
+const { roundIndex, roundFor, dayNumber, gameNumber, shareText, makeStore } = require("../../assets/play.js");
 
 test("roundIndex cycles through the rounds, also for negative days", () => {
   assert.equal(roundIndex(0, 30), 0);
@@ -34,4 +34,12 @@ test("makeStore survives a missing or throwing localStorage", () => {
   assert.equal(st.set({ day: "2026-12-09", pick: "a" }), true);
   assert.deepEqual(st.get(), { day: "2026-12-09", pick: "a" });
   mem.k = "{not json"; assert.equal(st.get(), null);
+});
+test("roundFor: round 1 before and on launch, then one per day, cycling", () => {
+  assert.equal(roundFor("2026-12-09", "2026-12-14", 31), 0);
+  assert.equal(roundFor("2026-12-14", "2026-12-14", 31), 0);
+  assert.equal(roundFor("2026-12-15", "2026-12-14", 31), 1);
+  assert.equal(roundFor("2027-01-14", "2026-12-14", 31), 0); // day 31 after launch: back to round 1
+  // the game number and the round always agree
+  for (const d of ["2026-12-14", "2027-01-01", "2027-03-03"]) assert.equal(roundFor(d, "2026-12-14", 31), (gameNumber(d, "2026-12-14") - 1) % 31);
 });
