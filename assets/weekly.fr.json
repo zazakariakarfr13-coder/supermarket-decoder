@@ -1,0 +1,53 @@
+{
+ "label": "Cette semaine",
+ "weeks": [
+  {
+   "s": "2026-12-14",
+   "t": "Lait longue conservation (UHT)",
+   "u": "fr/weekly/#uht-milk",
+   "i": "🥛"
+  },
+  {
+   "s": "2026-12-21",
+   "t": "Jus d’orange à base de concentré",
+   "u": "fr/weekly/#orange-juice",
+   "i": "🍊"
+  },
+  {
+   "s": "2026-12-28",
+   "t": "Pain de mie en sachet",
+   "u": "fr/weekly/#sliced-bread",
+   "i": "🍞"
+  },
+  {
+   "s": "2027-01-04",
+   "t": "Salade en sachet",
+   "u": "fr/weekly/#bagged-salad",
+   "i": "🥗"
+  },
+  {
+   "s": "2027-01-11",
+   "t": "Pois chiches en conserve",
+   "u": "fr/weekly/#canned-chickpeas",
+   "i": "🥫"
+  },
+  {
+   "s": "2027-01-18",
+   "t": "Jambon cuit en tranches",
+   "u": "fr/weekly/#sliced-ham",
+   "i": "🥓"
+  },
+  {
+   "s": "2027-01-25",
+   "t": "Boisson lactée au chocolat",
+   "u": "fr/weekly/#chocolate-milk",
+   "i": "🍫"
+  },
+  {
+   "s": "2027-02-01",
+   "t": "Cola light",
+   "u": "fr/weekly/#diet-cola",
+   "i": "🥤"
+  }
+ ]
+}

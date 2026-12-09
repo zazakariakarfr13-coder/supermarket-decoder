@@ -18,6 +18,11 @@
   border: 1px solid var(--line, #E2DCCF); border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
 }
 .sd-list, .sd-list ul { list-style: none; margin: 0; padding: 0; }
+.sd-week { display: flex; gap: 10px; align-items: center; margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--ink, #13321F); color: #F4EFE4; text-decoration: none; }
+.sd-week > span:first-child { font-size: 26px; line-height: 1; }
+.sd-week small { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #F2B51C); }
+.sd-week b { display: block; font-size: 15px; line-height: 1.3; }
+.sd-week:hover b, .sd-week:focus-visible b { text-decoration: underline; }
 .sd-group { padding: 12px 0; border-bottom: 1px solid var(--line, #E2DCCF); }
 .sd-group:last-child { border-bottom: 0; }
 .sd-h { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #D9481C); }

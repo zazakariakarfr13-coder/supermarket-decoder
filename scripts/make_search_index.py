@@ -28,6 +28,7 @@ FIXED = {  # path -> (group, label)
     "index.html": ("Start here", "Home"),
     "decoder/index.html": ("Start here", "Ingredient Decoder (free tool)"),
     "free-resources/index.html": ("Start here", "All free resources"),
+    "weekly/index.html": ("Start here", "Product of the week"),
     "additives/index.html": ("E-numbers", "All E-number pages"),
     "dictionary/index.html": ("Factory Dictionary", "All factory terms"),
     "how-its-made/index.html": ("How It's Made", "All How It's Made products"),
@@ -47,11 +48,11 @@ GROUP_TR = {
 }
 LABEL_TR = {
     "fr": {"Home": "Accueil", "Ingredient Decoder (free tool)": "Décodeur d’ingrédients (outil gratuit)",
-           "All free resources": "Toutes les ressources gratuites", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de « Comment c’est fait »",
+           "All free resources": "Toutes les ressources gratuites", "Product of the week": "Le produit de la semaine", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de « Comment c’est fait »",
            "All Factory vs. Kitchen foods": "Tous les produits Usine ou cuisine", "Comic: Episode 01": "BD : épisode 01",
            "Comic: Episode 02, Liquid Alibis": "BD : épisode 02, Alibis liquides", "About": "À propos", "Sources": "Sources"},
     "ar": {"Home": "الرئيسية", "Ingredient Decoder (free tool)": "مفكّك المكوّنات (أداة مجانية)",
-           "All free resources": "كل الموارد المجانية", "All E-number pages": "كل صفحات الإضافات", "All factory terms": "كل مصطلحات المصنع", "All How It's Made products": "كل منتجات «كيف يُصنع»",
+           "All free resources": "كل الموارد المجانية", "Product of the week": "منتج الأسبوع", "All E-number pages": "كل صفحات الإضافات", "All factory terms": "كل مصطلحات المصنع", "All How It's Made products": "كل منتجات «كيف يُصنع»",
            "All Factory vs. Kitchen foods": "كل منتجات المصنع أم المطبخ", "Comic: Episode 01": "قصة مصوّرة: الحلقة 01",
            "Comic: Episode 02, Liquid Alibis": "قصة مصوّرة: الحلقة 02، حُجج سائلة", "About": "من نحن", "Sources": "المصادر"},
 }

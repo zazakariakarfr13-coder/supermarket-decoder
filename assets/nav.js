@@ -42,7 +42,19 @@
     return SECTIONS.indexOf(first) >= 0 ? first : null;
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { match: match, fold: fold, sectionOf: sectionOf, SECTIONS: SECTIONS };
+  // Product of the week: the latest week whose start (ISO date, s) is on or before today. Before the first week
+  // starts, the soonest one (shown as "from <date>"), so the queue isn't given away. No weeks: null.
+  function currentWeek(weeks, todayISO) {
+    var sorted = weeks.slice().sort(function (a, b) { return a.s < b.s ? -1 : a.s > b.s ? 1 : 0; });
+    var started = sorted.filter(function (w) { return w.s <= todayISO; });
+    return started.length ? started[started.length - 1] : (sorted[0] || null);
+  }
+  function todayISO() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { match: match, fold: fold, sectionOf: sectionOf, SECTIONS: SECTIONS, currentWeek: currentWeek };
   if (typeof document === "undefined") return;
 
   var me = document.currentScript;
@@ -105,7 +117,7 @@
   function buildSide() {
     var main = document.querySelector("main");
     if (!main || !document.body.classList.contains("with-side")) return null;
-    var hs = [].slice.call(main.querySelectorAll("h2"));
+    var hs = [].slice.call(main.querySelectorAll("h2")).filter(function (h) { return !h.closest("[hidden]"); });
     var used = {};
     hs.forEach(function (h, i) {
       if (!h.id) { var id = slug(h.textContent) || "section-" + i; while (document.getElementById(id) || used[id]) id += "-" + i; h.id = id; }
@@ -171,6 +183,7 @@
     }).join("");
     box.hidden = false;
   }
+  weeklyPage();
   var side = buildSide();
 
   /* ---------- top bar: brand, main sections, site search and the ☰ menu (every page) ----------
@@ -251,10 +264,48 @@
       '<nav class="sd-panel" aria-label="' + esc(T.contents) + '"><ul class="sd-list">' + groups + "</ul></nav>";
     var slot = topBar && topBar.querySelector(".sd-menu-slot");
     (slot || document.body).appendChild(menu);
+    addWeekBox(menu.querySelector(".sd-panel"));
     document.addEventListener("click", function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
     });
+  }
+
+  /* ---------- product of the week: box at the top of the ☰ panel, and "this week" on weekly/ ---------- */
+  function addWeekBox(panel) {
+    fetch(new URL(lang === "en" ? "assets/weekly.json" : "assets/weekly." + lang + ".json", base).href)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var w = currentWeek(data.weeks, todayISO());
+        if (!w || !panel) return;
+        var a = document.createElement("a");
+        a.className = "sd-week";
+        a.href = new URL(w.u, base).href;
+        a.innerHTML = '<span aria-hidden="true">' + esc(w.i) + '</span><span><small>' + esc(data.label) + "</small><b>" + esc(w.t) + "</b></span>";
+        panel.insertBefore(a, panel.firstChild);
+      })
+      .catch(function () { /* the box is an extra */ });
+  }
+  function weeklyPage() { // runs before the side column is built, so hidden future weeks stay out of "On this page"
+    var box = document.getElementById("wk-now");
+    if (!box) return;
+    var arts = [].slice.call(document.querySelectorAll("article.wk[data-start]"));
+    var today = todayISO();
+    var w = currentWeek(arts.map(function (el) { return { s: el.getAttribute("data-start"), el: el }; }), today);
+    if (!w) return;
+    // weeks that haven't started yet stay hidden (they are all in the HTML for readers without JS)
+    arts.forEach(function (el) { if (el !== w.el && el.getAttribute("data-start") > today) el.hidden = true; });
+    box.href = "#" + w.el.id;
+    box.querySelector(".ico").textContent = (w.el.querySelector("h2 [aria-hidden]") || {}).textContent || "";
+    var h2 = w.el.querySelector("h2").cloneNode(true), ic = h2.querySelector("[aria-hidden]");
+    if (ic) ic.remove();
+    var title = h2.textContent.trim();
+    if (w.s > today) {
+      var when = w.el.querySelector(".wk-date").getAttribute("data-date");
+      title += " · " + box.getAttribute("data-from").replace("{date}", when);
+    }
+    box.querySelector("b").textContent = title;
+    box.hidden = false;
   }
 
   function wireBox(data, input, list, status) {

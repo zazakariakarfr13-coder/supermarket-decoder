@@ -42,3 +42,17 @@ test("every section has a label in all three languages", () => {
   const src = require("node:fs").readFileSync(require.resolve("../../assets/nav.js"), "utf8");
   for (const s of SECTIONS) assert.equal((src.match(new RegExp('"' + s + '": "', "g")) || []).length, 3, s);
 });
+
+const { currentWeek } = require("../../assets/nav.js");
+
+test("currentWeek picks the latest week that has started", () => {
+  const weeks = [{ s: "2026-12-21" }, { s: "2026-12-14" }, { s: "2027-01-04" }]; // order doesn't matter
+  assert.equal(currentWeek(weeks, "2026-12-14").s, "2026-12-14");
+  assert.equal(currentWeek(weeks, "2026-12-20").s, "2026-12-14");
+  assert.equal(currentWeek(weeks, "2026-12-21").s, "2026-12-21");
+  assert.equal(currentWeek(weeks, "2027-06-30").s, "2027-01-04"); // after the queue ends: keep the last one
+});
+test("currentWeek before the first week shows the soonest one; empty list gives null", () => {
+  assert.equal(currentWeek([{ s: "2026-12-21" }, { s: "2026-12-14" }], "2026-12-09").s, "2026-12-14");
+  assert.equal(currentWeek([], "2026-12-09"), null);
+});
