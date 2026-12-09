@@ -69,7 +69,7 @@ PROCESSES = [
                  text="Fresh milk is filled into bottles, cartons or pouches. It still needs the fridge; UHT milk keeps at room temperature until it is opened.",
                  terms=["shelf-life"], numbers_source=None),
         ],
-        variants=[("UHT (long-life) milk", "uht"), ("Aseptic filling", "aseptic-filling")],
+        variants=[("UHT (long-life) milk", "uht")],
         sources=[S_FAO_MILK_PRES, S_CODEX_MILK, S_FAO_MILK_TEST, S_FAO_T9, S_FAO_SSFP9],
         episode="",
     ),
@@ -131,7 +131,7 @@ PROCESSES = [
     ),
     dict(
         slug="wheat-flour", title="Wheat flour: from grain to bag", product="Wheat flour", icon="🌾",
-        short="How a mill turns wheat grains into white or wholemeal flour, and what 'extraction rate' means.",
+        short="How a mill turns wheat grains into white or wholemeal flour, step by step, and what the 'extraction rate' of a flour means.",
         intro="A wheat grain has a hard outer skin (the bran), a small germ, and a soft white inside called the endosperm. White flour is mostly the endosperm; wholemeal flour keeps the whole grain.",
         steps=[
             dict(name="Cleaning",
@@ -159,7 +159,7 @@ PROCESSES = [
     ),
     dict(
         slug="instant-coffee", title="Instant coffee: from bean to powder", product="Instant coffee", icon="☕",
-        short="How roasted coffee becomes a powder that dissolves in hot water: brewing, concentrating and drying.",
+        short="How roasted coffee becomes a powder that dissolves in hot water, step by step: brewing, concentrating and then drying.",
         intro="Instant (soluble) coffee is coffee that has been brewed at a factory and then dried. An FAO paper from 2001 says a little less than 20% of the world's coffee goes into soluble coffee. It is sold as a powder, or in some places as a liquid.",
         steps=[
             dict(name="Roasting and grinding",

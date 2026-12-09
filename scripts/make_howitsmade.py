@@ -44,7 +44,7 @@ STYLE = """
 .chips li{margin:0}
 .chips a{display:inline-block;background:#fff;border:1px solid var(--line,#E2DCCF);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink,#13321F);text-decoration:none}
 .chips a:hover,.chips a:focus-visible{border-color:var(--ink,#13321F);text-decoration:underline}
-.chips .k{font-size:12px;font-weight:800;color:var(--muted,#5A7363);align-self:center}
+.chips-k{margin:6px 0 0;font-size:12px;font-weight:800;color:var(--muted,#5A7363)}
 .seen{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:14px;padding:14px 16px;margin:12px 0 22px}
 .seen p{margin:0;flex:1 1 220px}
 .pill{display:inline-block;background:var(--accent,#D9481C);color:#fff !important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
@@ -92,7 +92,7 @@ UI = {
         "idx_back": "← Toutes les ressources gratuites",
     },
     "ar": {
-        "title": "{title}: كيف يُصنع، خطوة بخطوة",
+        "title": "{title}: طريقة الصنع خطوة بخطوة",
         "kicker": "كيف يُصنع",
         "steps_h": "الخطوات", "terms_k": "كلمات المصنع:",
         "variants_h": "أنواع أخرى", "seen_h": "من داخل المصنع",
@@ -157,8 +157,17 @@ def available_langs() -> list[str]:
 
 
 def _desc(p: dict) -> str:
-    text = p["short"] + " " + p["intro"]
-    return text if len(text) <= 158 else text[:155].rsplit(" ", 1)[0] + "…"
+    """short + whole sentences of the intro while they fit; cut with "…" only if no full sentence fits."""
+    import re
+    text = p["short"]
+    for sentence in re.split(r"(?<=[.!?؟])\s+", p["intro"]):
+        if len(text) + 1 + len(sentence) > 160:
+            break
+        text += " " + sentence
+    if len(text) >= 110:
+        return text
+    full = p["short"] + " " + p["intro"]
+    return full[:155].rsplit(" ", 1)[0] + "…"
 
 
 def head(title: str, desc: str, path: str, lang: str, og_type: str = "article") -> str:
@@ -174,7 +183,7 @@ def process_page(p: dict, lang: str = "en", terms: dict | None = None) -> str:
     for s in p["steps"]:
         chips = ""
         if s.get("terms"):
-            chips = (f'<ul class="chips"><li class="k">{E(T["terms_k"])}</li>'
+            chips = (f'<p class="chips-k">{E(T["terms_k"])}</p><ul class="chips">'
                      + "".join(f'<li><a href="../dictionary/{t}.html">{E(terms[t]["term"])}</a></li>' for t in s["terms"])
                      + "</ul>")
         steps.append(f'<li class="hm-step"><h3>{E(s["name"])}</h3><p>{E(s["text"])}</p>{chips}</li>')

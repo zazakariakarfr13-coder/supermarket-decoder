@@ -121,7 +121,7 @@ UI = {
         "kicker": "Dictionnaire de l’usine · {fam}",
         "what_h": "Comment ça marche", "why_h": "Pourquoi les usines le font", "changes_h": "Ce que ça change dans l’aliment",
         "where_h": "Où vous le rencontrez", "label_h": "Mots que vous pouvez voir sur l’emballage",
-        "appears": "Voir les étapes dans Comment c’est fait :", "seen_h": "Vu à l’usine", "seen_text": "Une courte vidéo montre ce procédé étape par étape.",
+        "appears": "Voir les étapes dans « Comment c’est fait » :", "seen_h": "Vu à l’usine", "seen_text": "Une courte vidéo montre ce procédé étape par étape.",
         "seen_link": "Voir la vidéo", "new_tab": "(s’ouvre dans un nouvel onglet)",
         "related_h": "Termes proches", "sources_h": "Sources",
         "sources_note": "Les définitions et les chiffres de cette page viennent de ces sources (en anglais). Les règles varient selon les pays : vérifiez auprès de votre autorité alimentaire.",

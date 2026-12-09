@@ -29,6 +29,9 @@ test("sectionOf finds the section in EN, FR and AR paths", () => {
   assert.equal(sectionOf("ar/factory-vs-kitchen/oreos.html"), "factory-vs-kitchen");
   assert.equal(sectionOf("ar/decoder/"), "decoder");
   assert.equal(sectionOf("free-resources/hidden-sugar-names.html"), "free-resources");
+  assert.equal(sectionOf("how-its-made/milk.html"), "how-its-made");
+  assert.equal(sectionOf("fr/how-its-made/"), "how-its-made");
+  assert.equal(sectionOf("ar/how-its-made/yogurt.html"), "how-its-made");
 });
 test("sectionOf returns null for the homepage and pages outside the sections", () => {
   for (const p of ["", "index.html", "fr/", "ar/index.html", "about.html", "story/", "fr/articles/x.html", "dictionaryx/a.html"]) {

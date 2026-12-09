@@ -47,7 +47,7 @@ GROUP_TR = {
 }
 LABEL_TR = {
     "fr": {"Home": "Accueil", "Ingredient Decoder (free tool)": "Décodeur d’ingrédients (outil gratuit)",
-           "All free resources": "Toutes les ressources gratuites", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de Comment c’est fait",
+           "All free resources": "Toutes les ressources gratuites", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de « Comment c’est fait »",
            "All Factory vs. Kitchen foods": "Tous les produits Usine ou cuisine", "Comic: Episode 01": "BD : épisode 01",
            "Comic: Episode 02, Liquid Alibis": "BD : épisode 02, Alibis liquides", "About": "À propos", "Sources": "Sources"},
     "ar": {"Home": "الرئيسية", "Ingredient Decoder (free tool)": "مفكّك المكوّنات (أداة مجانية)",
