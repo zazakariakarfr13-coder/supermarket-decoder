@@ -23,34 +23,35 @@ def out_file(lang: str) -> Path:
 
 SKIP_DIRS = {".git", "graphify-out", "node_modules", "scripts"}
 
-GROUPS = ["Start here", "Free guides", "Articles", "E-numbers", "Factory Dictionary", "Factory vs. Kitchen", "Comic & stories", "About"]
+GROUPS = ["Start here", "Free guides", "Articles", "E-numbers", "Factory Dictionary", "How It's Made", "Factory vs. Kitchen", "Comic & stories", "About"]
 FIXED = {  # path -> (group, label)
     "index.html": ("Start here", "Home"),
     "decoder/index.html": ("Start here", "Ingredient Decoder (free tool)"),
     "free-resources/index.html": ("Start here", "All free resources"),
     "additives/index.html": ("E-numbers", "All E-number pages"),
     "dictionary/index.html": ("Factory Dictionary", "All factory terms"),
+    "how-its-made/index.html": ("How It's Made", "All How It's Made products"),
     "factory-vs-kitchen/index.html": ("Factory vs. Kitchen", "All Factory vs. Kitchen foods"),
     "story/index.html": ("Comic & stories", "Comic: Episode 01"),
     "story/episode-02.html": ("Comic & stories", "Comic: Episode 02, Liquid Alibis"),
     "about.html": ("About", "About"),
     "sources.html": ("About", "Sources"),
 }
-FOLDER_GROUP = {"free-resources": "Free guides", "articles": "Articles", "additives": "E-numbers", "dictionary": "Factory Dictionary", "factory-vs-kitchen": "Factory vs. Kitchen",
+FOLDER_GROUP = {"free-resources": "Free guides", "articles": "Articles", "additives": "E-numbers", "dictionary": "Factory Dictionary", "how-its-made": "How It's Made", "factory-vs-kitchen": "Factory vs. Kitchen",
                 "stories": "Comic & stories", "story": "Comic & stories"}
 
 # Menu groups and fixed labels in French and Arabic (same order as English).
 GROUP_TR = {
-    "fr": ["Pour commencer", "Guides gratuits", "Articles", "Additifs (E)", "Dictionnaire de l’usine", "Usine ou cuisine", "BD et histoires", "À propos"],
-    "ar": ["ابدأ من هنا", "أدلة مجانية", "مقالات", "الإضافات (E)", "قاموس المصنع", "المصنع أم المطبخ", "قصص مصوّرة", "من نحن"],
+    "fr": ["Pour commencer", "Guides gratuits", "Articles", "Additifs (E)", "Dictionnaire de l’usine", "Comment c’est fait", "Usine ou cuisine", "BD et histoires", "À propos"],
+    "ar": ["ابدأ من هنا", "أدلة مجانية", "مقالات", "الإضافات (E)", "قاموس المصنع", "كيف يُصنع", "المصنع أم المطبخ", "قصص مصوّرة", "من نحن"],
 }
 LABEL_TR = {
     "fr": {"Home": "Accueil", "Ingredient Decoder (free tool)": "Décodeur d’ingrédients (outil gratuit)",
-           "All free resources": "Toutes les ressources gratuites", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine",
+           "All free resources": "Toutes les ressources gratuites", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de « Comment c’est fait »",
            "All Factory vs. Kitchen foods": "Tous les produits Usine ou cuisine", "Comic: Episode 01": "BD : épisode 01",
            "Comic: Episode 02, Liquid Alibis": "BD : épisode 02, Alibis liquides", "About": "À propos", "Sources": "Sources"},
     "ar": {"Home": "الرئيسية", "Ingredient Decoder (free tool)": "مفكّك المكوّنات (أداة مجانية)",
-           "All free resources": "كل الموارد المجانية", "All E-number pages": "كل صفحات الإضافات", "All factory terms": "كل مصطلحات المصنع",
+           "All free resources": "كل الموارد المجانية", "All E-number pages": "كل صفحات الإضافات", "All factory terms": "كل مصطلحات المصنع", "All How It's Made products": "كل منتجات «كيف يُصنع»",
            "All Factory vs. Kitchen foods": "كل منتجات المصنع أم المطبخ", "Comic: Episode 01": "قصة مصوّرة: الحلقة 01",
            "Comic: Episode 02, Liquid Alibis": "قصة مصوّرة: الحلقة 02، حُجج سائلة", "About": "من نحن", "Sources": "المصادر"},
 }
@@ -83,7 +84,7 @@ def page_entry(path: Path, lang: str = "en") -> dict | None:
     else:
         group = FOLDER_GROUP.get(rel.split("/")[0], "About")
         label = re.split(r"\s+[|—–]\s+", title)[0].strip() or h1
-        if group in ("E-numbers", "Factory Dictionary"):
+        if group in ("E-numbers", "Factory Dictionary", "How It's Made"):
             label = label.split(":")[0].strip()
     url = PREFIX[lang] + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
     return {"u": url, "t": label, "g": _tr_group(group, lang), "k": " ".join(x for x in (title, h1, desc) if x)}
