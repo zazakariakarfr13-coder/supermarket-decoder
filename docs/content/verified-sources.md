@@ -80,6 +80,21 @@ FAO "small-scale" manuals describe village or farm practice; say so on the page 
 | Extraction classes (classic 1953 table): wholemeal 100% (94–100), medium 85%, white low-extraction 72% (less than 80) | FAO Food composition tables for international use — https://www.fao.org/4/x5557e/x5557e0g.htm |
 | A little less than 20% of world coffee goes into soluble coffee (paper of 2000–2001); liquid and powder forms | FAO/Royal Project round-table, Viani — https://www.fao.org/4/x6938e/x6938e08.htm |
 
+## NOVA food-processing groups (daily game, checked 2026-12-09)
+
+Source: Monteiro et al., *Ultra-processed foods, diet quality, and health using the NOVA classification system* (FAO, 2019) — https://www.fao.org/4/ca5644en/ca5644en.pdf (the /3/ link redirects to a host that refuses scripts). Page numbers are the printed ones. FAO notes that publishing it is not a validation of NOVA.
+
+| Fact | Where |
+|---|---|
+| Four groups: 1 unprocessed or minimally processed, 2 processed culinary ingredients, 3 processed foods, 4 ultra-processed | Table 1, pp. 11–12 |
+| Group 1 includes fresh or pasteurised milk and plain yoghurt, juices with no added sugar, sweeteners or flavours, pasta and couscous made with flour and water, flour, grains, legumes, eggs, fresh meat and fish, frozen vegetables, tea, coffee, drinking water | p. 11 |
+| Group 2: oils, butter, lard, sugar, honey, salt | p. 11 |
+| Group 3: canned or bottled vegetables and legumes in brine, salted nuts, salted, cured or smoked meats and fish (ham, smoked fish), freshly made breads, simple cheeses | pp. 7, 12 |
+| Group 4 examples: soft drinks, sweets, packaged breads, margarines and spreads, cake mixes, breakfast cereals, cereal bars, milk drinks, fruit yoghurts, fruit drinks, cocoa drinks, nuggets, sausages, hot dogs, instant noodles and soups, yeast extracts | pp. 8–12 |
+| Group 4 marker additives (one is enough): flavours, flavour enhancers, colours, emulsifiers, emulsifying salts, sweeteners, thickeners, glazing agents…; marker substances include maltodextrin, dextrose, invert sugar, fruit juice concentrate | p. 10 |
+| Bread with only flour, water, salt and yeast = processed (group 3); with emulsifiers or colours = ultra-processed. Plain cereals become ultra-processed with flavours or colours | p. 10 |
+| Preservative additives may be used in processed and ultra-processed foods (and infrequently in group 1) | pp. 9, 11 |
+
 ## Already used elsewhere on the site
 
 See `sources.html` (EFSA additives, EU food information law, UK FSA, WHO healthy diet, ONSSA Morocco, FDA titanium dioxide…).

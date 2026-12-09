@@ -34,8 +34,8 @@
     return scored.slice(0, limit).map(function (x) { return x[1]; });
   }
 
-  // Main sections shown in the top bar, in order. Later sections (Play) are added here and in T.sec.
-  var SECTIONS = ["decoder", "dictionary", "how-its-made", "additives", "factory-vs-kitchen", "free-resources"];
+  // Main sections shown in the top bar, in order; labels for each language in T.sec.
+  var SECTIONS = ["decoder", "dictionary", "how-its-made", "additives", "factory-vs-kitchen", "play", "free-resources"];
   // "fr/additives/e471.html" -> "additives"; the homepage and pages outside the sections -> null.
   function sectionOf(pathAfterBase) {
     var first = String(pathAfterBase).replace(/^\/+/, "").replace(/^(fr|ar)(\/|$)/, "").split("/")[0];
@@ -71,7 +71,7 @@
           decoder: ["Ingredient Decoder", "paste or scan a label"], additives: ["E-number lookup", "what each code does"],
           fvk: ["Factory vs. Kitchen", "can you make it at home?"], kot: ["Keep or Toss", "how long food lasts"],
           dict: ["Factory Dictionary", "what happens inside food factories"], hm: ["How It's Made", "how foods are made, step by step"],
-          home: "Supermarket Decoder home", nav: "Main sections", sec: { "decoder": "Decoder", "dictionary": "Dictionary", "how-its-made": "How It's Made", "additives": "E-numbers", "factory-vs-kitchen": "Factory vs. Kitchen", "free-resources": "Free guides" },
+          home: "Supermarket Decoder home", nav: "Main sections", sec: { "decoder": "Decoder", "dictionary": "Dictionary", "how-its-made": "How It's Made", "additives": "E-numbers", "factory-vs-kitchen": "Factory vs. Kitchen", "play": "Play", "free-resources": "Free guides" },
           search: "Search the site", searchPh: "Search: sugar, E471, UHT…", searchBtn: "Search", close: "Close search",
           noMatch: "No match. Try a simpler word, like “sugar” or “E471”.", showing1: "Showing 1 matching page.",
           showingN: "Showing {n} matching pages.", none: "No matching pages found.", cover: "Cover of the Supermarket Decoder ebook" },
@@ -81,7 +81,7 @@
           decoder: ["Décodeur d’ingrédients", "collez ou scannez une étiquette"], additives: ["Fiches additifs (E)", "à quoi sert chaque code"],
           fvk: ["Usine ou cuisine", "peut-on le faire maison ?"], kot: ["Keep or Toss", "combien de temps se garde un aliment"],
           dict: ["Dictionnaire de l’usine", "ce qui se passe dans les usines alimentaires"], hm: ["Comment c’est fait", "la fabrication des aliments, étape par étape"],
-          home: "Accueil Supermarket Decoder", nav: "Rubriques principales", sec: { "decoder": "Décodeur", "dictionary": "Dictionnaire", "how-its-made": "Comment c’est fait", "additives": "Additifs (E)", "factory-vs-kitchen": "Usine ou cuisine", "free-resources": "Guides gratuits" },
+          home: "Accueil Supermarket Decoder", nav: "Rubriques principales", sec: { "decoder": "Décodeur", "dictionary": "Dictionnaire", "how-its-made": "Comment c’est fait", "additives": "Additifs (E)", "factory-vs-kitchen": "Usine ou cuisine", "play": "Jouer", "free-resources": "Guides gratuits" },
           search: "Rechercher sur le site", searchPh: "Rechercher : sucre, E471, UHT…", searchBtn: "Rechercher", close: "Fermer la recherche",
           noMatch: "Aucun résultat. Essayez un mot plus simple, comme « sucre » ou « E471 ».", showing1: "1 page trouvée.",
           showingN: "{n} pages trouvées.", none: "Aucune page trouvée.", cover: "Couverture de l’ebook Supermarket Decoder" },
@@ -91,7 +91,7 @@
           decoder: ["مفكّك المكوّنات", "الصق ملصقًا أو امسحه"], additives: ["دليل الإضافات (E)", "وظيفة كل رمز"],
           fvk: ["المصنع أم المطبخ", "هل يمكن صنعه في البيت؟"], kot: ["Keep or Toss", "كم يدوم الطعام"],
           dict: ["قاموس المصنع", "ما يحدث داخل مصانع الغذاء"], hm: ["كيف يُصنع", "صنع الأغذية خطوة بخطوة"],
-          home: "الصفحة الرئيسية لـ Supermarket Decoder", nav: "الأقسام الرئيسية", sec: { "decoder": "المفكّك", "dictionary": "القاموس", "how-its-made": "كيف يُصنع", "additives": "الإضافات (E)", "factory-vs-kitchen": "المصنع أم المطبخ", "free-resources": "أدلة مجانية" },
+          home: "الصفحة الرئيسية لـ Supermarket Decoder", nav: "الأقسام الرئيسية", sec: { "decoder": "المفكّك", "dictionary": "القاموس", "how-its-made": "كيف يُصنع", "additives": "الإضافات (E)", "factory-vs-kitchen": "المصنع أم المطبخ", "play": "العب", "free-resources": "أدلة مجانية" },
           search: "ابحث في الموقع", searchPh: "ابحث: سكر أو E471 أو UHT…", searchBtn: "بحث", close: "إغلاق البحث",
           noMatch: "لا نتيجة. جرّب كلمة أبسط، مثل «سكر» أو «E471».", showing1: "صفحة واحدة مطابقة.",
           showingN: "عدد الصفحات المطابقة: {n}.", none: "لا توجد صفحات مطابقة.", cover: "غلاف كتاب Supermarket Decoder الإلكتروني" }

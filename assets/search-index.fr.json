@@ -7,6 +7,7 @@
   "Dictionnaire de l’usine",
   "Comment c’est fait",
   "Usine ou cuisine",
+  "Jouer",
   "BD et histoires",
   "À propos"
  ],
@@ -430,6 +431,12 @@
    "t": "Twinkies : peut-on le faire maison ?",
    "g": "Usine ou cuisine",
    "k": "Twinkies : peut-on le faire maison ? | Supermarket Decoder Twinkies : peut-on le faire maison ? 🧁 Plus ou moins. Les Twinkies maison sont vraiment bons. Ce qu’on ne peut pas copier, c’est la conservation de 45 jours. Verdict : plus ou moins, 8/10."
+  },
+  {
+   "u": "fr/play/",
+   "t": "Lequel est le plus transformé ? (jeu du jour)",
+   "g": "Jouer",
+   "k": "Lequel est le plus transformé ? Un jeu quotidien | Supermarket Decoder Lequel est le plus transformé ? Un jeu quotidien à deux produits : lisez deux listes d’ingrédients et choisissez le plus transformé, selon les groupes NOVA. Une nouvelle paire chaque jour."
   },
   {
    "u": "fr/story/",

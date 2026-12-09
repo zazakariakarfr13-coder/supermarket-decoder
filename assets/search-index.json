@@ -7,6 +7,7 @@
   "Factory Dictionary",
   "How It's Made",
   "Factory vs. Kitchen",
+  "Play",
   "Comic & stories",
   "About"
  ],
@@ -430,6 +431,12 @@
    "t": "Can You Make Twinkies at Home?",
    "g": "Factory vs. Kitchen",
    "k": "Can You Make Twinkies at Home? | Supermarket Decoder Can You Make Twinkies at Home? 🧁 Sort of. Homemade Twinkies taste great, honestly. What you can't copy is the 45-day shelf life. Verdict: sort of, 8/10."
+  },
+  {
+   "u": "play/",
+   "t": "Which is more processed? (daily game)",
+   "g": "Play",
+   "k": "Which is more processed? A daily food game | Supermarket Decoder Which is more processed? A daily two-product game: read two ingredient lists and pick the more processed one, using the NOVA food-processing groups. One new pair every day."
   },
   {
    "u": "story/",

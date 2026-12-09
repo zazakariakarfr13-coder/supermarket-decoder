@@ -23,7 +23,7 @@ def out_file(lang: str) -> Path:
 
 SKIP_DIRS = {".git", "graphify-out", "node_modules", "scripts"}
 
-GROUPS = ["Start here", "Free guides", "Articles", "E-numbers", "Factory Dictionary", "How It's Made", "Factory vs. Kitchen", "Comic & stories", "About"]
+GROUPS = ["Start here", "Free guides", "Articles", "E-numbers", "Factory Dictionary", "How It's Made", "Factory vs. Kitchen", "Play", "Comic & stories", "About"]
 FIXED = {  # path -> (group, label)
     "index.html": ("Start here", "Home"),
     "decoder/index.html": ("Start here", "Ingredient Decoder (free tool)"),
@@ -32,6 +32,7 @@ FIXED = {  # path -> (group, label)
     "additives/index.html": ("E-numbers", "All E-number pages"),
     "dictionary/index.html": ("Factory Dictionary", "All factory terms"),
     "how-its-made/index.html": ("How It's Made", "All How It's Made products"),
+    "play/index.html": ("Play", "Which is more processed? (daily game)"),
     "factory-vs-kitchen/index.html": ("Factory vs. Kitchen", "All Factory vs. Kitchen foods"),
     "story/index.html": ("Comic & stories", "Comic: Episode 01"),
     "story/episode-02.html": ("Comic & stories", "Comic: Episode 02, Liquid Alibis"),
@@ -43,16 +44,16 @@ FOLDER_GROUP = {"free-resources": "Free guides", "articles": "Articles", "additi
 
 # Menu groups and fixed labels in French and Arabic (same order as English).
 GROUP_TR = {
-    "fr": ["Pour commencer", "Guides gratuits", "Articles", "Additifs (E)", "Dictionnaire de l’usine", "Comment c’est fait", "Usine ou cuisine", "BD et histoires", "À propos"],
-    "ar": ["ابدأ من هنا", "أدلة مجانية", "مقالات", "الإضافات (E)", "قاموس المصنع", "كيف يُصنع", "المصنع أم المطبخ", "قصص مصوّرة", "من نحن"],
+    "fr": ["Pour commencer", "Guides gratuits", "Articles", "Additifs (E)", "Dictionnaire de l’usine", "Comment c’est fait", "Usine ou cuisine", "Jouer", "BD et histoires", "À propos"],
+    "ar": ["ابدأ من هنا", "أدلة مجانية", "مقالات", "الإضافات (E)", "قاموس المصنع", "كيف يُصنع", "المصنع أم المطبخ", "العب", "قصص مصوّرة", "من نحن"],
 }
 LABEL_TR = {
     "fr": {"Home": "Accueil", "Ingredient Decoder (free tool)": "Décodeur d’ingrédients (outil gratuit)",
-           "All free resources": "Toutes les ressources gratuites", "Product of the week": "Le produit de la semaine", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de « Comment c’est fait »",
+           "All free resources": "Toutes les ressources gratuites", "Product of the week": "Le produit de la semaine", "Which is more processed? (daily game)": "Lequel est le plus transformé ? (jeu du jour)", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de « Comment c’est fait »",
            "All Factory vs. Kitchen foods": "Tous les produits Usine ou cuisine", "Comic: Episode 01": "BD : épisode 01",
            "Comic: Episode 02, Liquid Alibis": "BD : épisode 02, Alibis liquides", "About": "À propos", "Sources": "Sources"},
     "ar": {"Home": "الرئيسية", "Ingredient Decoder (free tool)": "مفكّك المكوّنات (أداة مجانية)",
-           "All free resources": "كل الموارد المجانية", "Product of the week": "منتج الأسبوع", "All E-number pages": "كل صفحات الإضافات", "All factory terms": "كل مصطلحات المصنع", "All How It's Made products": "كل منتجات «كيف يُصنع»",
+           "All free resources": "كل الموارد المجانية", "Product of the week": "منتج الأسبوع", "Which is more processed? (daily game)": "أيّهما أكثر معالجة؟ (لعبة اليوم)", "All E-number pages": "كل صفحات الإضافات", "All factory terms": "كل مصطلحات المصنع", "All How It's Made products": "كل منتجات «كيف يُصنع»",
            "All Factory vs. Kitchen foods": "كل منتجات المصنع أم المطبخ", "Comic: Episode 01": "قصة مصوّرة: الحلقة 01",
            "Comic: Episode 02, Liquid Alibis": "قصة مصوّرة: الحلقة 02، حُجج سائلة", "About": "من نحن", "Sources": "المصادر"},
 }
