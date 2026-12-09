@@ -69,6 +69,7 @@ STYLE = """
 .pill{display:inline-block;background:var(--accent,#D9481C);color:#fff !important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
 .pill.ghost{background:transparent;color:var(--ink,#13321F) !important;border:2px solid var(--line,#E2DCCF)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.appears{font-weight:700}
 .seen{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:14px;padding:14px 16px;margin:12px 0 22px}
 .seen p{margin:0;flex:1 1 220px}
 @media (prefers-reduced-motion:reduce){.dt{transition:none}.dt:hover,.dt:focus-visible{transform:none}}
@@ -86,7 +87,7 @@ UI = {
         "kicker": "Factory Dictionary · {fam}",
         "what_h": "How it works", "why_h": "Why factories do it", "changes_h": "What it changes in the food",
         "where_h": "Where you meet it", "label_h": "Words you may see on the pack",
-        "seen_h": "Seen in the factory", "seen_text": "A short video shows this process step by step.",
+        "appears": "See it step by step in How It's Made:", "seen_h": "Seen in the factory", "seen_text": "A short video shows this process step by step.",
         "seen_link": "Watch the video", "new_tab": "(opens in a new tab)",
         "related_h": "Related terms", "sources_h": "Sources",
         "sources_note": "Definitions and numbers on this page come from these sources. Rules differ between countries; check your local food authority.",
@@ -120,7 +121,7 @@ UI = {
         "kicker": "Dictionnaire de l’usine · {fam}",
         "what_h": "Comment ça marche", "why_h": "Pourquoi les usines le font", "changes_h": "Ce que ça change dans l’aliment",
         "where_h": "Où vous le rencontrez", "label_h": "Mots que vous pouvez voir sur l’emballage",
-        "seen_h": "Vu à l’usine", "seen_text": "Une courte vidéo montre ce procédé étape par étape.",
+        "appears": "Voir les étapes dans Comment c’est fait :", "seen_h": "Vu à l’usine", "seen_text": "Une courte vidéo montre ce procédé étape par étape.",
         "seen_link": "Voir la vidéo", "new_tab": "(s’ouvre dans un nouvel onglet)",
         "related_h": "Termes proches", "sources_h": "Sources",
         "sources_note": "Les définitions et les chiffres de cette page viennent de ces sources (en anglais). Les règles varient selon les pays : vérifiez auprès de votre autorité alimentaire.",
@@ -154,7 +155,7 @@ UI = {
         "kicker": "قاموس المصنع · {fam}",
         "what_h": "كيف تعمل", "why_h": "لماذا تقوم بها المصانع", "changes_h": "ماذا تغيّر في الطعام",
         "where_h": "أين تصادفها", "label_h": "كلمات قد تراها على العبوة",
-        "seen_h": "من داخل المصنع", "seen_text": "فيديو قصير يعرض هذه العملية خطوة بخطوة.",
+        "appears": "شاهد الخطوات في «كيف يُصنع»:", "seen_h": "من داخل المصنع", "seen_text": "فيديو قصير يعرض هذه العملية خطوة بخطوة.",
         "seen_link": "شاهد الفيديو", "new_tab": "(يُفتح في علامة تبويب جديدة)",
         "related_h": "مصطلحات ذات صلة", "sources_h": "المصادر",
         "sources_note": "التعاريف والأرقام في هذه الصفحة مأخوذة من هذه المصادر (بالإنجليزية). تختلف القواعد من بلد إلى آخر، فراجع هيئة سلامة الغذاء المحلية.",
@@ -226,7 +227,7 @@ def _desc(text: str) -> str:
     return text if len(text) <= 158 else text[:155].rsplit(" ", 1)[0] + "…"
 
 
-def head(title: str, desc: str, path: str, lang: str, og_type: str = "article", extra: str = "") -> str:
+def head(title: str, desc: str, path: str, lang: str, og_type: str = "article", extra: str = "", style: str | None = None) -> str:
     url = f"{SITE}/{PREFIX[lang]}{path}"
     up = "../" if lang == "en" else "../../"
     html_tag = {"en": '<html lang="en">', "fr": '<html lang="fr">', "ar": '<html lang="ar" dir="rtl">'}[lang]
@@ -249,7 +250,7 @@ def head(title: str, desc: str, path: str, lang: str, og_type: str = "article", 
   <meta name="twitter:image" content="{SITE}/assets/share/articles.png">
   <meta name="theme-color" content="#13321F">
   <link rel="stylesheet" href="{up}assets/site.css">
-  <style>{STYLE}</style>{extra}
+  <style>{STYLE if style is None else style}</style>{extra}
 </head><body class="with-side"><header><a href="../index.html">{UI[lang]['header']}</a></header><main>"""
 
 
@@ -281,6 +282,16 @@ def card(t: dict, lang: str, href: str, reveal: bool = True) -> str:
             f'<b>{E(t["term"])}</b><span class="d">{E(t["short"])}</span></a>')
 
 
+def appears_in(slug: str, lang: str = "en") -> list[tuple[str, str]]:
+    """How It's Made pages whose steps use this term: [(product name in `lang`, relative link)]."""
+    import importlib.util
+    import make_howitsmade as mh  # imported here: make_howitsmade imports this module
+    if lang != "en" and not importlib.util.find_spec(f"i18n.{lang}.howitsmade"):
+        lang = "en"
+    return [(p["product"], f"../how-its-made/{p['slug']}.html") for p in mh.localized(lang)
+            if any(slug in s.get("terms", []) for s in p["steps"])]
+
+
 def term_page(t: dict, lang: str = "en", items: dict | None = None) -> str:
     T = UI[lang]
     items = items or BY_SLUG
@@ -291,6 +302,8 @@ def term_page(t: dict, lang: str = "en", items: dict | None = None) -> str:
           "url": f"{SITE}/{PREFIX[lang]}dictionary/{slug}.html"}
     extra = f'\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     where = "".join(f"<li>{E(w)}</li>" for w in t["where"])
+    appears = "".join(f'\n<p class="appears">{E(T["appears"])} ' + " · ".join(
+        f'<a href="{E(u)}">{E(n)}</a>' for n, u in links) + "</p>" for links in [appears_in(t["slug"], lang)] if links)
     label = "".join(f"<li>{E(w)}</li>" for w in t["label"])
     related = "".join(card(items[r], lang, f"{r}.html", reveal=False) for r in t["related"])
     sources = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, u in t["sources"])
@@ -312,7 +325,7 @@ def term_page(t: dict, lang: str = "en", items: dict | None = None) -> str:
 <h2>{T['changes_h']}</h2>
 <p>{E(t['changes'])}</p>
 <h2>{T['where_h']}</h2>
-<ul>{where}</ul>
+<ul>{where}</ul>{appears}
 <h2>{T['label_h']}</h2>
 <ul class="names">{label}</ul>
 {seen}<h2>{T['related_h']}</h2>

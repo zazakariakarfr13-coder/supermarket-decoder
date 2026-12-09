@@ -5,6 +5,7 @@
   "Articles",
   "E-numbers",
   "Factory Dictionary",
+  "How It's Made",
   "Factory vs. Kitchen",
   "Comic & stories",
   "About"
@@ -291,6 +292,42 @@
    "t": "Water activity (aw)",
    "g": "Factory Dictionary",
    "k": "Water activity (aw): what it means in food processing | Supermarket Decoder Water activity (aw) A measure of how much of a food's water is free for germs to use. It is one of the main tools for making food keep without a fridge. US canning rules use…"
+  },
+  {
+   "u": "how-its-made/",
+   "t": "All How It's Made products",
+   "g": "How It's Made",
+   "k": "How It's Made: how supermarket foods are made, step by step | Supermarket Decoder How It's Made Step-by-step guides to how everyday foods are made: milk, butter, yogurt, wheat flour and instant coffee, with each step linked to the Factory Dictionary."
+  },
+  {
+   "u": "how-its-made/butter.html",
+   "t": "Butter",
+   "g": "How It's Made",
+   "k": "Butter: how it's made, step by step | Supermarket Decoder Butter: from cream to block How cream is churned into butter, step by step, and what the rules say butter must contain. Butter is mostly milk fat with a little water held inside it.…"
+  },
+  {
+   "u": "how-its-made/instant-coffee.html",
+   "t": "Instant coffee",
+   "g": "How It's Made",
+   "k": "Instant coffee: how it's made, step by step | Supermarket Decoder Instant coffee: from bean to powder How roasted coffee becomes a powder that dissolves in hot water: brewing, concentrating and drying. Instant (soluble) coffee is coffee that has been…"
+  },
+  {
+   "u": "how-its-made/milk.html",
+   "t": "Milk",
+   "g": "How It's Made",
+   "k": "Milk: how it's made, step by step | Supermarket Decoder Milk: from farm to carton How raw milk becomes the pasteurised or long-life milk on the shelf, step by step, from the farm tank to the carton. Milk is cooled on the farm, checked…"
+  },
+  {
+   "u": "how-its-made/wheat-flour.html",
+   "t": "Wheat flour",
+   "g": "How It's Made",
+   "k": "Wheat flour: how it's made, step by step | Supermarket Decoder Wheat flour: from grain to bag How a mill turns wheat grains into white or wholemeal flour, and what 'extraction rate' means. A wheat grain has a hard outer skin (the bran), a small…"
+  },
+  {
+   "u": "how-its-made/yogurt.html",
+   "t": "Yogurt",
+   "g": "How It's Made",
+   "k": "Yogurt: how it's made, step by step | Supermarket Decoder Yogurt: from milk to pot How milk becomes yogurt: heat, two kinds of bacteria, a few warm hours and a cold finish. Yogurt is milk fermented by two kinds of bacteria. The Codex…"
   },
   {
    "u": "factory-vs-kitchen/",

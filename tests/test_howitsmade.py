@@ -102,3 +102,93 @@ class HowItsMadeDataTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------------- pages (plan Task 7) ----------------
+import copy  # noqa: E402
+
+import i18n_pages  # noqa: E402
+import make_dictionary as md  # noqa: E402
+import make_howitsmade as mh  # noqa: E402
+
+
+def mirror():
+    """English text copied as a stand-in translation (passes the number guard)."""
+    return {p["slug"]: dict({f: p[f] for f in mh.TEXT_FIELDS},
+                            steps=[dict(name=s["name"], text=s["text"]) for s in p["steps"]],
+                            variants=[label for label, _ in p.get("variants", [])])
+            for p in copy.deepcopy(PROCESSES)}
+
+
+class HowItsMadePageTests(unittest.TestCase):
+    def test_english_output_matches_committed_pages(self):
+        site = i18n_pages.Site()
+        for p in PROCESSES:
+            path = f"how-its-made/{p['slug']}.html"
+            self.assertEqual(site.apply(mh.process_page(p, "en"), path), (ROOT / path).read_text(encoding="utf-8"), path)
+        self.assertEqual(site.apply(mh.index_page("en"), "how-its-made/index.html"),
+                         (ROOT / "how-its-made/index.html").read_text(encoding="utf-8"))
+
+    def test_steps_are_an_ordered_list_with_term_chips(self):
+        page = mh.process_page(BY_SLUG["milk"], "en")
+        self.assertEqual(page.count('<li class="hm-step">'), len(BY_SLUG["milk"]["steps"]))
+        self.assertIn('href="../dictionary/htst.html"', page)
+        self.assertIn(f'>{md.BY_SLUG["htst"]["term"]}<', page)
+
+    def test_sources_listed_on_every_page(self):
+        for p in PROCESSES:
+            page = mh.process_page(p, "en")
+            for _, url in p["sources"]:
+                self.assertIn(f'href="{url}"', page)
+
+    def test_reel_block_only_with_episode(self):
+        p = dict(BY_SLUG["butter"])
+        self.assertNotIn('class="seen"', mh.process_page(p, "en"))
+        p["episode"] = "https://www.instagram.com/reel/example/"
+        page = mh.process_page(p, "en")
+        self.assertIn('class="seen"', page)
+        self.assertIn('href="https://www.instagram.com/reel/example/" target="_blank" rel="noopener"', page)
+
+    def test_french_and_arabic_pages(self):
+        fr = mh.localized("fr", mirror())
+        page = mh.process_page(fr[0], "fr")
+        self.assertIn('<html lang="fr">', page)
+        self.assertIn('href="../../assets/site.css"', page)
+        self.assertIn("utm_content=milk-fr", page)
+        self.assertIn("utm_medium=howitsmade_page", page)
+        ar = mh.localized("ar", mirror())
+        self.assertIn('<html lang="ar" dir="rtl">', mh.process_page(ar[0], "ar"))
+
+    def test_number_change_fails(self):
+        tr = mirror()
+        tr["milk"]["steps"][4]["text"] = tr["milk"]["steps"][4]["text"].replace("72 °C", "75 °C")
+        with self.assertRaisesRegex(ValueError, "numbers differ"):
+            mh.localized("fr", tr)
+
+    def test_missing_field_or_step_fails(self):
+        tr = mirror()
+        del tr["yogurt"]["intro"]
+        with self.assertRaisesRegex(ValueError, "yogurt.intro"):
+            mh.localized("ar", tr)
+        tr = mirror()
+        tr["butter"]["steps"].pop()
+        with self.assertRaisesRegex(ValueError, "butter.steps"):
+            mh.localized("fr", tr)
+
+    def test_ui_tables_complete(self):
+        for lang in ("fr", "ar"):
+            self.assertEqual(set(mh.UI["en"]), set(mh.UI[lang]), lang)
+
+    def test_meta_descriptions_fit(self):
+        for lang in mh.available_langs():
+            items = mh.localized(lang)
+            for page in [mh.process_page(p, lang) for p in items] + [mh.index_page(lang, items)]:
+                desc = __import__("html").unescape(re.search(r'name="description" content="([^"]*)"', page).group(1))
+                self.assertTrue(110 <= len(desc) <= 165, f"{lang}: {len(desc)} {desc}")
+
+    def test_dictionary_terms_show_appears_in(self):
+        # Computed from steps[*].terms: UHT appears in milk; Brix appears in no process.
+        uht = md.term_page(md.BY_SLUG["uht"], "en")
+        self.assertIn('href="../how-its-made/milk.html"', uht)
+        self.assertNotIn("how-its-made/", md.term_page(md.BY_SLUG["brix"], "en"))
+        self.assertEqual(md.appears_in("uht", "en"), [("Milk", "../how-its-made/milk.html")])

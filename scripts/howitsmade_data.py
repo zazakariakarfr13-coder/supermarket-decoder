@@ -175,7 +175,7 @@ PROCESSES = [
                  text="The coffee is dried in one of two ways. Spray-drying sprays it into hot air, making a fine powder. Freeze-drying freezes it and removes the ice under a vacuum; it keeps more of the aroma than spray-drying.",
                  terms=["spray-drying", "freeze-drying"], numbers_source=None),
             dict(name="Packing",
-                 text="The powder is packed in airtight jars or sachets, because they take up moisture from the air.",
+                 text="The powder is packed in airtight jars or sachets, because it takes up moisture from the air.",
                  terms=["water-activity"], numbers_source=None),
         ],
         variants=[("Spray-drying", "spray-drying"), ("Freeze-drying", "freeze-drying")],

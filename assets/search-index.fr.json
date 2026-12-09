@@ -5,6 +5,7 @@
   "Articles",
   "Additifs (E)",
   "Dictionnaire de l’usine",
+  "Comment c’est fait",
   "Usine ou cuisine",
   "BD et histoires",
   "À propos"
@@ -291,6 +292,42 @@
    "t": "Émulsification",
    "g": "Dictionnaire de l’usine",
    "k": "Émulsification : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Émulsification Mélanger la graisse et l’eau pour qu’elles restent ensemble au lieu de se séparer. Elle garde les produits lisses et les empêche de se séparer en rayon :…"
+  },
+  {
+   "u": "fr/how-its-made/",
+   "t": "Tous les produits de Comment c’est fait",
+   "g": "Comment c’est fait",
+   "k": "Comment c’est fait : la fabrication des aliments, étape par étape | Supermarket Decoder Comment c’est fait La fabrication d’aliments courants étape par étape : lait, beurre, yaourt, farine de blé et café soluble, chaque étape reliée au Dictionnaire de l’usine."
+  },
+  {
+   "u": "fr/how-its-made/butter.html",
+   "t": "Beurre",
+   "g": "Comment c’est fait",
+   "k": "Beurre : comment c’est fait, étape par étape | Supermarket Decoder Le beurre : de la crème à la plaquette Comment la crème est barattée pour devenir du beurre, étape par étape, et ce que les règles exigent du beurre. Le beurre, c’est surtout de la matière…"
+  },
+  {
+   "u": "fr/how-its-made/instant-coffee.html",
+   "t": "Café soluble",
+   "g": "Comment c’est fait",
+   "k": "Café soluble : comment c’est fait, étape par étape | Supermarket Decoder Le café soluble : du grain à la poudre Comment le café torréfié devient une poudre qui se dissout dans l’eau chaude : infusion, concentration et séchage. Le café soluble (instantané) est du…"
+  },
+  {
+   "u": "fr/how-its-made/wheat-flour.html",
+   "t": "Farine de blé",
+   "g": "Comment c’est fait",
+   "k": "Farine de blé : comment c’est fait, étape par étape | Supermarket Decoder La farine de blé : du grain au paquet Comment un moulin transforme les grains de blé en farine blanche ou complète, et ce que veut dire « taux d’extraction ». Un grain de blé a une enveloppe…"
+  },
+  {
+   "u": "fr/how-its-made/milk.html",
+   "t": "Lait",
+   "g": "Comment c’est fait",
+   "k": "Lait : comment c’est fait, étape par étape | Supermarket Decoder Le lait : de la ferme à la brique Comment le lait cru devient le lait pasteurisé ou longue conservation du rayon, étape par étape, du tank de la ferme à la brique. Le lait est refroidi à…"
+  },
+  {
+   "u": "fr/how-its-made/yogurt.html",
+   "t": "Yaourt",
+   "g": "Comment c’est fait",
+   "k": "Yaourt : comment c’est fait, étape par étape | Supermarket Decoder Le yaourt : du lait au pot Comment le lait devient yaourt : de la chaleur, deux sortes de bactéries, quelques heures au chaud et une fin au frais. Le yaourt est du lait fermenté par…"
   },
   {
    "u": "fr/factory-vs-kitchen/",
