@@ -103,7 +103,7 @@ PROCESSES = [
     ),
     dict(
         slug="yogurt", title="Yogurt: from milk to pot", product="Yogurt", icon="🥣",
-        short="How milk becomes yogurt: heat, two kinds of bacteria, a few warm hours and a cold finish.",
+        short="How milk becomes yogurt, step by step: heating the milk, adding the cultures, a few warm hours and then a cold finish.",
         intro="Yogurt is milk fermented by two kinds of bacteria. The Codex standard names them: Streptococcus thermophilus and Lactobacillus delbrueckii subsp. bulgaricus. They turn milk sugar into lactic acid, which thickens the milk and gives yogurt its tangy taste.",
         steps=[
             dict(name="Preparing the milk",

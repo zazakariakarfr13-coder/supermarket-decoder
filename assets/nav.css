@@ -94,7 +94,7 @@ body.has-sd-top > header:not([class]) { display: none; }
 .sd-top .sd-menu { position: relative; top: auto; inset-inline-end: auto; z-index: auto; }
 .sd-top .sd-menu > summary { box-shadow: none; }
 @media (min-width: 1200px) { body.with-side .sd-stick { top: 76px; } }
-@media (min-width: 1200px) and (max-width: 1279px) { body.with-side .sd-stick { top: 112px; } html { scroll-padding-top: 112px; } }
+@media (min-width: 1200px) and (max-width: 1279px) { body.with-side .sd-stick { top: 112px; } }
 @media (max-width: 1279px) {
   .sd-top-in { flex-wrap: wrap; row-gap: 6px; padding: 8px 12px 6px; }
   .sd-brand { margin-inline-end: auto; }
