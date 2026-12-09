@@ -84,10 +84,10 @@
 
 ### Task 6: How It's Made data and sources
 **Files:** `scripts/howitsmade_data.py`, `docs/content/verified-sources.md`, `tests/test_howitsmade.py`.
-- [ ] Verify the numbers each step needs (see "To verify" in `verified-sources.md`); record source + date. If a figure can't be verified, write the step without a number.
-- [ ] Tests first: every step's `terms` exist in `dictionary_data.BY_SLUG`; ≥ 4 steps per process; sources https; number tokens appear in `verified-sources.md`.
-- [ ] Write the five processes (milk, butter, yogurt, wheat flour, instant coffee) with `episode=""`.
-- [ ] Commit.
+- [x] Verify the numbers each step needs (see "To verify" in `verified-sources.md`); record source + date. If a figure can't be verified, write the step without a number.
+- [x] Tests first: every step's `terms` exist in `dictionary_data.BY_SLUG`; ≥ 4 steps per process; sources https; number tokens appear in `verified-sources.md`.
+- [x] Write the five processes (milk, butter, yogurt, wheat flour, instant coffee) with `episode=""`.
+- [x] Commit.
 
 ### Task 7: How It's Made pages (EN/FR/AR)
 **Files:** `scripts/make_howitsmade.py`, `how-its-made/`, `scripts/i18n/{fr,ar}/howitsmade.py`, `sitemap.xml`, `scripts/make_search_index.py`, `scripts/make_dictionary.py` (adds "Appears in"), `assets/nav.js` (add section link), tests.

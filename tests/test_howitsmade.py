@@ -72,6 +72,26 @@ class HowItsMadeDataTests(unittest.TestCase):
                 if NUM.search(s["text"]):
                     self.assertIsNotNone(s.get("numbers_source"), f"{p['slug']}: step '{s['name']}' has a number but no numbers_source")
 
+    def test_each_number_is_in_a_verified_row_for_its_own_source(self):
+        # Stronger than "appears somewhere": a step's numbers must be on a verified-sources line that cites the
+        # step's own source URL; intro/short numbers on a line that cites one of the process's sources.
+        lines = (ROOT / "docs/content/verified-sources.md").read_text(encoding="utf-8").splitlines()
+
+        def rows_for(urls):
+            return [l for l in lines if any(u in l for u in urls)]
+
+        for p in PROCESSES:
+            all_urls = [u for _, u in p["sources"]]
+            for s in p["steps"]:
+                if s.get("numbers_source") is None:
+                    continue
+                rows = rows_for([p["sources"][s["numbers_source"]][1]])
+                for n in NUM.findall(s["text"]):
+                    self.assertTrue(any(n in NUM.findall(r) for r in rows), f"{p['slug']}: {s['name']}: {n}")
+            for f in TEXT_FIELDS:
+                for n in NUM.findall(p[f]):
+                    self.assertTrue(any(n in NUM.findall(r) for r in rows_for(all_urls)), f"{p['slug']}.{f}: {n}")
+
     def test_neutral_voice(self):
         bad = (" i ", " my ", " we ", "internship", "toxic", "poison", "junk", "chemicals", "avoid", "dangerous", "unhealthy")
         for p in PROCESSES:

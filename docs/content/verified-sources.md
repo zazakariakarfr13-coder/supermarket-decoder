@@ -72,13 +72,13 @@ FAO "small-scale" manuals describe village or farm practice; say so on the page 
 | Homogenisation breaks up the fat droplets so cream does not separate; churning disrupts the fat/water emulsion so fat separates into granules; butter granules washed with water; butter kneaded smooth; small-scale yoghurt: milk heated to 70 °C for 15–20 min, the two bacteria often 1:1, stored at 4 °C | FAO Small-scale food processing, ch. 9 — https://www.fao.org/4/x5434e/x5434e0d.htm |
 | Butter (Codex): water-in-oil emulsion; minimum 80% milk fat, maximum 16% water, maximum 2% milk solids-not-fat; salt and starter cultures permitted | CXS 279-1971 — https://www.fao.org/input/download/standards/170/CXS_279e.pdf |
 | Village dairy: fresh cream usually sold at about 40% fat; yoghurt: cool to 42–45 °C, about 1% starter, incubate 42–45 °C for 2–5 hours; set (in tubs) vs clotted in the vat then stirred | FAO Village milk processing — https://www.fao.org/4/T0045E/T0045E04.htm |
-| Small-scale butter: about 10 g of salt worked into every 1 kg of butter; churning 15–60 min | FAO Small-Scale Dairy Farming Manual, Unit 10.2 — https://www.fao.org/4/t1265e/t1265e13.htm |
+| Small-scale butter: churning mixture about 40% fat; about 10 g of salt worked into every 1 kg of butter; churning 15–60 min | FAO Small-Scale Dairy Farming Manual, Unit 10.2 — https://www.fao.org/4/t1265e/t1265e13.htm |
 | Yoghurt (Codex): Streptococcus thermophilus and Lactobacillus delbrueckii subsp. bulgaricus; acidity minimum 0.6% lactic acid | CXS 243-2003 — https://www.fao.org/input/download/standards/400/CXS_243e.pdf |
-| Wheat flour (Codex): bran and germ partly removed; moisture maximum 15.5%; 98% or more passes a 212 micron sieve; wholemeal not covered | CXS 152-1985 — https://www.fao.org/input/download/standards/50/CXS_152e.pdf |
-| US flour: made by grinding and bolting (sifting) cleaned wheat | 21 CFR 137.105 — https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-137/section-137.105 |
-| Roller milling developed to separate endosperm from bran; extraction rate depends on the mill; mill feed about 25–30% | FAO INPhO, Wheat post-harvest operations — https://www.fao.org/fileadmin/user_upload/inpho/docs/Post_Harvest_Compendium_-_WHEAT.pdf |
+| Wheat flour (Codex): bran and germ partly removed; moisture maximum 15.5%; Annex (particle size): 98% or more passes a 212 micron sieve; wholemeal not covered | CXS 152-1985 — https://www.fao.org/input/download/standards/50/CXS_152e.pdf |
+| US flour: made by grinding and bolting (sifting) cleaned wheat; not less than 98% passes a 212 µm (No. 70) cloth | 21 CFR 137.105 — https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-137/section-137.105 |
+| Before milling the grain is cleaned and its moisture increased, to separate bran and germ from the endosperm; roller milling developed to separate endosperm from bran; extraction rate depends on the mill; mill feed about 25–30% | FAO INPhO, Wheat post-harvest operations — https://www.fao.org/fileadmin/user_upload/inpho/docs/Post_Harvest_Compendium_-_WHEAT.pdf |
 | Extraction classes (classic 1953 table): wholemeal 100% (94–100), medium 85%, white low-extraction 72% (less than 80) | FAO Food composition tables for international use — https://www.fao.org/4/x5557e/x5557e0g.htm |
-| A little less than 20% of world coffee goes into soluble coffee (2001); liquid and powder forms | FAO/Royal Project round-table, Viani — https://www.fao.org/4/x6938e/x6938e08.htm |
+| A little less than 20% of world coffee goes into soluble coffee (paper of 2000–2001); liquid and powder forms | FAO/Royal Project round-table, Viani — https://www.fao.org/4/x6938e/x6938e08.htm |
 
 ## Already used elsewhere on the site
 
@@ -86,6 +86,6 @@ See `sources.html` (EFSA additives, EU food information law, UK FSA, WHO healthy
 
 ## To verify before use (not yet checked)
 
-- Wheat conditioning/tempering (water, resting time), break vs reduction rolls, sifting stages: no reachable official source (K-State Extension MF3076 and the Canadian Grain Commission are likely ones). The flour page has no conditioning step until one is verified.
+- Wheat conditioning figures (how much water, resting time), break vs reduction rolls, sifting stages: no reachable official source (K-State Extension MF3076 and the Canadian Grain Commission are likely ones). The flour page describes conditioning without numbers (FAO INPhO).
 - Instant coffee: roasting, extraction temperatures, concentration, aroma recovery — no reachable official source (EU coffee-extract Directive 1999/4/EC on eur-lex is the best candidate). The coffee page describes these steps without numbers.
 - Industrial yogurt heating (often quoted as 90–95 °C) and industrial churning figures: not found; the pages use FAO small-scale figures and say so.
