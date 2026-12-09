@@ -55,6 +55,9 @@ STYLE = """
 .nova li{margin:0;background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:12px;padding:10px 12px;font-size:14.5px}
 .nova b{display:block}
 .src{font-size:14.5px}
+.vote{background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:16px;padding:14px 18px;margin:22px 0}
+.vote h2{margin-top:0}
+.pill{display:inline-block;background:var(--accent,#D9481C);color:#fff !important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
 @media (max-width:620px){.pl-pair{grid-template-columns:1fr}.pl-or{justify-self:center}}
 @media (prefers-reduced-motion:reduce){.pl-pick{transition:none}}
 """
@@ -79,6 +82,8 @@ UI = {
         "nova_note": "NOVA describes processing, not nutrition: two foods in the same group can be very different, and the game doesn't say any food is good or bad. Read more in the <a href=\"../articles/nova-food-processing-levels.html\">NOVA article</a>.",
         "sources_h": "Source",
         "sources_note": "The groups come from the NOVA classification as described in this report. FAO notes that publishing it is not a validation of NOVA.",
+        "vote_h": "What should we decode next?", "vote_text": "Tell us which product, label word or additive you'd like explained next. The form opens on another site.",
+        "vote_btn": "Suggest a product", "new_tab": "(opens in a new tab)",
         "guide": md.UI["en"]["guide"], "back": "← All free resources",
     },
     "fr": {
@@ -100,6 +105,8 @@ UI = {
         "nova_note": "NOVA décrit la transformation, pas la valeur nutritionnelle : deux aliments du même groupe peuvent être très différents, et le jeu ne dit d’aucun aliment qu’il est bon ou mauvais. Pour aller plus loin, lisez l’<a href=\"../articles/nova-food-processing-levels.html\">article sur NOVA</a>.",
         "sources_h": "Source",
         "sources_note": "Les groupes viennent de la classification NOVA telle que décrite dans ce rapport (en anglais). La FAO précise que sa publication ne vaut pas validation de NOVA.",
+        "vote_h": "Que décoder ensuite ?", "vote_text": "Dites-nous quel produit, quel mot d’étiquette ou quel additif vous aimeriez voir expliqué. Le formulaire s’ouvre sur un autre site.",
+        "vote_btn": "Proposer un produit", "new_tab": "(s’ouvre dans un nouvel onglet)",
         "guide": md.UI["fr"]["guide"], "back": "← Toutes les ressources gratuites",
     },
     "ar": {
@@ -121,6 +128,8 @@ UI = {
         "nova_note": "يصف نظام NOVA المعالجة لا القيمة الغذائية: فقد يختلف غذاءان من المجموعة نفسها اختلافًا كبيرًا، ولا تقول اللعبة إن أي غذاء جيد أو سيئ. اقرأ المزيد في <a href=\"../articles/nova-food-processing-levels.html\">مقال NOVA</a>.",
         "sources_h": "المصدر",
         "sources_note": "المجموعات مأخوذة من تصنيف NOVA كما يصفه هذا التقرير (بالإنجليزية). وتوضّح الفاو أن نشره لا يعني المصادقة على صحة نظام NOVA.",
+        "vote_h": "ماذا نفكّك بعد ذلك؟", "vote_text": "أخبرنا بالمنتج أو كلمة الملصق أو الإضافة التي تودّ أن نشرحها بعد ذلك. تُفتح الاستمارة في موقع آخر.",
+        "vote_btn": "اقترح منتجًا", "new_tab": "(يُفتح في علامة تبويب جديدة)",
         "guide": md.UI["ar"]["guide"], "back": "→ كل الموارد المجانية",
     },
 }
@@ -169,7 +178,25 @@ def link_labels(lang: str) -> dict:
     return labels
 
 
-def page(lang: str = "en", items: list | None = None) -> str:
+def check_vote_url(url: str) -> None:
+    if url and not url.startswith("https://"):
+        raise ValueError(f"VOTE_FORM_URL must be empty or an https link, not {url!r}")
+
+
+def vote_block(lang: str, url: str | None = None) -> str:
+    """"What should we decode next?": a plain link to the owner's form (no embed, no third-party script).
+    Empty when there is no form URL (game_data.VOTE_FORM_URL), so the page shows nothing."""
+    url = VOTE_FORM_URL if url is None else url
+    if not url:
+        return ""
+    check_vote_url(url)
+    T = UI[lang]
+    return (f'<section class="vote"><h2>{E(T["vote_h"])}</h2><p>{E(T["vote_text"])}</p>'
+            f'<a class="pill" href="{E(url)}" target="_blank" rel="noopener">{E(T["vote_btn"])} '
+            f'<span class="sd-sr-only">{E(T["new_tab"])}</span></a></section>\n')
+
+
+def page(lang: str = "en", items: list | None = None, vote_url: str | None = None) -> str:
     T = UI[lang]
     items = items or localized(lang)
     labels = link_labels(lang)
@@ -197,7 +224,7 @@ def page(lang: str = "en", items: list | None = None) -> str:
 <p class="lead">{E(T['lead'])}</p>
 <div id="pl-app" hidden aria-live="polite" data-no-toc></div>
 <script type="application/json" id="pl-data">{blob}</script>
-<h2 id="pl-all-h">{E(T['all_h'])}</h2>
+{vote_block(lang, vote_url)}<h2 id="pl-all-h">{E(T['all_h'])}</h2>
 <p id="pl-all-note" class="note">{E(T['all_note'])}</p>
 <ol id="pl-all" class="pl-list">{''.join(rows)}</ol>
 <h2>{E(T['nova_h'])}</h2>
@@ -213,6 +240,7 @@ def page(lang: str = "en", items: list | None = None) -> str:
 
 
 def check() -> None:
+    check_vote_url(VOTE_FORM_URL)
     for r in ROUNDS:
         for link in r["links"]:
             if not (ROOT / f"{link}.html").exists():

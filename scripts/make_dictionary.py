@@ -70,6 +70,8 @@ STYLE = """
 .pill.ghost{background:transparent;color:var(--ink,#13321F) !important;border:2px solid var(--line,#E2DCCF)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
 .appears{font-weight:700}
+.vote{background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:16px;padding:14px 18px;margin:22px 0}
+.vote h2{margin-top:0}
 .seen{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:14px;padding:14px 16px;margin:12px 0 22px}
 .seen p{margin:0;flex:1 1 220px}
 @media (prefers-reduced-motion:reduce){.dt{transition:none}.dt:hover,.dt:focus-visible{transform:none}}
@@ -282,6 +284,11 @@ def card(t: dict, lang: str, href: str, reveal: bool = True) -> str:
             f'<b>{E(t["term"])}</b><span class="d">{E(t["short"])}</span></a>')
 
 
+def _vote(lang: str, vote_url: str | None) -> str:
+    import make_play  # imported here: make_play imports this module
+    return make_play.vote_block(lang, vote_url)
+
+
 def appears_in(slug: str, lang: str = "en") -> list[tuple[str, str]]:
     """How It's Made pages whose steps use this term: [(product name in `lang`, relative link)]."""
     import importlib.util
@@ -292,7 +299,7 @@ def appears_in(slug: str, lang: str = "en") -> list[tuple[str, str]]:
             if any(slug in s.get("terms", []) for s in p["steps"])]
 
 
-def term_page(t: dict, lang: str = "en", items: dict | None = None) -> str:
+def term_page(t: dict, lang: str = "en", items: dict | None = None, vote_url: str | None = None) -> str:
     T = UI[lang]
     items = items or BY_SLUG
     slug = t["slug"]
@@ -333,7 +340,7 @@ def term_page(t: dict, lang: str = "en", items: dict | None = None) -> str:
 <h2>{T['sources_h']}</h2>
 <p class="note">{T['sources_note']}</p>
 <ol class="src">{sources}</ol>
-<div class="note" style="margin-top:22px">{T['guide'].format(guide=E(GUIDE.format(slug=_utm(slug, lang))))}</div>
+{_vote(lang, vote_url)}<div class="note" style="margin-top:22px">{T['guide'].format(guide=E(GUIDE.format(slug=_utm(slug, lang))))}</div>
 <p><a class="back" href="index.html">{T['back']}</a> · <a class="back" href="../decoder/">{T['decoder']}</a></p>
 """ + foot(lang)
 

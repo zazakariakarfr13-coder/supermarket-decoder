@@ -118,3 +118,29 @@ class PlayPageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VoteBlockTests(unittest.TestCase):
+    """Plan Task 10: the vote block shows only when VOTE_FORM_URL is set, as a plain link (no third-party script)."""
+    URL = "https://forms.example.org/decode-next"
+
+    def test_hidden_without_a_form_url(self):
+        import make_dictionary as md
+        self.assertNotIn('class="vote"', mp.page("en", vote_url=""))
+        self.assertNotIn('class="vote"', md.term_page(md.BY_SLUG["uht"], "en", vote_url=""))
+        self.assertEqual(mp.vote_block("ar", ""), "")
+
+    def test_shown_with_a_form_url_on_play_and_term_pages(self):
+        import make_dictionary as md
+        for html_ in (mp.page("en", vote_url=self.URL), md.term_page(md.BY_SLUG["uht"], "en", vote_url=self.URL)):
+            self.assertIn('class="vote"', html_)
+            self.assertIn(f'href="{self.URL}" target="_blank" rel="noopener"', html_)
+            self.assertNotIn("<iframe", html_)
+        fr = mp.vote_block("fr", self.URL)
+        self.assertIn(mp.UI["fr"]["vote_h"], fr)
+
+    def test_only_https_links(self):
+        with self.assertRaisesRegex(ValueError, "VOTE_FORM_URL"):
+            mp.check_vote_url("http://forms.example.org/x")
+        mp.check_vote_url("")
+        mp.check_vote_url(self.URL)
