@@ -180,6 +180,18 @@
    "k": "Activité de l’eau (aw) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Activité de l’eau (aw) Une mesure de la part de l’eau d’un aliment qui reste libre et utilisable par les germes. C’est l’un des principaux moyens de conserver un aliment sans…"
   },
   {
+   "u": "fr/dictionary/flour-treatment-agents.html",
+   "t": "Agents de traitement de la farine",
+   "g": "Dictionnaire de l’usine",
+   "k": "Agents de traitement de la farine : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Agents de traitement de la farine De petites quantités de substances ajoutées à la farine pour changer le comportement de la pâte. Les boulangeries veulent une pâte qui se comporte pareil…"
+  },
+  {
+   "u": "fr/dictionary/churning.html",
+   "t": "Barattage",
+   "g": "Dictionnaire de l’usine",
+   "k": "Barattage : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Barattage Battre la crème jusqu’à ce que sa matière grasse s’agglomère en beurre et que le babeurre liquide s’écoule. C’est l’étape qui transforme la crème en…"
+  },
+  {
    "u": "fr/dictionary/blanching.html",
    "t": "Blanchiment",
    "g": "Dictionnaire de l’usine",
@@ -190,6 +202,12 @@
    "t": "Concentration (évaporation)",
    "g": "Dictionnaire de l’usine",
    "k": "Concentration (évaporation) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Concentration (évaporation) Retirer une partie de l’eau d’un liquide pour le rendre plus épais et moins volumineux. Moins d’eau, c’est moins de poids à transporter et à stocker. Pour…"
+  },
+  {
+   "u": "fr/dictionary/tempering.html",
+   "t": "Conditionnement (mouillage) du blé",
+   "g": "Dictionnaire de l’usine",
+   "k": "Conditionnement (mouillage) du blé : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Conditionnement (mouillage) du blé Ajouter de l’eau au blé propre et le laisser reposer avant la mouture, pour que le son et la partie farineuse se séparent bien. L’eau ramollit l’intérieur…"
   },
   {
    "u": "fr/dictionary/aseptic-filling.html",
@@ -214,6 +232,12 @@
    "t": "Durée de conservation (DLC et DDM)",
    "g": "Dictionnaire de l’usine",
    "k": "Durée de conservation (DLC et DDM) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Durée de conservation (DLC et DDM) Combien de temps un aliment reste sûr et à son meilleur, indiqué sur l’emballage par une date. Elle indique aux magasins et aux clients quand vendre,…"
+  },
+  {
+   "u": "fr/dictionary/extraction.html",
+   "t": "Extraction (à l’eau)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Extraction (à l’eau) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Extraction (à l’eau) Faire passer dans de l’eau chaude le goût et la couleur d’une plante, comme le café torréfié. C’est la première étape du café soluble et d’autres extraits…"
   },
   {
    "u": "fr/dictionary/extrusion.html",
@@ -252,16 +276,34 @@
    "k": "Hydrogénation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Hydrogénation Ajouter de l’hydrogène à une huile liquide pour la rendre plus solide. Les graisses solides se tartinent, se travaillent en pâtisserie et restent fermes à…"
   },
   {
+   "u": "fr/dictionary/incubation.html",
+   "t": "Incubation",
+   "g": "Dictionnaire de l’usine",
+   "k": "Incubation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Incubation Garder un aliment au chaud pendant des heures pour que les bactéries ajoutées se développent et le fassent fermenter. La bonne chaleur et la bonne durée…"
+  },
+  {
    "u": "fr/dictionary/freeze-drying.html",
    "t": "Lyophilisation",
    "g": "Dictionnaire de l’usine",
    "k": "Lyophilisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Lyophilisation Congeler un aliment, puis retirer sa glace sous forme de vapeur sous vide. Elle retire l’eau sans forte chaleur, donc elle préserve mieux l’arôme, la…"
   },
   {
+   "u": "fr/dictionary/roller-milling.html",
+   "t": "Mouture sur cylindres",
+   "g": "Dictionnaire de l’usine",
+   "k": "Mouture sur cylindres : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Mouture sur cylindres Moudre le grain étape par étape entre des paires de cylindres d’acier, et le tamiser après chaque passage. Un guide de la FAO indique que la mouture sur…"
+  },
+  {
    "u": "fr/dictionary/pasteurisation.html",
    "t": "Pasteurisation",
    "g": "Dictionnaire de l’usine",
    "k": "Pasteurisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Pasteurisation Chauffer un aliment juste assez pour tuer les germes qui rendent malade, puis le refroidir rapidement. Elle rend l’aliment sûr à boire sans le cuire…"
+  },
+  {
+   "u": "fr/dictionary/standardisation.html",
+   "t": "Standardisation (taux de matière grasse)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Standardisation (taux de matière grasse) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Standardisation (taux de matière grasse) Remettre de la crème dans le lait écrémé pour que chaque lot ait exactement le taux de matière grasse de l’étiquette. Le lait des fermes varie d’une vache…"
   },
   {
    "u": "fr/dictionary/sterilisation.html",
@@ -282,10 +324,22 @@
    "k": "Séchage par atomisation : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Séchage par atomisation Pulvériser un liquide en fine brume dans de l’air chaud pour qu’il sèche en poudre en quelques secondes. Il transforme un liquide en une poudre légère,…"
   },
   {
+   "u": "fr/dictionary/extraction-rate.html",
+   "t": "Taux d’extraction (farine)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Taux d’extraction (farine) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Taux d’extraction (farine) La part du grain, en pourcentage, qui devient de la farine. Il indique aux boulangers et aux acheteurs quelle part du grain se trouve dans la farine, et…"
+  },
+  {
    "u": "fr/dictionary/uht.html",
    "t": "UHT (ultra-haute température)",
    "g": "Dictionnaire de l’usine",
    "k": "UHT (ultra-haute température) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder UHT (ultra-haute température) Chauffer un liquide bien au-delà de l’ébullition pendant quelques secondes pour qu’il se garde des mois hors du réfrigérateur. Associée à un…"
+  },
+  {
+   "u": "fr/dictionary/centrifugal-separation.html",
+   "t": "Écrémage centrifuge (écrémeuse)",
+   "g": "Dictionnaire de l’usine",
+   "k": "Écrémage centrifuge (écrémeuse) : ce que ça veut dire dans l’industrie alimentaire | Supermarket Decoder Écrémage centrifuge (écrémeuse) Faire tourner le lait très vite pour que la crème, qui contient la matière grasse, se sépare du lait écrémé. C’est le moyen le plus rapide de retirer la…"
   },
   {
    "u": "fr/dictionary/emulsification.html",

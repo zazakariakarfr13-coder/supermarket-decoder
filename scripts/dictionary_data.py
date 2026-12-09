@@ -59,6 +59,26 @@ S_VT_AW = ("Virginia Cooperative Extension: Water activity of foods (FST-485)", 
 S_FSA_DATES = ("UK Food Standards Agency: Best before and use-by dates",
                "https://www.food.gov.uk/safety-hygiene/best-before-and-use-by-dates")
 
+# Shared with How It's Made (scripts/howitsmade_data.py imports these).
+S_FAO_T9 = ("FAO Small-Scale Dairy Farming Manual, Technology Unit 9: Milk treatment (includes how large plants work)",
+            "https://www.fao.org/4/t1265e/t1265e11.htm")
+S_FAO_SSFP9 = ("FAO: Small-scale food processing, chapter 9: milk and dairy products",
+               "https://www.fao.org/4/x5434e/x5434e0d.htm")
+S_FAO_VILLAGE = ("FAO: Village milk processing (cream, butter and yoghurt)", "https://www.fao.org/4/T0045E/T0045E04.htm")
+S_FAO_T10 = ("FAO Small-Scale Dairy Farming Manual, Technology Unit 10.2: Butter", "https://www.fao.org/4/t1265e/t1265e13.htm")
+S_CODEX_FLOUR = ("Codex Alimentarius: Standard for Wheat Flour (CXS 152-1985)",
+                 "https://www.fao.org/input/download/standards/50/CXS_152e.pdf")
+S_FAO_WHEAT = ("FAO INPhO: Wheat, post-harvest operations (milling)",
+               "https://www.fao.org/fileadmin/user_upload/inpho/docs/Post_Harvest_Compendium_-_WHEAT.pdf")
+S_FAO_EXTRACT = ("FAO: Food composition tables for international use, flour extraction rates (classic table, 1953)",
+                 "https://www.fao.org/4/x5557e/x5557e0g.htm")
+S_KSU_TEMPER = ("Kansas State University Extension: Wheat tempering, mixer alternatives (MF3076, 2013)",
+                "https://bookstore.ksre.ksu.edu/pubs/mf3076.pdf")
+S_CGC_MILL = ("Canadian Grain Commission: Milling for quality evaluation of new wheat lines (laboratory mill)",
+              "https://www.canada.ca/en/grain-commission/services/science/research-papers-reports/milling-evaluation-new-wheat-lines.html")
+S_EU_COFFEE = ("EU Directive 1999/4/EC on coffee extracts and chicory extracts, Annex (definitions)",
+               "https://legislation.gov.uk/eudr/1999/4/annex/data.htm")
+
 TERMS = [
     # ---------------- Heat treatments ----------------
     dict(
@@ -130,7 +150,7 @@ TERMS = [
         changes="Homogenised milk looks whiter and feels creamier, with no cream line on top. It's a mechanical step: nothing is added.",
         where=["Most supermarket milk", "Cream and yogurt", "Ice cream mix", "Plant drinks"],
         label=["homogenised", "homogenized"],
-        related=["emulsification", "pasteurisation", "htst"],
+        related=["emulsification", "pasteurisation", "htst", "centrifugal-separation"],
         sources=[S_GUELPH_HOMOG, S_BRIT_HOMOG],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
@@ -142,7 +162,7 @@ TERMS = [
         changes="It creates the smooth, creamy texture of many products. Emulsifiers can be natural ingredients like egg yolk, or additives like lecithin (E322) or mono- and diglycerides (E471).",
         where=["Mayonnaise and dressings", "Margarine and spreads", "Chocolate", "Ice cream and packaged bread"],
         label=["emulsifier", "lecithin", "E322", "E471"],
-        related=["homogenisation", "hydrogenation"],
+        related=["homogenisation", "hydrogenation", "churning"],
         sources=[S_EFSA_ADD, S_GUELPH_HOMOG],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
@@ -203,7 +223,7 @@ TERMS = [
         changes="Some fresh aroma is lost during evaporation; juice makers often collect it and add it back. Juice made this way is labelled \"from concentrate\".",
         where=["Juice \"from concentrate\"", "Tomato paste and purée", "Condensed and evaporated milk", "Fruit syrups"],
         label=["from concentrate", "concentrated", "evaporated"],
-        related=["brix", "spray-drying", "water-activity"],
+        related=["brix", "spray-drying", "water-activity", "extraction"],
         sources=[S_FAO_DRY, S_CODEX_JUICE, S_EU_JUICE],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
@@ -216,7 +236,7 @@ TERMS = [
         changes="Milk becomes yogurt or cheese, dough rises into bread, cabbage becomes sauerkraut. Fermented foods taste sour, tangy or deep compared with the original.",
         where=["Yogurt, kefir and cheese", "Bread and sourdough", "Soy sauce, vinegar and pickles", "Salami and fermented drinks"],
         label=["fermented", "cultured", "live cultures"],
-        related=["lactic-cultures"],
+        related=["lactic-cultures", "incubation"],
         sources=[S_MB_FERM],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
@@ -228,7 +248,7 @@ TERMS = [
         changes="The acid makes the food thicker and tangier and helps it keep. In some yogurts the bacteria are still alive when you eat them; others are heated after fermenting.",
         where=["Yogurt and fermented milks", "Cheese and sour cream", "Some pickles and sourdough"],
         label=["live cultures", "lactic ferments", "cultures"],
-        related=["fermentation", "pasteurisation"],
+        related=["fermentation", "pasteurisation", "incubation"],
         sources=[S_MB_FERM],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
     ),
@@ -305,6 +325,115 @@ TERMS = [
         related=["modified-atmosphere-packaging", "water-activity", "pasteurisation"],
         sources=[S_FSA_DATES],
         episode="",  # reel URL ("Seen in the factory"); empty until the owner sends one
+    ),
+    # ---------------- Added for How It's Made (2026-12-09) ----------------
+    dict(
+        slug="centrifugal-separation", term="Centrifugal separation (separator)", family="structure",
+        short="Spinning milk very fast so the cream, which holds the fat, comes away from the skim milk.",
+        what="Milk flows into a bowl that spins very fast. The spinning pulls the heavier skim milk and the lighter cream apart, and each leaves through its own pipe. Some separators also throw out dirt. An FAO guide says a small hand separator treats 60 to 200 litres of milk an hour; factory machines are much bigger.",
+        why="It is the fastest way to take the cream off milk: to make cream and butter, and to set the fat level of every kind of milk.",
+        changes="Nothing is added or heated; the fat is only moved. Cream can have 35 to 70% fat, while skim milk has less than 0.1%.",
+        where=["Skimmed and semi-skimmed milk", "Cream", "Butter", "Low-fat yogurt and cheese"],
+        label=["skimmed", "semi-skimmed", "cream"],
+        related=["standardisation", "homogenisation", "churning"],
+        sources=[S_FAO_T9],
+        episode="",
+    ),
+    dict(
+        slug="standardisation", term="Standardisation (fat level)", family="measures",
+        short="Mixing cream back into skim milk so every batch has exactly the fat level on the label.",
+        what="After a separator splits milk into cream and skim milk, part of the cream is added back into the skim milk flow until the fat level is right. The rest of the cream is used for other products. An FAO guide gives whole milk 3 to 5% fat, low-fat milk 1.5 to 1.8% and skim milk less than 0.1%.",
+        why="Milk from farms changes from cow to cow and season to season. Standardising gives the same product every time and matches the fat figure printed on the pack.",
+        changes="The milk keeps the same taste every day. Only the fat level changes; whole, low-fat and skim milk come from the same raw milk.",
+        where=["Whole, semi-skimmed and skimmed milk", "Milk for yogurt and cheese", "Cream with a set fat level"],
+        label=["whole milk", "semi-skimmed", "skimmed", "fat %"],
+        related=["centrifugal-separation", "homogenisation", "pasteurisation"],
+        sources=[S_FAO_T9],
+        episode="",
+    ),
+    dict(
+        slug="churning", term="Churning", family="structure",
+        short="Beating cream until its fat clumps together into butter and the liquid buttermilk runs off.",
+        what="Cream is fat drops spread in water. In a churn the cream is beaten or tumbled, which breaks this emulsion: the fat drops stick together into butter grains and a thin liquid, buttermilk, separates. In a small-scale FAO guide, churning takes 15 to 60 minutes and 1 l of cream gives about 300 to 400 g of butter.",
+        why="It is the step that turns cream into butter. The grains are then washed, salted or not, and worked into a smooth block.",
+        changes="Cream (fat in water) becomes butter (water in fat). The buttermilk takes away most of the water and milk sugar.",
+        where=["Butter", "Buttermilk"],
+        label=["butter", "churned", "buttermilk"],
+        related=["emulsification", "centrifugal-separation", "lactic-cultures"],
+        sources=[S_FAO_T10, S_FAO_SSFP9],
+        episode="",
+    ),
+    dict(
+        slug="incubation", term="Incubation", family="living",
+        short="Keeping a food warm for hours so the added bacteria can grow and ferment it.",
+        what="Milk with starter culture added is held at the temperature where the bacteria grow best, until it is sour and thick enough. An FAO guide for village dairies incubates yogurt between 42 and 45 °C for 2 to 5 hours. Then the yogurt is cooled to slow the bacteria down.",
+        why="The right warmth and time give the same sourness and texture in every batch.",
+        changes="The bacteria turn milk sugar into lactic acid, so the milk thickens and turns tangy.",
+        where=["Yogurt", "Fermented milks", "Sour cream"],
+        label=["fermented", "live cultures"],
+        related=["fermentation", "lactic-cultures"],
+        sources=[S_FAO_VILLAGE, S_FAO_SSFP9],
+        episode="",
+    ),
+    dict(
+        slug="tempering", term="Conditioning (tempering) of wheat", family="structure",
+        short="Adding water to clean wheat and letting it rest before milling, so the bran and the flour part separate well.",
+        what="A mixer adds a measured amount of water to the grain; a Kansas State University guide says mixers can add 5 to 7% water in one go. The wheat then rests in bins while the water soaks in. The Canadian Grain Commission's test mill rests it for at least 18 hours, aiming for 16.4% moisture in hard bread wheat and 14.5% in soft white wheat.",
+        why="The water softens the white inside of the grain and toughens the bran. The bran then comes off in large flakes, and the rollers use less power.",
+        changes="Flour gets fewer bran specks, a lighter colour and a lower ash content. Harder, higher-protein or colder wheat needs longer to condition.",
+        where=["White and brown flour", "Semolina"],
+        label=["wheat flour"],
+        related=["roller-milling", "extraction-rate"],
+        sources=[S_KSU_TEMPER, S_CGC_MILL],
+        episode="",
+    ),
+    dict(
+        slug="roller-milling", term="Roller milling", family="structure",
+        short="Grinding grain step by step between pairs of steel rollers and sifting it after each pass.",
+        what="Grooved (corrugated) break rolls open the grain and scrape the white inside off the bran. Sifters sort the pieces by size after each pass. Smooth reduction rolls then grind the clean pieces into fine flour. The Canadian Grain Commission's test mill uses 3 break and 3 reduction passages.",
+        why="An FAO guide says roller milling was developed to separate the white inside of the grain from the bran as cleanly as possible.",
+        changes="White flour is mostly the white inside (endosperm). Wholemeal flour puts the bran and germ back, or keeps them.",
+        where=["White flour", "Semolina", "Bran and wheat germ"],
+        label=["wheat flour", "plain flour", "wholemeal"],
+        related=["tempering", "extraction-rate"],
+        sources=[S_CGC_MILL, S_FAO_WHEAT, S_KSU_TEMPER],
+        episode="",
+    ),
+    dict(
+        slug="extraction-rate", term="Extraction rate (flour)", family="measures",
+        short="The share of the grain, in percent, that ends up as flour.",
+        what="A mill weighs the flour it gets from a known weight of clean wheat. An FAO guide says industrial milling generally gives 72 to 74% flour; whole-wheat flour can reach 90%, and milling the whole grain 99% or more. A classic FAO table puts wholemeal at about 100% and white flour at less than 80%.",
+        why="It tells bakers and buyers how much of the grain is in the flour, and so how white or brown it is.",
+        changes="A lower extraction rate means whiter flour with less bran and germ. The rest, called mill feed (about 25 to 30% in white flour milling), goes mostly to animal feed.",
+        where=["White flour", "Wholemeal and brown flour", "Bran"],
+        label=["wholemeal", "whole wheat", "white flour"],
+        related=["roller-milling", "tempering"],
+        sources=[S_FAO_WHEAT, S_FAO_EXTRACT, S_CGC_MILL],
+        episode="",
+    ),
+    dict(
+        slug="flour-treatment-agents", term="Flour treatment agents", family="structure",
+        short="Small amounts of substances added to flour to change how its dough behaves.",
+        what="They are mixed into flour at the mill. The Codex wheat flour standard lists them with maximum levels, for example ascorbic acid (vitamin C) up to 300 mg/kg and L-cysteine up to 90 mg/kg. It also lists enzymes, and optional ingredients such as malt and vital wheat gluten.",
+        why="Bakeries want dough that behaves the same every day: rising well, stretching or staying soft, depending on the product.",
+        changes="They change the strength or softness of the dough and the volume of the bread. Which ones are allowed differs between countries.",
+        where=["Bread flour", "Flour for industrial bread and biscuits"],
+        label=["flour treatment agent", "ascorbic acid", "enzymes", "wheat gluten"],
+        related=["roller-milling", "extraction-rate"],
+        sources=[S_CODEX_FLOUR],
+        episode="",
+    ),
+    dict(
+        slug="extraction", term="Extraction (with water)", family="drying",
+        short="Dissolving the flavour and colour out of a plant, such as roasted coffee, into hot water.",
+        what="Ground roasted coffee is brewed with hot water in large vessels, and the strong liquid is drawn off. The used grounds are then separated. EU rules for coffee extract say water must be the only liquid used, and no acid or base may be added to break the coffee down.",
+        why="It is the first step of instant coffee and other extracts: everything that can dissolve goes into the water, ready to be concentrated and dried.",
+        changes="The extract carries the parts of the coffee that dissolve, plus its aroma and coffee oils. EU rules set dried coffee extract at no less than 95% coffee solids.",
+        where=["Instant coffee", "Liquid coffee and coffee concentrates", "Tea and herbal extracts"],
+        label=["coffee extract", "instant coffee", "soluble coffee"],
+        related=["concentration", "spray-drying", "freeze-drying"],
+        sources=[S_EU_COFFEE],
+        episode="",
     ),
 ]
 

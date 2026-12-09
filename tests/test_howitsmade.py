@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from dictionary_data import BY_SLUG as TERMS_BY_SLUG  # noqa: E402
-from howitsmade_data import BY_SLUG, PROCESSES  # noqa: E402
+from howitsmade_data import BY_SLUG, PROCESSES, links  # noqa: E402
 
 # E-codes like E471 are names, not figures; everything else that looks like a number must be verified.
 NUM = re.compile(r"(?<![A-Za-z\d.,])\d+(?:[.,]\d+)?")
@@ -20,6 +20,8 @@ def texts(p):
     for i, s in enumerate(p["steps"]):
         yield f"steps[{i}].name", s["name"]
         yield f"steps[{i}].text", s["text"]
+        if s.get("label"):
+            yield f"steps[{i}].label", s["label"]
     for i, (label, _) in enumerate(p.get("variants", [])):
         yield f"variants[{i}]", label
 
@@ -69,7 +71,7 @@ class HowItsMadeDataTests(unittest.TestCase):
                 for n in NUM.findall(text):
                     self.assertIn(n, verified, f"{p['slug']}.{where}: {n}")
             for s in p["steps"]:
-                if NUM.search(s["text"]):
+                if NUM.search(s["text"] + s.get("label", "")):
                     self.assertIsNotNone(s.get("numbers_source"), f"{p['slug']}: step '{s['name']}' has a number but no numbers_source")
 
     def test_each_number_is_in_a_verified_row_for_its_own_source(self):
@@ -86,11 +88,36 @@ class HowItsMadeDataTests(unittest.TestCase):
                 if s.get("numbers_source") is None:
                     continue
                 rows = rows_for([p["sources"][s["numbers_source"]][1]])
-                for n in NUM.findall(s["text"]):
+                for n in NUM.findall(s["text"] + " " + s.get("label", "")):
                     self.assertTrue(any(n in NUM.findall(r) for r in rows), f"{p['slug']}: {s['name']}: {n}")
             for f in TEXT_FIELDS:
                 for n in NUM.findall(p[f]):
                     self.assertTrue(any(n in NUM.findall(r) for r in rows_for(all_urls)), f"{p['slug']}.{f}: {n}")
+
+    def test_detailed_enough(self):
+        # Owner, 2026-12-09: the pages were "not detailed enough". Each process walks through every main step.
+        for p in PROCESSES:
+            self.assertGreaterEqual(len(p["steps"]), 8, p["slug"])
+            self.assertTrue(any(s.get("label") for s in p["steps"]), f"{p['slug']}: no 'On the label' line")
+
+    def test_hard_words_link_to_the_dictionary(self):
+        for p in PROCESSES:
+            self.assertTrue(set(links(p["intro"])) <= set(TERMS_BY_SLUG), p["slug"])
+            for s in p["steps"]:
+                for t in links(s["text"]) + links(s.get("label", "")):
+                    self.assertIn(t, TERMS_BY_SLUG, f"{p['slug']}: {s['name']} -> {t}")
+                self.assertEqual(s["terms"], list(dict.fromkeys(links(s["text"]) + links(s.get("label", "")))))
+        # Words that are explained in the Dictionary must be linked wherever they appear in a step.
+        watched = {"homogenis": "homogenisation", "pasteuris": "pasteurisation", "UHT": "uht", "churn": "churning",
+                   "incubation": "incubation", "extraction rate": "extraction-rate", "separator": "centrifugal-separation",
+                   "standardisation": "standardisation", "tempering": "tempering", "roller milling": "roller-milling",
+                   "spray-drying": "spray-drying", "freeze-drying": "freeze-drying", "starter culture": "lactic-cultures",
+                   "emulsion": "emulsification", "treatment agent": "flour-treatment-agents", "fermentation": "fermentation"}
+        for p in PROCESSES:
+            for s in p["steps"]:
+                for word, slug in watched.items():
+                    if word.lower() in s["text"].lower():
+                        self.assertIn(slug, s["terms"], f"{p['slug']}: '{s['name']}' mentions {word!r} without a link")
 
     def test_neutral_voice(self):
         bad = (" i ", " my ", " we ", "internship", "toxic", "poison", "junk", "chemicals", "avoid", "dangerous", "unhealthy")
@@ -115,7 +142,8 @@ import make_howitsmade as mh  # noqa: E402
 def mirror():
     """English text copied as a stand-in translation (passes the number guard)."""
     return {p["slug"]: dict({f: p[f] for f in mh.TEXT_FIELDS},
-                            steps=[dict(name=s["name"], text=s["text"]) for s in p["steps"]],
+                            steps=[dict(name=s["name"], text=s["text"], **({"label": s["label"]} if s.get("label") else {}))
+                                   for s in p["steps"]],
                             variants=[label for label, _ in p.get("variants", [])])
             for p in copy.deepcopy(PROCESSES)}
 
@@ -128,6 +156,20 @@ class HowItsMadePageTests(unittest.TestCase):
             self.assertEqual(site.apply(mh.process_page(p, "en"), path), (ROOT / path).read_text(encoding="utf-8"), path)
         self.assertEqual(site.apply(mh.index_page("en"), "how-its-made/index.html"),
                          (ROOT / "how-its-made/index.html").read_text(encoding="utf-8"))
+
+    def test_inline_dictionary_links_and_label_line(self):
+        page = mh.process_page(BY_SLUG["milk"], "en")
+        self.assertIn('<a class="dl" href="../dictionary/centrifugal-separation.html">separator</a>', page)
+        self.assertIn('class="hm-label"', page)
+        self.assertNotIn("](", page)  # no raw link markup left
+        for p in PROCESSES:
+            self.assertNotIn("](", mh._desc(p))
+
+    def test_translation_must_keep_links(self):
+        tr = mirror()
+        tr["milk"]["steps"][3]["text"] = tr["milk"]["steps"][3]["text"].replace("(centrifugal-separation)", "(churning)")
+        with self.assertRaisesRegex(ValueError, "Dictionary links differ"):
+            mh.localized("fr", tr)
 
     def test_steps_are_an_ordered_list_with_term_chips(self):
         page = mh.process_page(BY_SLUG["milk"], "en")
@@ -161,7 +203,7 @@ class HowItsMadePageTests(unittest.TestCase):
 
     def test_number_change_fails(self):
         tr = mirror()
-        tr["milk"]["steps"][4]["text"] = tr["milk"]["steps"][4]["text"].replace("72 °C", "75 °C")
+        tr["milk"]["steps"][6]["text"] = tr["milk"]["steps"][6]["text"].replace("72 °C", "75 °C")
         with self.assertRaisesRegex(ValueError, "numbers differ"):
             mh.localized("fr", tr)
 

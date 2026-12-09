@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_dictionary as md  # noqa: E402
-from howitsmade_data import BY_SLUG, PROCESSES  # noqa: E402
+from howitsmade_data import BY_SLUG, LINK, PROCESSES, links, plain  # noqa: E402
 
 ROOT = md.ROOT
 PREFIX = md.PREFIX
@@ -40,6 +40,10 @@ STYLE = """
 .hm-step:last-child::after{display:none}
 .hm-step h3{margin:7px 0 4px;font-size:19px;line-height:1.3}
 .hm-step p{margin:0 0 8px}
+.hm-step a.dl,.hm-intro a.dl{color:inherit;font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:3px}
+.hm-step a.dl:hover,.hm-step a.dl:focus-visible,.hm-intro a.dl:hover,.hm-intro a.dl:focus-visible{text-decoration-style:solid;color:var(--accent,#D9481C)}
+.hm-label{border-inline-start:4px solid var(--gold,#F2B51C);padding-block:4px;padding-inline:12px 0;font-size:15.5px}
+.hm-label b{color:var(--accent,#D9481C)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 0}
 .chips li{margin:0}
 .chips a{display:inline-block;background:#fff;border:1px solid var(--line,#E2DCCF);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink,#13321F);text-decoration:none}
@@ -56,7 +60,7 @@ UI = {
     "en": {
         "title": "{title}: how it's made, step by step",
         "kicker": "How It's Made",
-        "steps_h": "The steps", "terms_k": "Factory words:",
+        "steps_h": "The steps", "terms_k": "Factory words:", "label_k": "On the label:",
         "variants_h": "Other versions", "seen_h": "Seen in the factory",
         "seen_text": "A short video shows this process.", "seen_link": "Watch the video", "new_tab": "(opens in a new tab)",
         "sources_h": "Sources",
@@ -75,7 +79,7 @@ UI = {
     "fr": {
         "title": "{title} : comment c’est fait, étape par étape",
         "kicker": "Comment c’est fait",
-        "steps_h": "Les étapes", "terms_k": "Mots de l’usine :",
+        "steps_h": "Les étapes", "terms_k": "Mots de l’usine :", "label_k": "Sur l’étiquette :",
         "variants_h": "Autres versions", "seen_h": "Vu à l’usine",
         "seen_text": "Une courte vidéo montre ce procédé.", "seen_link": "Voir la vidéo", "new_tab": "(s’ouvre dans un nouvel onglet)",
         "sources_h": "Sources",
@@ -94,7 +98,7 @@ UI = {
     "ar": {
         "title": "{title}: طريقة الصنع خطوة بخطوة",
         "kicker": "كيف يُصنع",
-        "steps_h": "الخطوات", "terms_k": "كلمات المصنع:",
+        "steps_h": "الخطوات", "terms_k": "كلمات المصنع:", "label_k": "على الملصق:",
         "variants_h": "أنواع أخرى", "seen_h": "من داخل المصنع",
         "seen_text": "فيديو قصير يعرض هذه العملية.", "seen_link": "شاهد الفيديو", "new_tab": "(يُفتح في علامة تبويب جديدة)",
         "sources_h": "المصادر",
@@ -135,20 +139,38 @@ def localized(lang: str, overlay: dict | None = None) -> list[dict]:
             if f not in tr:
                 raise ValueError(f"{where}: missing")
             guard.same(where, p[f], tr[f])
+            same_links(where, p[f], tr[f])
             b[f] = tr[f]
         steps = tr.get("steps")
         if not isinstance(steps, list) or len(steps) != len(p["steps"]):
             raise ValueError(f"{lang}/{p['slug']}.steps: {len(steps) if isinstance(steps, list) else 'no'} steps, English has {len(p['steps'])}")
         b["steps"] = []
         for i, (s, ts) in enumerate(zip(p["steps"], steps)):
-            for f in ("name", "text"):
-                guard.same(f"{lang}/{p['slug']}.steps[{i}].{f}", s[f], ts.get(f))
-            b["steps"].append(dict(s, name=ts["name"], text=ts["text"]))
+            for f in ("name", "text", "label"):
+                where = f"{lang}/{p['slug']}.steps[{i}].{f}"
+                if f == "label" and not s.get("label"):
+                    if ts.get("label"):
+                        raise ValueError(f"{where}: English has no label line")
+                    continue
+                guard.same(where, s[f], ts.get(f))
+                same_links(where, s[f], ts[f])
+            b["steps"].append(dict(s, name=ts["name"], text=ts["text"], **({"label": ts["label"]} if s.get("label") else {})))
         labels = tr.get("variants", [])
         guard.same_list(f"{lang}/{p['slug']}.variants", [label for label, _ in p.get("variants", [])], labels)
         b["variants"] = [(t, slug) for t, (_, slug) in zip(labels, p.get("variants", []))]
         out.append(b)
     return out
+
+
+def same_links(where: str, en: str, xx: str) -> None:
+    """A translation links the same Dictionary entries as the English text (order may differ)."""
+    if sorted(links(en)) != sorted(links(xx)):
+        raise ValueError(f"{where}: Dictionary links differ: {sorted(links(en))} vs {sorted(links(xx))}")
+
+
+def rich(text: str) -> str:
+    """Escaped text with [word](slug) turned into links to the Factory Dictionary."""
+    return LINK.sub(lambda m: f'<a class="dl" href="../dictionary/{m.group(2)}.html">{m.group(1)}</a>', E(text))
 
 
 def available_langs() -> list[str]:
@@ -160,13 +182,13 @@ def _desc(p: dict) -> str:
     """short + whole sentences of the intro while they fit; cut with "…" only if no full sentence fits."""
     import re
     text = p["short"]
-    for sentence in re.split(r"(?<=[.!?؟])\s+", p["intro"]):
+    for sentence in re.split(r"(?<=[.!?؟])\s+", plain(p["intro"])):
         if len(text) + 1 + len(sentence) > 160:
             break
         text += " " + sentence
     if len(text) >= 110:
         return text
-    full = p["short"] + " " + p["intro"]
+    full = p["short"] + " " + plain(p["intro"])
     return full[:155].rsplit(" ", 1)[0] + "…"
 
 
@@ -186,7 +208,8 @@ def process_page(p: dict, lang: str = "en", terms: dict | None = None) -> str:
             chips = (f'<p class="chips-k">{E(T["terms_k"])}</p><ul class="chips">'
                      + "".join(f'<li><a href="../dictionary/{t}.html">{E(terms[t]["term"])}</a></li>' for t in s["terms"])
                      + "</ul>")
-        steps.append(f'<li class="hm-step"><h3>{E(s["name"])}</h3><p>{E(s["text"])}</p>{chips}</li>')
+        label = f'<p class="hm-label"><b>{E(T["label_k"])}</b> {rich(s["label"])}</p>' if s.get("label") else ""
+        steps.append(f'<li class="hm-step"><h3>{E(s["name"])}</h3><p>{rich(s["text"])}</p>{label}{chips}</li>')
     variants = ""
     if p.get("variants"):
         variants = (f'<h2>{T["variants_h"]}</h2>\n<ul class="chips">'
@@ -203,7 +226,7 @@ def process_page(p: dict, lang: str = "en", terms: dict | None = None) -> str:
 <div class="kicker">{E(T['kicker'])}</div>
 <h1>{E(p['title'])}</h1>
 <p class="lead">{E(p['short'])}</p>
-<p>{E(p['intro'])}</p>
+<p class="hm-intro">{rich(p['intro'])}</p>
 <h2>{T['steps_h']}</h2>
 <ol class="hm-steps">{''.join(steps)}</ol>
 {variants}{seen}<h2>{T['sources_h']}</h2>
@@ -240,8 +263,14 @@ def check_process(p: dict) -> None:
     slug = p["slug"]
     if len(p["steps"]) < 4:
         raise ValueError(f"{slug}.steps: needs at least 4")
+    for f in ("title", "product", "short"):
+        if links(p[f]):
+            raise ValueError(f"{slug}.{f}: no Dictionary links here (plain text only)")
+    bad = set(links(p["intro"])) - set(md.BY_SLUG)
+    if bad:
+        raise ValueError(f"{slug}.intro: unknown Dictionary terms {sorted(bad)}")
     for s in p["steps"]:
-        bad = set(s.get("terms", [])) - set(md.BY_SLUG)
+        bad = (set(s.get("terms", [])) | set(links(s["text"])) | set(links(s.get("label", "")))) - set(md.BY_SLUG)
         if bad:
             raise ValueError(f"{slug}.steps: unknown Dictionary terms {sorted(bad)}")
         i = s.get("numbers_source")

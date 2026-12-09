@@ -192,16 +192,46 @@
    "k": "Brix (°Bx): what it means in food processing | Supermarket Decoder Brix (°Bx) A measure of how much dissolved sugar and other solids are in a liquid. Factories use it to check ripeness, sweetness and the strength of juices, jams and…"
   },
   {
+   "u": "dictionary/centrifugal-separation.html",
+   "t": "Centrifugal separation (separator)",
+   "g": "Factory Dictionary",
+   "k": "Centrifugal separation (separator): what it means in food processing | Supermarket Decoder Centrifugal separation (separator) Spinning milk very fast so the cream, which holds the fat, comes away from the skim milk. It is the fastest way to take the cream off milk: to make cream…"
+  },
+  {
+   "u": "dictionary/churning.html",
+   "t": "Churning",
+   "g": "Factory Dictionary",
+   "k": "Churning: what it means in food processing | Supermarket Decoder Churning Beating cream until its fat clumps together into butter and the liquid buttermilk runs off. It is the step that turns cream into butter. The grains are…"
+  },
+  {
    "u": "dictionary/concentration.html",
    "t": "Concentration (evaporation)",
    "g": "Factory Dictionary",
    "k": "Concentration (evaporation): what it means in food processing | Supermarket Decoder Concentration (evaporation) Removing part of the water from a liquid to make it thicker and smaller. Less water means less weight to transport and store. For juice, water is added…"
   },
   {
+   "u": "dictionary/tempering.html",
+   "t": "Conditioning (tempering) of wheat",
+   "g": "Factory Dictionary",
+   "k": "Conditioning (tempering) of wheat: what it means in food processing | Supermarket Decoder Conditioning (tempering) of wheat Adding water to clean wheat and letting it rest before milling, so the bran and the flour part separate well. The water softens the white inside of the…"
+  },
+  {
    "u": "dictionary/emulsification.html",
    "t": "Emulsification",
    "g": "Factory Dictionary",
    "k": "Emulsification: what it means in food processing | Supermarket Decoder Emulsification Mixing fat and water so they stay together instead of separating. It keeps products smooth and stops them splitting on the shelf: mayonnaise, spreads,…"
+  },
+  {
+   "u": "dictionary/extraction.html",
+   "t": "Extraction (with water)",
+   "g": "Factory Dictionary",
+   "k": "Extraction (with water): what it means in food processing | Supermarket Decoder Extraction (with water) Dissolving the flavour and colour out of a plant, such as roasted coffee, into hot water. It is the first step of instant coffee and other extracts:…"
+  },
+  {
+   "u": "dictionary/extraction-rate.html",
+   "t": "Extraction rate (flour)",
+   "g": "Factory Dictionary",
+   "k": "Extraction rate (flour): what it means in food processing | Supermarket Decoder Extraction rate (flour) The share of the grain, in percent, that ends up as flour. It tells bakers and buyers how much of the grain is in the flour, and so how white or brown it is."
   },
   {
    "u": "dictionary/extrusion.html",
@@ -214,6 +244,12 @@
    "t": "Fermentation",
    "g": "Factory Dictionary",
    "k": "Fermentation: what it means in food processing | Supermarket Decoder Fermentation Letting helpful microbes change a food by feeding on its sugars. It preserves food, because the acids or alcohol stop many spoilage germs, and it creates…"
+  },
+  {
+   "u": "dictionary/flour-treatment-agents.html",
+   "t": "Flour treatment agents",
+   "g": "Factory Dictionary",
+   "k": "Flour treatment agents: what it means in food processing | Supermarket Decoder Flour treatment agents Small amounts of substances added to flour to change how its dough behaves. Bakeries want dough that behaves the same every day: rising well, stretching…"
   },
   {
    "u": "dictionary/freeze-drying.html",
@@ -240,6 +276,12 @@
    "k": "Hydrogenation: what it means in food processing | Supermarket Decoder Hydrogenation Adding hydrogen to a liquid oil to make it more solid. Solid fats spread, bake and stay firm at room temperature, and they keep longer without going rancid."
   },
   {
+   "u": "dictionary/incubation.html",
+   "t": "Incubation",
+   "g": "Factory Dictionary",
+   "k": "Incubation: what it means in food processing | Supermarket Decoder Incubation Keeping a food warm for hours so the added bacteria can grow and ferment it. The right warmth and time give the same sourness and texture in every batch."
+  },
+  {
    "u": "dictionary/lactic-cultures.html",
    "t": "Lactic cultures (starter cultures)",
    "g": "Factory Dictionary",
@@ -264,6 +306,12 @@
    "k": "Retort processing (canning): what it means in food processing | Supermarket Decoder Retort processing (canning) Heating food after it is sealed in its can, jar or pouch, inside a giant pressure cooker. It makes low-acid foods like vegetables, beans, fish and meat…"
   },
   {
+   "u": "dictionary/roller-milling.html",
+   "t": "Roller milling",
+   "g": "Factory Dictionary",
+   "k": "Roller milling: what it means in food processing | Supermarket Decoder Roller milling Grinding grain step by step between pairs of steel rollers and sifting it after each pass. An FAO guide says roller milling was developed to separate the…"
+  },
+  {
    "u": "dictionary/shelf-life.html",
    "t": "Shelf life (use-by and best before)",
    "g": "Factory Dictionary",
@@ -274,6 +322,12 @@
    "t": "Spray-drying",
    "g": "Factory Dictionary",
    "k": "Spray-drying: what it means in food processing | Supermarket Decoder Spray-drying Spraying a liquid as a fine mist into hot air so it dries into powder in seconds. It turns a liquid into a light powder that is cheap to store and ship…"
+  },
+  {
+   "u": "dictionary/standardisation.html",
+   "t": "Standardisation (fat level)",
+   "g": "Factory Dictionary",
+   "k": "Standardisation (fat level): what it means in food processing | Supermarket Decoder Standardisation (fat level) Mixing cream back into skim milk so every batch has exactly the fat level on the label. Milk from farms changes from cow to cow and season to season.…"
   },
   {
    "u": "dictionary/sterilisation.html",
