@@ -115,9 +115,9 @@
 
 ### Task 10: "What should we decode next?" vote
 **Files:** `scripts/game_data.py` (`VOTE_FORM_URL = ""`), `scripts/make_play.py`, `scripts/make_dictionary.py`.
-- [ ] Render the block only when `VOTE_FORM_URL` is set; open in a new tab (no third-party scripts). Test both states.
-- [ ] Ask the owner for the form URL; leave empty if none.
-- [ ] Commit.
+- [x] Render the block only when `VOTE_FORM_URL` is set; open in a new tab (no third-party scripts). Test both states.
+- [x] Ask the owner for the form URL; leave empty if none.
+- [x] Commit.
 
 ### Task 11: Decoder level (progress badge)
 **Files:** `assets/nav.js`, `assets/nav.css`, `tests/js/progress.test.cjs`.

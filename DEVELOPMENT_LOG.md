@@ -438,3 +438,10 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - Checks: `check_site.py` passes (230 pages, 0 warnings), 97 Python + 15 JS tests; browser: EN/FR/AR at 390/1366 px, two dates, keyboard, share paths, blocked storage, no-JS, reduced motion; top bar at 6 widths.
 - Open (minor): the share text is the same in every language ("Supermarket Decoder #N ✅"); French site-wide typography has no non-breaking space before « ? : ; ! ».
 - **Words for the owner:** FR «blanchisseur de café» (or «substitut de lait pour café»), «jambon de dinde» (fine in Morocco; in France «jambon» alone means pork), «chips empilables» (or «chips tuiles»), «l’E471» vs «le E471», «margarine»; AR «جامبون», «زيت السلجم» (or «زيت الكانولا»), «غلوكوز»/«جلوكوز», «بطاطس»/«بطاطا», «كعك»/«كيك», «مكوّن طبخ»/«مكوّن طهي», menu «العب» (verb) or «اللعبة».
+
+### 2026-12-09 — Explore and return, Task 10: "What should we decode next?" vote
+
+- A vote block on `play/` and on every Factory Dictionary term page, shown **only when `VOTE_FORM_URL` in `scripts/game_data.py` is set**: a plain https link to the owner's form, opening in a new tab (`rel="noopener"`), no embed and no third-party script. Non-https links are refused by `make_play.py check` and the generators. Tests cover both states.
+- The owner was asked for a Google Forms / Tally link on 2026-12-09 and has none yet, so the URL is empty and nothing shows. To go live: paste the link into `VOTE_FORM_URL`, then run `make_play.py pages` and `make_dictionary.py pages`.
+- Review: `work-reviewer` PASS; `translation-reviewer` (1 Arabic major: the sentence attached only to "additive") fixed, with French and Arabic wording tweaks; the button now says "Make a suggestion" (it asks for products, label words or additives); the "(opens in a new tab)" hint stays hidden without JS on play/ and Dictionary pages.
+- **Words for the owner:** AR «إضافة غذائية» vs «المضافات الغذائية»; «الاستمارة» vs «النموذج» for "form".

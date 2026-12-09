@@ -57,6 +57,7 @@ STYLE = """
 .src{font-size:14.5px}
 .vote{background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:16px;padding:14px 18px;margin:22px 0}
 .vote h2{margin-top:0}
+.sd-sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pill{display:inline-block;background:var(--accent,#D9481C);color:#fff !important;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:999px}
 @media (max-width:620px){.pl-pair{grid-template-columns:1fr}.pl-or{justify-self:center}}
 @media (prefers-reduced-motion:reduce){.pl-pick{transition:none}}
@@ -83,7 +84,7 @@ UI = {
         "sources_h": "Source",
         "sources_note": "The groups come from the NOVA classification as described in this report. FAO notes that publishing it is not a validation of NOVA.",
         "vote_h": "What should we decode next?", "vote_text": "Tell us which product, label word or additive you'd like explained next. The form opens on another site.",
-        "vote_btn": "Suggest a product", "new_tab": "(opens in a new tab)",
+        "vote_btn": "Make a suggestion", "new_tab": "(opens in a new tab)",
         "guide": md.UI["en"]["guide"], "back": "← All free resources",
     },
     "fr": {
@@ -105,8 +106,8 @@ UI = {
         "nova_note": "NOVA décrit la transformation, pas la valeur nutritionnelle : deux aliments du même groupe peuvent être très différents, et le jeu ne dit d’aucun aliment qu’il est bon ou mauvais. Pour aller plus loin, lisez l’<a href=\"../articles/nova-food-processing-levels.html\">article sur NOVA</a>.",
         "sources_h": "Source",
         "sources_note": "Les groupes viennent de la classification NOVA telle que décrite dans ce rapport (en anglais). La FAO précise que sa publication ne vaut pas validation de NOVA.",
-        "vote_h": "Que décoder ensuite ?", "vote_text": "Dites-nous quel produit, quel mot d’étiquette ou quel additif vous aimeriez voir expliqué. Le formulaire s’ouvre sur un autre site.",
-        "vote_btn": "Proposer un produit", "new_tab": "(s’ouvre dans un nouvel onglet)",
+        "vote_h": "Que décoder ensuite ?", "vote_text": "Dites-nous quel produit, quel mot lu sur une étiquette ou quel additif vous aimeriez que nous expliquions ensuite. Le formulaire s’ouvre sur un autre site.",
+        "vote_btn": "Faire une suggestion", "new_tab": "(s’ouvre dans un nouvel onglet)",
         "guide": md.UI["fr"]["guide"], "back": "← Toutes les ressources gratuites",
     },
     "ar": {
@@ -128,8 +129,8 @@ UI = {
         "nova_note": "يصف نظام NOVA المعالجة لا القيمة الغذائية: فقد يختلف غذاءان من المجموعة نفسها اختلافًا كبيرًا، ولا تقول اللعبة إن أي غذاء جيد أو سيئ. اقرأ المزيد في <a href=\"../articles/nova-food-processing-levels.html\">مقال NOVA</a>.",
         "sources_h": "المصدر",
         "sources_note": "المجموعات مأخوذة من تصنيف NOVA كما يصفه هذا التقرير (بالإنجليزية). وتوضّح الفاو أن نشره لا يعني المصادقة على صحة نظام NOVA.",
-        "vote_h": "ماذا نفكّك بعد ذلك؟", "vote_text": "أخبرنا بالمنتج أو كلمة الملصق أو الإضافة التي تودّ أن نشرحها بعد ذلك. تُفتح الاستمارة في موقع آخر.",
-        "vote_btn": "اقترح منتجًا", "new_tab": "(يُفتح في علامة تبويب جديدة)",
+        "vote_h": "ماذا نفكّك في المرة القادمة؟", "vote_text": "أخبرنا بما تودّ أن نشرحه في المرة القادمة: منتج، أو كلمة على الملصق، أو إضافة غذائية. تُفتح الاستمارة في موقع آخر.",
+        "vote_btn": "قدّم اقتراحًا", "new_tab": "(يُفتح في علامة تبويب جديدة)",
         "guide": md.UI["ar"]["guide"], "back": "→ كل الموارد المجانية",
     },
 }

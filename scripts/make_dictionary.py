@@ -72,6 +72,7 @@ STYLE = """
 .appears{font-weight:700}
 .vote{background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:16px;padding:14px 18px;margin:22px 0}
 .vote h2{margin-top:0}
+.sd-sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .seen{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--paper,#FFFDF8);border:1px solid var(--line,#E2DCCF);border-radius:14px;padding:14px 16px;margin:12px 0 22px}
 .seen p{margin:0;flex:1 1 220px}
 @media (prefers-reduced-motion:reduce){.dt{transition:none}.dt:hover,.dt:focus-visible{transform:none}}

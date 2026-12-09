@@ -116,9 +116,6 @@ class PlayPageTests(unittest.TestCase):
             self.assertTrue(110 <= len(desc) <= 165, f"{lang}: {len(desc)}")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class VoteBlockTests(unittest.TestCase):
     """Plan Task 10: the vote block shows only when VOTE_FORM_URL is set, as a plain link (no third-party script)."""
@@ -144,3 +141,7 @@ class VoteBlockTests(unittest.TestCase):
             mp.check_vote_url("http://forms.example.org/x")
         mp.check_vote_url("")
         mp.check_vote_url(self.URL)
+
+
+if __name__ == "__main__":
+    unittest.main()
