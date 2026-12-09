@@ -55,7 +55,7 @@ body.has-sd-menu:not(.has-sd-top) > header { padding-inline-end: 120px; }
 
 /* ---------- top bar (built by nav.js on every page) ---------- */
 html { scroll-padding-top: 76px; }
-.sd-top { position: sticky; top: 0; z-index: 1000; background: var(--ink, #13321F); color: #F4EFE4; transition: box-shadow .2s ease;
+.sd-top { position: sticky; top: 0; z-index: 1000; background: #13321F; color: #F4EFE4; transition: box-shadow .2s ease;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
 [lang="ar"] .sd-top { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
 .sd-top.scrolled { box-shadow: 0 8px 24px rgba(0, 0, 0, .22); }
@@ -76,7 +76,7 @@ body.has-sd-top > header:not([class]) { display: none; }
 .sd-links a:hover, .sd-links a:focus-visible { background: rgba(242, 181, 28, .18); color: #fff; }
 .sd-links a:focus-visible, .sd-brand:focus-visible, .sd-q-btn:focus-visible, .sd-top .sd-menu > summary:focus-visible { outline: 3px solid var(--gold, #F2B51C); outline-offset: 2px; }
 .sd-links a[aria-current="page"]:focus-visible { outline-color: #fff; }
-.sd-links a[aria-current="page"], .sd-links a[aria-current="page"]:hover { color: var(--ink, #13321F); background: var(--gold, #F2B51C); }
+.sd-links a[aria-current="page"], .sd-links a[aria-current="page"]:hover { color: #13321F; background: var(--gold, #F2B51C); }
 .sd-q { position: relative; flex: 0 1 260px; min-width: 0; }
 /* six sections must fit on one row from 1280 px (two-row layout below): tighter links, narrower search */
 @media (min-width: 1280px) { .sd-top-in { gap: 10px; } .sd-links a { padding: 8px 9px; font-size: 14px; } .sd-q { flex-basis: 180px; } }
@@ -104,7 +104,7 @@ body.has-sd-top > header:not([class]) { display: none; }
   .sd-top.searching .sd-q { display: block; }
   .sd-q .sd-results { min-width: 0; left: 0; right: 0; }
   .sd-q-btn { display: inline-grid; place-items: center; }
-  .sd-top.searching .sd-q-btn { background: var(--gold, #F2B51C); color: var(--ink, #13321F); }
+  .sd-top.searching .sd-q-btn { background: var(--gold, #F2B51C); color: #13321F; }
 }
 @media (max-width: 380px) { .sd-name { font-size: 13.5px; } }
 @media (max-width: 1279px) { html { scroll-padding-top: 108px; } }
