@@ -87,6 +87,7 @@
     .scan form .btn { flex: none; padding: 12px 14px; }
     .scan input { flex: 1; min-width: 0; font: 16px Inter, system-ui, sans-serif; padding: 11px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.35); background: #fff; color: var(--ink); }
     .scan .privacy { color: #CFE0D4; }
+    .scan .privacy a { color: var(--gold); font-weight: 700; }
     .cam { position: relative; margin-top: 14px; border-radius: 12px; overflow: hidden; background: #000; max-width: 520px; }
     .cam[hidden] { display: none; }
     .cam video { display: block; width: 100%; max-height: 60vh; object-fit: cover; }
@@ -116,7 +117,7 @@
   <section class="tool" aria-label="Décoder une liste d’ingrédients">
     <div class="scan" id="scan">
       <h2>📷 Scannez l’emballage au lieu de taper</h2>
-      <p class="sub">Scannez le code-barres à rayures ou un QR code produit GS1 Digital Link. Quand le scanner reconnaît un UPC-E, il le convertit en numéro UPC-A complet avant la recherche. Les autres liens QR vous sont montrés pour que vous les vérifiiez ; ils ne s’ouvrent jamais tout seuls.</p>
+      <p class="sub">Visez le code-barres avec votre caméra : nous trouvons les ingrédients pour vous.</p>
       <div class="row">
         <button type="button" class="btn gold" id="scanBtn">📷 Scanner un code-barres</button>
         <button type="button" class="btn line" id="photoBtn">🖼 Utiliser une photo</button>
@@ -133,7 +134,7 @@
         <button type="button" class="btn line stop" id="camStop">✕ Annuler</button>
       </div>
       <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
-      <p class="privacy">L’aperçu de la caméra et la photo choisie sont traités sur cet appareil et ne sont pas envoyés. Open Food Facts et, sur les navigateurs qui ont besoin d’un scanner de secours, jsDelivr peuvent recevoir des données de connexion standard comme votre adresse IP. Une miniature du produit peut se charger depuis l’adresse d’image fournie dans la fiche communautaire. La recherche par code-barres n’envoie ni cookies ni référent HTTP ; les requêtes de miniature et de bibliothèque de secours n’envoient pas non plus le référent. Les fiches produits sont saisies par la communauté : comparez-les avec l’emballage.</p>
+      <p class="privacy">🔒 La caméra et vos photos restent sur votre appareil. Les codes-barres sont recherchés sur Open Food Facts. <a href="#scan-details">Détails</a></p>
     </div>
     <div class="prod" id="prod" hidden>
       <img id="prodImg" alt="" referrerpolicy="no-referrer">
@@ -200,6 +201,11 @@
       <li><strong>Les indices de transformation</strong> suivent le système NOVA : des ingrédients et des additifs « cosmétiques » (arômes, colorants, émulsifiants, édulcorants, épaississants, etc.) rarement utilisés dans une cuisine à la maison. <a href="../articles/nova-food-processing-levels.html">Les quatre groupes NOVA →</a></li>
       <li><strong>Plus de 4600 noms d’ingrédients supplémentaires</strong>, et 200 numéros E supplémentaires, viennent de la base <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (données ouvertes, ODbL). Ils ne servent que pour les noms que la liste écrite à la main ne connaît pas, et indiquent de quel type d’ingrédient il s’agit : fruit, poisson, farine, fibres ajoutées, etc.</li>
     </ul>
+  </div>
+  <h2 id="scan-details">Le scanner et votre vie privée</h2>
+  <div class="panel">
+    <p>Scannez le code-barres à rayures ou un QR code produit GS1 Digital Link. Quand le scanner reconnaît un UPC-E, il le convertit en numéro UPC-A complet avant la recherche. Les autres liens QR vous sont montrés pour que vous les vérifiiez ; ils ne s’ouvrent jamais tout seuls.</p>
+    <p>L’aperçu de la caméra et la photo choisie sont traités sur cet appareil et ne sont pas envoyés. Open Food Facts et, sur les navigateurs qui ont besoin d’un scanner de secours, jsDelivr peuvent recevoir des données de connexion standard comme votre adresse IP. Une miniature du produit peut se charger depuis l’adresse d’image fournie dans la fiche communautaire. La recherche par code-barres n’envoie ni cookies ni référent HTTP ; les requêtes de miniature et de bibliothèque de secours n’envoient pas non plus le référent. Les fiches produits sont saisies par la communauté : comparez-les avec l’emballage.</p>
   </div>
   <div class="note"><strong>À lire :</strong> ceci est une estimation éducative à partir des mots d’une étiquette, pas une analyse de laboratoire, une note de santé ni une vérification des allergènes. Les étiquettes peuvent être incomplètes, traduites ou abrégées, et le décodeur ne connaît que les noms de sa liste. NOVA décrit la transformation, pas la valeur nutritionnelle. Un numéro E est un identifiant, pas la preuve d’une autorisation actuelle dans chaque pays ou chaque catégorie d’aliments. Si vous avez une allergie ou un régime médical, lisez toujours l’emballage et suivez l’avis de votre médecin.</div>
 

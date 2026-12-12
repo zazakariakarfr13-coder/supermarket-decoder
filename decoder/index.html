@@ -87,6 +87,7 @@
     .scan form .btn { flex: none; padding: 12px 14px; }
     .scan input { flex: 1; min-width: 0; font: 16px Inter, system-ui, sans-serif; padding: 11px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.35); background: #fff; color: var(--ink); }
     .scan .privacy { color: #CFE0D4; }
+    .scan .privacy a { color: var(--gold); font-weight: 700; }
     .cam { position: relative; margin-top: 14px; border-radius: 12px; overflow: hidden; background: #000; max-width: 520px; }
     .cam[hidden] { display: none; }
     .cam video { display: block; width: 100%; max-height: 60vh; object-fit: cover; }
@@ -116,7 +117,7 @@
   <section class="tool" aria-label="Decode an ingredient list">
     <div class="scan" id="scan">
       <h2>📷 Scan the pack instead of typing</h2>
-      <p class="sub">Scan the striped barcode or a GS1 Digital Link product QR code. When the scanner identifies UPC-E, it expands it to the full UPC-A number before lookup. Other QR links are shown for you to inspect, never opened automatically.</p>
+      <p class="sub">Point your camera at the barcode and we find the ingredients for you.</p>
       <div class="row">
         <button type="button" class="btn gold" id="scanBtn">📷 Scan a barcode</button>
         <button type="button" class="btn line" id="photoBtn">🖼 Use a photo</button>
@@ -133,7 +134,7 @@
         <button type="button" class="btn line stop" id="camStop">✕ Cancel</button>
       </div>
       <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
-      <p class="privacy">Your camera preview and selected photo are processed on this device and are not uploaded. Open Food Facts and, on browsers that need fallback scanning, jsDelivr may receive standard connection data such as your IP address. An optional product thumbnail may load from the image URL supplied in the community record. The barcode lookup omits cookies and the HTTP referrer; thumbnail and fallback-library requests also omit the referrer. Product records are community-contributed, so check them against the pack.</p>
+      <p class="privacy">🔒 Your camera and photos stay on your device. Barcodes are looked up on Open Food Facts. <a href="#scan-details">Details</a></p>
     </div>
     <div class="prod" id="prod" hidden>
       <img id="prodImg" alt="" referrerpolicy="no-referrer">
@@ -200,6 +201,11 @@
       <li><strong>Processing clues</strong> follow the NOVA framework: ingredients and "cosmetic" additives (flavourings, colours, emulsifiers, sweeteners, thickeners and similar) that are rarely used in a home kitchen. <a href="../articles/nova-food-processing-levels.html">The four NOVA groups →</a></li>
       <li><strong>More than 4600 extra ingredient names</strong>, plus 200 extra E-numbers, come from the <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> database (open data, ODbL). They are only used for names the hand-written list doesn't know, and they tell you what kind of ingredient it is: fruit, fish, flour, added fibre and so on.</li>
     </ul>
+  </div>
+  <h2 id="scan-details">Scanning and your privacy</h2>
+  <div class="panel">
+    <p>Scan the striped barcode or a GS1 Digital Link product QR code. When the scanner identifies UPC-E, it expands it to the full UPC-A number before lookup. Other QR links are shown for you to inspect, never opened automatically.</p>
+    <p>Your camera preview and selected photo are processed on this device and are not uploaded. Open Food Facts and, on browsers that need fallback scanning, jsDelivr may receive standard connection data such as your IP address. An optional product thumbnail may load from the image URL supplied in the community record. The barcode lookup omits cookies and the HTTP referrer; thumbnail and fallback-library requests also omit the referrer. Product records are community-contributed, so check them against the pack.</p>
   </div>
   <div class="note"><strong>Please read:</strong> this is an educational estimate from words on a label, not a lab test, a health score or an allergen check. Labels can be incomplete, translated or abbreviated, and the decoder only knows the names in its list. NOVA describes processing, not nutrition. An E-number is an identifier, not proof of current authorisation in every country or food category. If you have an allergy or a medical diet, always read the pack itself and follow your doctor's advice.</div>
 

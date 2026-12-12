@@ -432,3 +432,7 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - The How It's Made steps that already described these tests now link to them (milk reception, HTST check, butter water limit, yogurt acidity and CFU, wheat conditioning moisture, flour sifting + ash). Watched-words test extended.
 - Sources (rows added to `verified-sources.md`): FAO Dairy Gateway quality and testing; FAO Unit 9 acidity method; FAO small-scale processing ch. 9 (hydrometer, phosphatase); Codex CAC/RCP 57-2004 (phosphatase <10 µg/ml); Canadian Grain Commission (moisture oven 130 °C, ash 0.49%); Codex 243 (CFU minimums).
 - Open: no source read for the ash-oven temperature, so none is given. Review agents not run.
+
+### 2026-12-12 — Decoder: shorter green scan box
+
+- Owner: too much text in the green scan box. It now has one line on how to scan and one line on privacy (EN/FR/AR). The full scanner and privacy wording is unchanged, moved to a new section lower on the page ("Scanning and your privacy", `#scan-details`), linked from the box. Box height at 390 px: 646 → 364 px.

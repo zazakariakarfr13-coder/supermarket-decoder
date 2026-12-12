@@ -87,6 +87,7 @@
     .scan form .btn { flex: none; padding: 12px 14px; }
     .scan input { flex: 1; min-width: 0; font: 16px Inter, system-ui, sans-serif; padding: 11px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.35); background: #fff; color: var(--ink); }
     .scan .privacy { color: #CFE0D4; }
+    .scan .privacy a { color: var(--gold); font-weight: 700; }
     .cam { position: relative; margin-top: 14px; border-radius: 12px; overflow: hidden; background: #000; max-width: 520px; }
     .cam[hidden] { display: none; }
     .cam video { display: block; width: 100%; max-height: 60vh; object-fit: cover; }
@@ -116,7 +117,7 @@
   <section class="tool" aria-label="فكّك قائمة مكوّنات">
     <div class="scan" id="scan">
       <h2>📷 امسح العبوة بدل الكتابة</h2>
-      <p class="sub">امسح الرمز الشريطي المخطّط أو رمز QR للمنتج من نوع GS1 Digital Link. وحين يتعرّف الماسح على رمز UPC-E، يحوّله إلى رقم UPC-A الكامل قبل البحث. أما روابط QR الأخرى فتُعرض عليك لتتحقّق منها، ولا تُفتح تلقائيًّا أبدًا.</p>
+      <p class="sub">وجّه الكاميرا نحو الرمز الشريطي ونجد لك المكوّنات.</p>
       <div class="row">
         <button type="button" class="btn gold" id="scanBtn">📷 امسح رمزًا شريطيًّا</button>
         <button type="button" class="btn line" id="photoBtn">🖼 استعمل صورة</button>
@@ -133,7 +134,7 @@
         <button type="button" class="btn line stop" id="camStop">✕ إلغاء</button>
       </div>
       <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
-      <p class="privacy">تُعالَج معاينة الكاميرا والصورة التي تختارها على هذا الجهاز ولا تُرفع. وقد تتلقّى Open Food Facts، وكذلك jsDelivr في المتصفّحات التي تحتاج إلى ماسح احتياطي، بيانات اتصال عادية مثل عنوان IP. وقد تُحمَّل صورة مصغّرة اختيارية للمنتج من عنوان الصورة المذكور في سجلّ المجتمع. والبحث بالرمز الشريطي لا يرسل ملفات تعريف الارتباط ولا مُحيل HTTP؛ وطلبات الصورة المصغّرة والمكتبة الاحتياطية لا ترسل المُحيل أيضًا. سجلّات المنتجات يُدخلها المجتمع، فقارنها بالعبوة.</p>
+      <p class="privacy">🔒 تبقى الكاميرا وصورك على جهازك. ويجري البحث عن الرموز الشريطية في Open Food Facts. <a href="#scan-details">التفاصيل</a></p>
     </div>
     <div class="prod" id="prod" hidden>
       <img id="prodImg" alt="" referrerpolicy="no-referrer">
@@ -200,6 +201,11 @@
       <li><strong>علامات المعالجة</strong> تتبع تصنيف NOVA: مكوّنات وإضافات «تجميلية» (مُنكّهات، ملوّنات، مستحلبات، مُحلّيات، مكثّفات وما شابه) نادرًا ما تُستعمل في مطبخ البيت. <a href="../articles/nova-food-processing-levels.html">مجموعات NOVA الأربع ←</a></li>
       <li><strong>أكثر من 4600 اسم مكوّن إضافي</strong>، إضافة إلى 200 رقم E إضافي، مأخوذة من قاعدة بيانات <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (بيانات مفتوحة، ODbL). لا تُستعمل إلا للأسماء التي لا تعرفها القائمة المكتوبة يدويًا، وتبيّن نوع المكوّن: فاكهة، سمك، دقيق، ألياف مضافة، وغيرها.</li>
     </ul>
+  </div>
+  <h2 id="scan-details">المسح وخصوصيتك</h2>
+  <div class="panel">
+    <p>امسح الرمز الشريطي المخطّط أو رمز QR للمنتج من نوع GS1 Digital Link. وحين يتعرّف الماسح على رمز UPC-E، يحوّله إلى رقم UPC-A الكامل قبل البحث. أما روابط QR الأخرى فتُعرض عليك لتتحقّق منها، ولا تُفتح تلقائيًّا أبدًا.</p>
+    <p>تُعالَج معاينة الكاميرا والصورة التي تختارها على هذا الجهاز ولا تُرفع. وقد تتلقّى Open Food Facts، وكذلك jsDelivr في المتصفّحات التي تحتاج إلى ماسح احتياطي، بيانات اتصال عادية مثل عنوان IP. وقد تُحمَّل صورة مصغّرة اختيارية للمنتج من عنوان الصورة المذكور في سجلّ المجتمع. والبحث بالرمز الشريطي لا يرسل ملفات تعريف الارتباط ولا مُحيل HTTP؛ وطلبات الصورة المصغّرة والمكتبة الاحتياطية لا ترسل المُحيل أيضًا. سجلّات المنتجات يُدخلها المجتمع، فقارنها بالعبوة.</p>
   </div>
   <div class="note"><strong>يُرجى القراءة:</strong> هذا تقدير تعليمي مبني على كلمات الملصق، وليس تحليلًا مخبريًّا ولا تقييمًا صحيًّا ولا فحصًا لمسبّبات الحساسية. قد تكون الملصقات ناقصة أو مترجمة أو مختصرة، والمفكّك لا يعرف إلا الأسماء التي في قائمته. ويصف NOVA درجة المعالجة لا القيمة الغذائية. ورقم E معرّف، وليس دليلًا على ترخيص حالي في كل بلد أو في كل فئة من الأطعمة. وإذا كانت لديك حساسية أو حمية طبية، فاقرأ العبوة نفسها دائمًا واتّبع نصيحة طبيبك.</div>
 
