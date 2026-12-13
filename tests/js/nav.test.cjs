@@ -42,3 +42,16 @@ test("every section has a label in all three languages", () => {
   const src = require("node:fs").readFileSync(require.resolve("../../assets/nav.js"), "utf8");
   for (const s of SECTIONS) assert.equal((src.match(new RegExp('"' + s + '": "', "g")) || []).length, 3, s);
 });
+
+const { countPath, counterUrl } = require("../../assets/nav.js");
+
+test("the counter only runs on the live site and only with an account name", () => {
+  assert.equal(counterUrl("abc", "zazakariakarfr13-coder.github.io"), "https://abc.goatcounter.com/count");
+  assert.equal(counterUrl("", "zazakariakarfr13-coder.github.io"), null);
+  assert.equal(counterUrl("abc", "localhost"), null);
+  assert.equal(counterUrl("evil.com/x", "zazakariakarfr13-coder.github.io"), null);
+});
+test("a folder and its index.html count as one page", () => {
+  assert.equal(countPath("/supermarket-decoder/fr/decoder/index.html"), "/supermarket-decoder/fr/decoder/");
+  assert.equal(countPath("/supermarket-decoder/about.html"), "/supermarket-decoder/about.html");
+});

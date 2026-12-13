@@ -1,5 +1,5 @@
 PAGE = "about.html"
-SIG = "c8ddf388e13d"
+SIG = "3934b54b1b19"
 T = [
     "À propos de Supermarket Decoder | Comprendre les étiquettes",
     "Qui fait Supermarket Decoder, pourquoi, et comment les explications sont écrites : des faits posés, des sources publiques, sans peur de la nourriture.",
@@ -28,6 +28,8 @@ T = [
     "Le but est de comparer des produits similaires et de faire des choix éclairés avec un vrai budget et de vraies habitudes.",
     "Portée éducative :",
     "le site et le guide donnent une information générale, pas un avis médical, diététique ou nutritionnel personnalisé. Pour une allergie, une maladie ou des besoins alimentaires particuliers, parlez à un professionnel de santé qualifié.",
+    "Statistiques de visite :",
+    "nous comptons les visites avec GoatCounter, pour savoir quelles pages sont utiles. Il n’utilise aucun cookie et n’enregistre pas votre adresse IP. Il ne garde que des totaux : la page, le site d’où vous venez, le pays, la langue, le navigateur, le système et la largeur de l’écran.",
     "← Retour au guide principal",
     "·",
     "Lire les sources et la méthode éditoriale",

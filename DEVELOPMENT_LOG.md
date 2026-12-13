@@ -436,3 +436,9 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 ### 2026-12-12 — Decoder: shorter green scan box
 
 - Owner: too much text in the green scan box. It now has one line on how to scan and one line on privacy (EN/FR/AR). The full scanner and privacy wording is unchanged, moved to a new section lower on the page ("Scanning and your privacy", `#scan-details`), linked from the box. Box height at 390 px: 646 → 364 px.
+
+### 2026-12-13 — Visitor counter (GoatCounter), prepared but switched off
+
+- `assets/nav.js` loads GoatCounter's pinned script (v5, integrity-checked) on every page that has nav.js, only on the live host, and only when `COUNTER` holds the account name. It is empty for now: the owner creates the account at goatcounter.com/signup.
+- No cookies, no stored IP. The URL fragment (ingredient lists in decoder links) is never sent. `index.html` and its folder count as one page. Not counted: `404.html`, `story/cases.html` (no nav.js), visitors without JavaScript or with an ad blocker.
+- `about.html` (EN/FR/AR) has a short "Visitor statistics" note. Do not push before `COUNTER` is filled in, so the note is true when it goes live. 2 new JS tests.

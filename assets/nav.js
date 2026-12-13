@@ -42,7 +42,18 @@
     return SECTIONS.indexOf(first) >= 0 ? first : null;
   }
 
-  if (typeof module !== "undefined" && module.exports) module.exports = { match: match, fold: fold, sectionOf: sectionOf, SECTIONS: SECTIONS };
+  // Visitor counter (GoatCounter: no cookies, no IP addresses stored; explained on about.html).
+  // COUNTER is the account name in https://NAME.goatcounter.com; empty = switched off.
+  var COUNTER = "";
+  var LIVE_HOST = "zazakariakarfr13-coder.github.io";
+  // What follows "#" is never sent (a decoder link holds the ingredient list there). What follows "?" is sent
+  // separately, so campaign tags (utm_...) from pins show up without splitting a page into several.
+  function countPath(pathname) { return pathname.replace(/index\.html$/, ""); }
+  function counterUrl(code, hostname) {
+    return /^[a-z0-9-]+$/.test(code) && hostname === LIVE_HOST ? "https://" + code + ".goatcounter.com/count" : null;
+  }
+
+  if (typeof module !== "undefined" && module.exports) module.exports = { countPath: countPath, counterUrl: counterUrl, match: match, fold: fold, sectionOf: sectionOf, SECTIONS: SECTIONS };
   if (typeof document === "undefined") return;
 
   var me = document.currentScript;
@@ -285,6 +296,18 @@
   function wireSearch(data) {
     wireBox(data, document.getElementById("sd-search"), document.getElementById("sd-results"), document.getElementById("sd-search-status"));
     wireBox(data, document.getElementById("sd-q"), document.getElementById("sd-q-results"), document.getElementById("sd-q-status"));
+  }
+
+  var counter = counterUrl(COUNTER, location.hostname);
+  if (counter) {
+    window.goatcounter = { path: countPath(location.pathname) };
+    var cs = document.createElement("script");
+    cs.async = true;
+    cs.src = "https://gc.zgo.at/count.v5.js"; // pinned version: the browser refuses it if the file ever changes
+    cs.crossOrigin = "anonymous";
+    cs.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+    cs.setAttribute("data-goatcounter", counter);
+    document.head.appendChild(cs);
   }
 
   fetch(new URL(lang === "en" ? "assets/search-index.json" : "assets/search-index." + lang + ".json", base).href)
