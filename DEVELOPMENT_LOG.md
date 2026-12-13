@@ -442,3 +442,8 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - `assets/nav.js` loads GoatCounter's pinned script (v5, integrity-checked) on every page that has nav.js, only on the live host, and only when `COUNTER` holds the account name. It is empty for now: the owner creates the account at goatcounter.com/signup.
 - No cookies, no stored IP. The URL fragment (ingredient lists in decoder links) is never sent. `index.html` and its folder count as one page. Not counted: `404.html`, `story/cases.html` (no nav.js), visitors without JavaScript or with an ad blocker.
 - `about.html` (EN/FR/AR) has a short "Visitor statistics" note. Do not push before `COUNTER` is filled in, so the note is true when it goes live. 2 new JS tests.
+
+### 2026-12-13 — Homepage: "The website is free. What does the guide add?"
+
+- New first question in "Good to know" (EN/FR/AR) and a line above the buy button: "The website explains the words. The guide changes how you shop." It only names features the homepage already lists.
+- The "Visitor statistics" note on `about.html` (EN/FR/AR) is taken out again until the counter is switched on. Put it back together with `COUNTER`: `git checkout a2e7f57 -- about.html fr/about.html ar/about.html scripts/i18n/fr/pages/about.py scripts/i18n/ar/pages/about.py`. This replaces the "do not push" line in the counter entry above.

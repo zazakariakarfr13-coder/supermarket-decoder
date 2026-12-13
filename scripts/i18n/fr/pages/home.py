@@ -1,5 +1,5 @@
 PAGE = "index.html"
-SIG = "d9a4ce7dac51"
+SIG = "71f7f8cf7071"
 T = [
     # 0-5 head
     "Supermarket Decoder — Lire n’importe quelle étiquette en 30 secondes",
@@ -141,6 +141,7 @@ T = [
     "Envie du guide complet ?",
     "L’ebook : 10 chapitres. 53 pages. Zéro peur.",
     "Supermarket Decoder est un ebook illustré (PDF, en anglais). Tout ce qu’il y a dans les ressources gratuites, en allant plus loin : court, visuel, et chaque mot technique expliqué simplement. Fiche mémo à imprimer et plan sur 14 jours inclus.",
+    "Le site explique les mots. Le guide change votre façon de faire les courses.",
     "Obtenir le guide",
     "$9",
     "Couverture de Supermarket Decoder : une étiquette d’ingrédients sous une loupe qui met en évidence le sirop de glucose, l’émulsifiant E471 et l’arôme.",
@@ -212,6 +213,10 @@ T = [
     # 194-205 faq
     "Questions",
     "Bon à savoir",
+    "Le site est gratuit. Qu’apporte le guide en plus ?",
+    "Le site répond à vos questions une par une. Le guide vous donne toute la méthode, dans l’ordre, en une heure environ.",
+    "Vous y trouvez des remplacements pour 7 rayons du supermarché, un chapitre entier sur l’alimentation des enfants et leurs goûters, un plan sur 14 jours avec un suivi à imprimer, et une fiche mémo d’une page à emporter en courses.",
+    "Pas de recherche, pas de va-et-vient entre les pages. Lisez-le une fois, gardez-le sur votre téléphone et servez-vous-en à chaque fois que vous faites vos courses.",
     "Quel est le format ?",
     "Un ebook : un PDF de 53 pages (A4), en anglais, conçu pour se lire sur téléphone, tablette, liseuse ou ordinateur. La fiche mémo et le suivi sur 14 jours sont imprimables.",
     "Va-t-il me dire quoi manger ?",
