@@ -30,6 +30,15 @@ class SearchIndexTests(unittest.TestCase):
             for p in pages:
                 self.assertNotIn(":", p["t"], lang)  # term label = title before ":"
 
+    def test_shop_entry_points_to_the_home_page_section(self):
+        import json
+        for lang, prefix in (("en", ""), ("fr", "fr/"), ("ar", "ar/")):
+            data = json.loads(msi.render(lang))
+            shop = [p for p in data["pages"] if p["u"] == prefix + "#shop"]
+            self.assertEqual(len(shop), 1, lang)
+            self.assertEqual(shop[0]["g"], data["groups"][0], lang)  # in "Start here"
+            self.assertIn('id="shop"', (ROOT / prefix / "index.html").read_text(encoding="utf-8"), lang)
+
     def test_languages_are_kept_apart(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

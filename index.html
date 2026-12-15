@@ -77,6 +77,24 @@
   .kit ul { margin: 0 0 18px; padding-inline-start: 20px; line-height: 1.6; }
   .kit .save { display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; background: #FBE1D7; color: #9A3519; border-radius: 999px; padding: 4px 10px; }
   @media (max-width: 760px) { .kit { grid-template-columns: 1fr; padding: 18px; } }
+
+  /* shop: the other Gumroad products */
+  #shop { border-top: 1px solid var(--line); }
+  .shop-h { font-size: 22px; margin: 34px 0 16px; }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .prod { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .prod img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--mint); }
+  .prod-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
+  .prod-body h3 { font-size: 21px; line-height: 1.2; margin: 2px 0 0; }
+  .prod-body p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+  .prod-body .prod-for { color: var(--ink); font-weight: 700; font-size: 15px; }
+  .prod-body .prod-meta { color: var(--muted); font-size: 13.5px; }
+  .prod-body .prod-cred { font-size: 14.5px; font-style: italic; }
+  .prod-tag { align-self: flex-start; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; background: var(--butter); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+  .prod-tag.free { background: var(--mint); }
+  .prod-tag.teach { background: var(--peach); }
+  .prod .btn { margin-top: auto; align-self: flex-start; font-size: 16px; padding: 13px 22px; }
+  @media (max-width: 600px) { .prod .btn { align-self: stretch; } }
   .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
   .meta { margin-top: 18px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); font-weight: 600; }
   .meta span::before { content: "✓ "; color: var(--accent); font-weight: 900; }
@@ -512,6 +530,77 @@
           </ul>
           <a class="btn" href="https://zakarfr.gumroad.com/l/complete-kit?utm_source=github_pages&utm_medium=website&utm_campaign=complete_kit&utm_content=inside_kit" target="_blank" rel="noopener" data-gumroad-action="buy">Get the Complete Kit <span class="p">$13</span></a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP: the other products on Gumroad -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="kicker reveal">Shop</div>
+      <h2 class="reveal">More from Supermarket Decoder</h2>
+      <p class="sub reveal">Printables for the fridge and the wallet, and ready-to-teach units for schools. Each button opens the product on Gumroad, where you can see everything before you buy.</p>
+      <h3 class="shop-h reveal">For home and the supermarket</h3>
+      <div class="shop-grid">
+        <article class="prod reveal">
+          <img src="https://public-files.gumroad.com/avqujvfcgcunyrca9c4o122irfbf" alt="Cover of the free Food-Label Cheat Sheet" width="1005" height="754" loading="lazy">
+          <div class="prod-body">
+            <span class="prod-tag free">Free</span>
+            <h3>The Food-Label Cheat Sheet</h3>
+            <p class="prod-for">For anyone who wants a quick start before the next shop.</p>
+            <p>One page to keep on the fridge or phone: the 30-second scan, industrial signals, numbers per 100 g and E-numbers by first digit.</p>
+            <p class="prod-meta">PDF · A4 · 1 page · English</p>
+            <a class="btn" href="https://zakarfr.gumroad.com/l/food-label-cheat-sheet?utm_source=github_pages&utm_medium=website&utm_campaign=cheat_sheet&utm_content=home_shop" target="_blank" rel="noopener">Get it free</a>
+          </div>
+        </article>
+        <article class="prod reveal">
+          <img src="https://public-files.gumroad.com/6mxszv8czflfrf0lm1m08j17zple" alt="Supermarket Decoder Shelf Printables: wallet cards, fridge posters and a kids’ label game" width="1005" height="565" loading="lazy">
+          <div class="prod-body">
+            <span class="prod-tag ">Printables</span>
+            <h3>Shelf Printables</h3>
+            <p class="prod-for">For families who want the method on the fridge, in the wallet and in the kids’ hands.</p>
+            <p>Two wallet cards the size of a bank card, a fridge poster of 42 names for sugar, a “Same job, no E-number” poster, a Label Detective game for kids and a phone wallpaper.</p>
+            <p class="prod-meta">PDF · A4 · 6 pages + PNG wallpaper · English</p>
+            <a class="btn" href="https://zakarfr.gumroad.com/l/shelf-printables?utm_source=github_pages&utm_medium=website&utm_campaign=shelf_printables&utm_content=home_shop" target="_blank" rel="noopener">Get the printables <span class="p">$4</span></a>
+          </div>
+        </article>
+      </div>
+      <h3 class="shop-h reveal">For teachers, grades 6 to 12</h3>
+      <div class="shop-grid">
+        <article class="prod reveal">
+          <img src="https://public-files.gumroad.com/016mq57u4k9x9bwlpqhqdbowp732" alt="Cover of the Supermarket Decoder Classroom Unit for health education" width="1005" height="565" loading="lazy">
+          <div class="prod-body">
+            <span class="prod-tag teach">Health education</span>
+            <h3>Supermarket Decoder Classroom Unit</h3>
+            <p class="prod-for">For middle and high school health teachers.</p>
+            <p>8 lessons of 50 minutes on reading a food package: how processed it is, the label scan, ingredients, additives, front-of-pack claims and smart swaps. With 6 posters, 8 worksheets, a 15-question quiz and answer keys.</p>
+            <p class="prod-meta">PDF (58 pages, US Letter) + editable Word file + EPUB ebook · English · for one teacher</p>
+            <a class="btn" href="https://zakarfr.gumroad.com/l/iyxsv?utm_source=github_pages&utm_medium=website&utm_campaign=classroom_unit&utm_content=home_shop" target="_blank" rel="noopener">Get the unit <span class="p">$10</span></a>
+          </div>
+        </article>
+        <article class="prod reveal">
+          <img src="https://public-files.gumroad.com/x3sf2i180mzvx56kcewxymbg5nww" alt="Cover of Fuel the Game, a basketball PE unit with supermarket lessons" width="1005" height="565" loading="lazy">
+          <div class="prod-body">
+            <span class="prod-tag teach">Physical education</span>
+            <h3>Fuel the Game: Basketball PE Unit</h3>
+            <p class="prod-for">For PE teachers and basketball coaches.</p>
+            <p class="prod-cred">🏀 The author has played Division 1 basketball in Morocco and has coached young players.</p>
+            <p>14 lessons: 10 on the court, from dribbling to a class tournament, and 4 in the classroom on choosing food and drinks for sport by reading the ingredients, not the brand.</p>
+            <p class="prod-meta">PDF (67 pages, US Letter) + editable Word file + EPUB ebook · English · for one teacher</p>
+            <a class="btn" href="https://zakarfr.gumroad.com/l/rtcgls?utm_source=github_pages&utm_medium=website&utm_campaign=fuel_the_game&utm_content=home_shop" target="_blank" rel="noopener">Get the unit <span class="p">$12</span></a>
+          </div>
+        </article>
+        <article class="prod reveal">
+          <img src="https://public-files.gumroad.com/sx8vghp86pcdkw9ad353bqv97uwr" alt="The two teacher units together: Fuel the Game and the Supermarket Decoder Classroom Unit" width="1005" height="565" loading="lazy">
+          <div class="prod-body">
+            <span class="prod-tag teach">Bundle</span>
+            <h3>Both Teacher Units</h3>
+            <p class="prod-for">For teachers who teach both health and PE.</p>
+            <p>Fuel the Game and the Supermarket Decoder Classroom Unit together, for $18 instead of $22 when bought separately.</p>
+            <p class="prod-meta">PDF, editable Word and EPUB files · English</p>
+            <a class="btn" href="https://zakarfr.gumroad.com/l/ntujw?utm_source=github_pages&utm_medium=website&utm_campaign=teacher_bundle&utm_content=home_shop" target="_blank" rel="noopener">Get both units <span class="p">$18</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>

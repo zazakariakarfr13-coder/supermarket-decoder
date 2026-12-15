@@ -447,3 +447,10 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 
 - New first question in "Good to know" (EN/FR/AR) and a line above the buy button: "The website explains the words. The guide changes how you shop." It only names features the homepage already lists.
 - The "Visitor statistics" note on `about.html` (EN/FR/AR) is taken out again until the counter is switched on. Put it back together with `COUNTER`: `git checkout a2e7f57 -- about.html fr/about.html ar/about.html scripts/i18n/fr/pages/about.py scripts/i18n/ar/pages/about.py`. This replaces the "do not push" line in the counter entry above.
+
+### 2026-12-15 — Homepage: Shop section for the other Gumroad products
+
+- New section `#shop` on the homepage (EN/FR/AR), after the ebook and Complete Kit: the free Food-Label Cheat Sheet, Shelf Printables ($4), and, for teachers, the Supermarket Decoder Classroom Unit ($10), Fuel the Game ($12) and the bundle of both ($18). Format, pages and prices are copied from Gumroad. Each card has its own button with `utm_campaign=<product>` and `utm_content=home_shop` (-fr/-ar on the twins).
+- FR/AR cards say the products are in English. ☰ menu: new "Shop" entry in "Start here" (`ANCHORS` in `make_search_index.py`); `check_site.py` now ignores the `#…` part of a menu link. 1 new test.
+- Not on the site: the two "First Screen" products (parents of babies, screen time). They are a different topic; waiting for the owner.
+- Owner's choice (2026-12-15): the Fuel the Game card carries one short fact line, "The author has played Division 1 basketball in Morocco and has coached young players" (same as the Gumroad page). This is the only exception to the "no author experience" rule; no personal story anywhere else.

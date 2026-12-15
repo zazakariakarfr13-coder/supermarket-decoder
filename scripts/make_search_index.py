@@ -39,6 +39,13 @@ FIXED = {  # path -> (group, label)
 }
 FOLDER_GROUP = {"free-resources": "Free guides", "articles": "Articles", "additives": "E-numbers", "dictionary": "Factory Dictionary", "how-its-made": "How It's Made", "factory-vs-kitchen": "Factory vs. Kitchen",
                 "stories": "Comic & stories", "story": "Comic & stories"}
+# Places on a page that the menu lists too: (group, #anchor on the home page, label, search words per language).
+ANCHORS = [
+    ("Start here", "#shop", "Shop: printables and teacher units",
+     {"en": "shop gumroad food-label cheat sheet shelf printables classroom unit teachers lesson plans fuel the game basketball pe bundle",
+      "fr": "boutique gumroad fiche mémo imprimables séquence enseignants leçons fuel the game basket eps lot",
+      "ar": "المتجر gumroad ورقة ملخّص مطبوعات وحدة دراسية معلّمين دروس fuel the game كرة السلة تربية بدنية حزمة"}),
+]
 
 # Menu groups and fixed labels in French and Arabic (same order as English).
 GROUP_TR = {
@@ -49,11 +56,13 @@ LABEL_TR = {
     "fr": {"Home": "Accueil", "Ingredient Decoder (free tool)": "Décodeur d’ingrédients (outil gratuit)",
            "All free resources": "Toutes les ressources gratuites", "All E-number pages": "Toutes les fiches additifs", "All factory terms": "Tous les termes de l’usine", "All How It's Made products": "Tous les produits de « Comment c’est fait »",
            "All Factory vs. Kitchen foods": "Tous les produits Usine ou cuisine", "Comic: Episode 01": "BD : épisode 01",
-           "Comic: Episode 02, Liquid Alibis": "BD : épisode 02, Alibis liquides", "About": "À propos", "Sources": "Sources"},
+           "Comic: Episode 02, Liquid Alibis": "BD : épisode 02, Alibis liquides", "About": "À propos", "Sources": "Sources",
+           "Shop: printables and teacher units": "Boutique : imprimables et séquences pour enseignants"},
     "ar": {"Home": "الرئيسية", "Ingredient Decoder (free tool)": "مفكّك المكوّنات (أداة مجانية)",
            "All free resources": "كل الموارد المجانية", "All E-number pages": "كل صفحات الإضافات", "All factory terms": "كل مصطلحات المصنع", "All How It's Made products": "كل منتجات «كيف يُصنع»",
            "All Factory vs. Kitchen foods": "كل منتجات المصنع أم المطبخ", "Comic: Episode 01": "قصة مصوّرة: الحلقة 01",
-           "Comic: Episode 02, Liquid Alibis": "قصة مصوّرة: الحلقة 02، حُجج سائلة", "About": "من نحن", "Sources": "المصادر"},
+           "Comic: Episode 02, Liquid Alibis": "قصة مصوّرة: الحلقة 02، حُجج سائلة", "About": "من نحن", "Sources": "المصادر",
+           "Shop: printables and teacher units": "المتجر: مطبوعات ووحدات للمعلّمين"},
 }
 
 
@@ -103,6 +112,11 @@ def build_index(lang: str = "en") -> dict:
         entry = page_entry(path, lang)
         if entry:
             pages.append(entry)
+    for group, anchor, label, words in ANCHORS:
+        if not (ROOT / PREFIX[lang] / "index.html").is_file():  # the anchor lives on this language's home page
+            continue
+        pages.append({"u": PREFIX[lang] + anchor, "t": label if lang == "en" else LABEL_TR[lang][label],
+                      "g": _tr_group(group, lang), "k": words[lang]})
     order = {g: i for i, g in enumerate(groups(lang))}
     fixed_first = {rel: i for i, rel in enumerate(FIXED)}
     def rel_of(u: str) -> str:

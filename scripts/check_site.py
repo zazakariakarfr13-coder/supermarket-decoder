@@ -299,7 +299,8 @@ def main():
     except ValueError as exc:  # an English page changed under its translation, or a number differs
         errors.append(f"translations: {exc}")
     for entry in [e for lang in make_search_index.LANGS for e in make_search_index.build_index(lang)["pages"]]:
-        rel = entry["u"] if entry["u"].endswith(".html") else entry["u"] + "index.html"
+        url = entry["u"].split("#")[0]  # a menu entry may point at a place on a page (#shop on the home page)
+        rel = url if url.endswith(".html") else url + "index.html"
         if "assets/nav.js" not in (ROOT / rel).read_text(encoding="utf-8", errors="replace"):
             errors.append(f"{rel}: missing the menu script (assets/nav.js)")
 
