@@ -1,5 +1,5 @@
 PAGE = "index.html"
-SIG = "64db10eab29d"
+SIG = "c93879ff9321"
 T = [
     # 0-5 head
     "Supermarket Decoder — Lire n’importe quelle étiquette en 30 secondes",
@@ -221,7 +221,7 @@ T = [
     "Éducation physique",
     "Fuel the Game : séquence d’EPS de basket",
     "Pour les professeurs d’EPS et les entraîneurs de basket.",
-    "🏀 L’auteur a joué au basket en Division 1 au Maroc et a entraîné de jeunes joueurs.",
+    "🏀 L’auteur vient d’une famille de basketteurs et joue au basket depuis toujours, jusqu’en Division 1 au Maroc. Il a aussi entraîné de jeunes joueurs.",
     "14 leçons : 10 sur le terrain, du dribble à un tournoi de classe, et 4 en classe pour choisir aliments et boissons pour le sport en lisant les ingrédients, pas la marque.",
     "PDF (67 pages, format US Letter) + fichier Word modifiable + ebook EPUB · en anglais · licence pour un enseignant",
     "Obtenir la séquence",
