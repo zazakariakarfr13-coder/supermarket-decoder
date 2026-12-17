@@ -100,6 +100,13 @@
   css.rel = "stylesheet";
   css.href = new URL("assets/nav.css", base).href;
   document.head.appendChild(css);
+  // Until nav.css arrives, the top bar is an empty green band of its final height, so its links
+  // never flash as a plain list and the page below doesn't jump.
+  var crit = document.createElement("style");
+  crit.textContent = ".sd-top:not(.sd-ready){background:#13321F;height:96px;overflow:hidden}" +
+    ".sd-top:not(.sd-ready)>*{visibility:hidden}" +
+    "@media (min-width:1280px){.sd-top:not(.sd-ready){height:63px}}";
+  document.head.appendChild(crit);
   document.body.classList.add("has-sd-menu");
 
   function esc(s) {
@@ -224,7 +231,9 @@
       else if (cr.right > ur.right) ul.scrollLeft += cr.right - ur.right + 16;
     }
     // measure only once nav.css has loaded (it is added by this script, so it may still be loading)
-    if (css.sheet) showCurrent(); else css.addEventListener("load", showCurrent);
+    function ready() { top.classList.add("sd-ready"); showCurrent(); }
+    if (css.sheet) ready();
+    else { css.addEventListener("load", ready); css.addEventListener("error", ready); setTimeout(ready, 4000); }
     window.addEventListener("load", showCurrent);
     function shade() { top.classList.toggle("scrolled", window.scrollY > 4); }
     window.addEventListener("scroll", shade, { passive: true });
