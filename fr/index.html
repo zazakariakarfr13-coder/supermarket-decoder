@@ -82,6 +82,7 @@
   #shop { border-top: 1px solid var(--line); }
   .shop-h { font-size: 22px; margin: 34px 0 16px; }
   .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .shop-grid.one { grid-template-columns: minmax(0, 560px); }
   .prod { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
   .prod img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--mint); }
   .prod-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
@@ -603,7 +604,7 @@
         </article>
       </div>
       <h3 class="shop-h reveal">Pour les joueurs de basket</h3>
-      <div class="shop-grid">
+      <div class="shop-grid one">
         <article class="prod reveal">
           <img src="https://public-files.gumroad.com/gtoh5941svud26jd9mn48bo9j3lo" alt="Couverture de Solo Reps, un guide d’entraînement de basket en solo en deux volumes, avec un bonus gratuit sur l’alimentation" width="1280" height="720" loading="lazy">
           <div class="prod-body">
