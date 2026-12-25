@@ -458,5 +458,6 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 ### 2026-12-25 — Shop: Solo Reps basketball guide
 
 - New "For basketball players" group at the end of the homepage Shop, with one card for Solo Reps ($15, two volumes of 94 and 76 pages, 63 drills, free 18-page food bonus, PDF + EPUB, English). The button links to the Gumroad product with `utm_campaign=solo_reps`.
+- Same day, owner's request: the button now uses the short link `https://zakarfr.gumroad.com/l/dxmixp`, without UTM tags.
 - Shop intro sentence now mentions the training guide. French and Arabic added in `scripts/i18n/{fr,ar}/pages/home.py`; twins rebuilt.
 - Reviewed for wording and translations. Not checked in a real browser (no browser in this session).
