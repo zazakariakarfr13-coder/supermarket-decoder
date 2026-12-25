@@ -240,8 +240,8 @@ T = [
     "Basket",
     "Solo Reps : guide d’entraînement de basket en solo",
     "Pour les joueurs qui s’entraînent seuls, avec un ballon et un panier.",
-    "Deux volumes. Techniques : jeu de jambes, dribble, finition et tir. Corps et programme : sauter et atterrir, condition physique pour le match, récupération et un programme de quatre semaines adapté à votre niveau. Chacun des 63 exercices comprend un contrôle du corps et l’erreur fréquente avec sa correction. Bonus gratuit : The Player’s Plate, des repas et des collations simples autour de l’entraînement.",
-    "Ebook PDF + EPUB · deux volumes (94 + 76 pages) + bonus de 18 pages · en anglais",
+    "Deux volumes. Techniques : jeu de jambes, dribble, finition et tir. Corps et programme : sauter et atterrir, condition physique pour le match, récupération et un programme de quatre semaines adapté à votre niveau. Chacun des 63 exercices comprend une vérification du corps et l’erreur fréquente avec sa correction. Bonus gratuit : The Player’s Plate, des repas et des collations simples autour de l’entraînement.",
+    "PDF + ebook EPUB · deux volumes (94 + 76 pages) + bonus de 18 pages · en anglais",
     "Obtenir le guide",
     "$15",
     # 174-186 for you
