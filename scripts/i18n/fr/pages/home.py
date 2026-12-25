@@ -1,5 +1,5 @@
 PAGE = "index.html"
-SIG = "c93879ff9321"
+SIG = "9b4e0161c614"
 T = [
     # 0-5 head
     "Supermarket Decoder — Lire n’importe quelle étiquette en 30 secondes",
@@ -191,7 +191,7 @@ T = [
     # 175-218 shop (new Gumroad products)
     "Boutique",
     "Plus de Supermarket Decoder",
-    "Des imprimables pour le frigo et le portefeuille, et des séquences prêtes à enseigner pour les écoles. Chaque bouton ouvre le produit sur Gumroad, où vous voyez tout avant d’acheter. Tous ces produits sont en anglais.",
+    "Des imprimables pour le frigo et le portefeuille, des séquences prêtes à enseigner pour les écoles et un guide d’entraînement pour les joueurs de basket. Chaque bouton ouvre le produit sur Gumroad, où vous voyez tout avant d’acheter. Tous ces produits sont en anglais.",
     "Pour la maison et le supermarché",
     "Couverture de la fiche mémo gratuite Food-Label Cheat Sheet",
     "Gratuit",
@@ -234,6 +234,16 @@ T = [
     "Fichiers PDF, Word modifiable et EPUB · en anglais",
     "Obtenir les deux séquences",
     "$18",
+    # solo reps card
+    "Pour les joueurs de basket",
+    "Couverture de Solo Reps, un guide d’entraînement de basket en solo en deux volumes, avec un bonus gratuit sur l’alimentation",
+    "Basket",
+    "Solo Reps : guide d’entraînement de basket en solo",
+    "Pour les joueurs qui s’entraînent seuls, avec un ballon et un panier.",
+    "Deux volumes. Techniques : jeu de jambes, dribble, finition et tir. Corps et programme : sauter et atterrir, condition physique pour le match, récupération et un programme de quatre semaines adapté à votre niveau. Chacun des 63 exercices comprend une vérification du corps et l’erreur fréquente avec sa correction. Bonus gratuit : The Player’s Plate, des repas et des collations simples autour de l’entraînement.",
+    "PDF + ebook EPUB · deux volumes (94 + 76 pages) + bonus de 18 pages · en anglais",
+    "Obtenir le guide",
+    "$15",
     # 174-186 for you
     "Est-ce pour vous ?",
     "Pensé pour les gens pressés qui veulent manger un peu mieux",

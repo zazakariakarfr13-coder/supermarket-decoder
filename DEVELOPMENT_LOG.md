@@ -454,3 +454,9 @@ The most recent inspected commits on 16 November 2026 refined the US Nutrition F
 - FR/AR cards say the products are in English. ☰ menu: new "Shop" entry in "Start here" (`ANCHORS` in `make_search_index.py`); `check_site.py` now ignores the `#…` part of a menu link. 1 new test.
 - Not on the site: the two "First Screen" products (parents of babies, screen time). They are a different topic; waiting for the owner.
 - Owner's choice (2026-12-15): the Fuel the Game card carries one short fact line: the author comes from a basketball family, has played all his life up to Division 1 in Morocco and has coached young players (same as the Gumroad page, updated the same day). This is the only exception to the "no author experience" rule; no personal story anywhere else.
+
+### 2026-12-25 — Shop: Solo Reps basketball guide
+
+- New "For basketball players" group at the end of the homepage Shop, with one card for Solo Reps ($15, two volumes of 94 and 76 pages, 63 drills, free 18-page food bonus, PDF + EPUB, English). The button links to the Gumroad product with `utm_campaign=solo_reps`.
+- Shop intro sentence now mentions the training guide. French and Arabic added in `scripts/i18n/{fr,ar}/pages/home.py`; twins rebuilt.
+- Reviewed for wording and translations. Not checked in a real browser (no browser in this session).
